@@ -4214,16 +4214,27 @@ body.bulk-on .bulk-selectable {
 
 .cal-day .cal-day-actions{display:none}
 @media(min-width:761px){
-  .cal-day{position:relative;padding-bottom:38px}
-  .cal-day .cal-day-actions{position:absolute;left:6px;right:6px;bottom:6px;display:flex;gap:5px;padding:3px;border-radius:7px;background:var(--color-surface);box-shadow:0 2px 9px #0000000d;opacity:0;visibility:hidden;pointer-events:none;z-index:3}
+  .cal{padding:10px;border:1px solid color-mix(in srgb,var(--color-border) 65%,transparent);border-radius:22px;background:color-mix(in srgb,var(--color-surface-sunken) 65%,var(--color-surface))}
+  .cal-head{border:0;background:transparent;margin-bottom:5px}
+  .cal-head div{padding:7px 8px 10px;letter-spacing:.09em;font-size:10px}
+  .cal-grid,.cal-week{gap:8px}
+  .cal-grid{grid-auto-rows:minmax(158px,auto)}
+  .cal-day{position:relative;border:0;border-radius:14px;padding:8px 8px 44px;gap:5px;background:var(--color-surface);box-shadow:0 1px 4px #0f172a04;transition:background .15s ease,box-shadow .15s ease}
+  .cal-day:hover{background:var(--color-surface);box-shadow:0 3px 16px #0f172a0a}
+  .cal-day:focus-visible{outline:2px solid var(--color-primary);outline-offset:-2px}
+  .cal-day.other{background:color-mix(in srgb,var(--color-surface) 35%,transparent);box-shadow:none}
+  .cal-day .dn{padding:2px 3px 4px;min-height:22px}
+  .cal-grid .chip,.cal-week .chip{border-radius:9px;padding:6px 7px;border-left-width:2px}
+  .cal-grid .chip.more,.cal-week .chip.more{padding:3px 5px;background:transparent;border:0}
+  .cal-day .cal-day-actions{position:absolute;left:8px;right:8px;bottom:8px;display:flex;gap:5px;padding:3px;border-radius:10px;background:var(--color-surface);box-shadow:0 2px 9px #0000000d;opacity:0;visibility:hidden;pointer-events:none;z-index:3}
   .cal-day:hover .cal-day-actions,.cal-day:focus-within .cal-day-actions,.cal-day.cal-choosing .cal-day-actions{opacity:1;visibility:visible;pointer-events:auto}
-  .cal-day-actions button{display:flex;justify-content:center;align-items:center;gap:4px;min-height:28px;flex:1;border:0;border-radius:5px;padding:3px 5px;font:500 10px var(--font-ui);background:transparent;color:var(--color-text-secondary);cursor:pointer;white-space:nowrap}
+  .cal-day-actions button{display:flex;justify-content:center;align-items:center;gap:4px;min-height:28px;flex:1;border:0;border-radius:7px;padding:3px 5px;font:500 10px var(--font-ui);background:transparent;color:var(--color-text-secondary);cursor:pointer;white-space:nowrap}
   .cal-day-actions button:hover,.cal-day-actions button:focus-visible{background:var(--color-primary-soft);color:var(--color-primary)}
   .cal-day-actions .i{width:13px;height:13px;flex:none}
   .cal-day-actions button{text-align:center;justify-content:center;flex:1 1 0}
   .cal-day-actions button span{flex:0 0 auto;margin:0;text-align:center}
-  .cal-day.today{outline:none;box-shadow:none}
-  .cal-day.today .dn{margin:-6px -6px 3px;padding:4px 6px;min-height:22px;background:var(--color-primary);color:#fff}
+  .cal-day.today{outline:none;box-shadow:none;background:color-mix(in srgb,var(--color-primary) 5%,var(--color-surface))}
+  .cal-day.today .dn{margin:0 0 2px;padding:4px 7px;min-height:22px;border-radius:8px;background:var(--color-primary);color:#fff}
   .cal-day.today .dn span:first-child{background:transparent;color:inherit;border-radius:0;padding:0;font-size:inherit;font-weight:600;box-shadow:none;min-width:0;min-height:0}
   .cal-day.today .dn small,.cal-day.today .todaytag{color:#fff}
   .cal-day.today .todaytag{background:transparent;font-size:9px;letter-spacing:.04em}
