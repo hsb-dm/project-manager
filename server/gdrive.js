@@ -33,6 +33,7 @@ const unb64url = s => Buffer.from(String(s).replace(/-/g, "+").replace(/_/g, "/"
 
 function ensureTable(db) {
   db.exec("CREATE TABLE IF NOT EXISTS cloud_secrets (workspace_id TEXT NOT NULL, provider TEXT NOT NULL, client_secret TEXT, refresh_token TEXT, account TEXT, updated_at TEXT, updated_by TEXT, PRIMARY KEY (workspace_id, provider))");
+  db.exec("CREATE TABLE IF NOT EXISTS cloud_drive_scopes (workspace_id TEXT PRIMARY KEY, metadata_read INTEGER NOT NULL DEFAULT 0)");
 }
 function row(db, wsId) { ensureTable(db); return db.prepare("SELECT * FROM cloud_secrets WHERE workspace_id=? AND provider='gdrive'").get(wsId) || null; }
 function upsert(db, wsId, fields) {
@@ -80,7 +81,7 @@ function authUrl(db, wsId, req, userId) {
   const c = config(db, wsId), r = row(db, wsId);
   if (!c.clientId) throw err(400, "Add the Google OAuth client ID first.");
   if (!r || !r.client_secret) throw err(400, "Add the Google OAuth client secret first.");
-  const q = new URLSearchParams({ client_id: c.clientId, redirect_uri: redirectUri(req), response_type: "code", scope: SCOPES, access_type: "offline", prompt: "consent", include_granted_scopes: "true", state: signState(userId) });
+  const q = new URLSearchParams({ client_id: c.clientId, redirect_uri: redirectUri(req), response_type: "code", scope: SCOPES + (c.assetCountAuto === true ? " https://www.googleapis.com/auth/drive.metadata.readonly" : ""), access_type: "offline", prompt: "consent", include_granted_scopes: "true", state: signState(userId) });
   return { url: AUTH_URL + "?" + q.toString(), redirectUri: redirectUri(req) };
 }
 async function postForm(url, params) {
@@ -101,6 +102,7 @@ async function exchangeCode(db, wsId, req, code, userId) {
   if (!out.ok) throw err(424, "Google refused the connection: " + ((out.json.error_description || out.json.error || out.text || "").slice(0, 300) || "unknown error"));
   if (!out.json.refresh_token) throw err(424, "Google did not return a refresh token. Remove this app at myaccount.google.com/permissions, then connect again.");
   upsert(db, wsId, { refresh_token: secrets.encrypt(out.json.refresh_token), account: emailFromIdToken(out.json.id_token), updated_by: userId || null });
+  db.prepare("INSERT INTO cloud_drive_scopes(workspace_id,metadata_read) VALUES(?,?) ON CONFLICT(workspace_id) DO UPDATE SET metadata_read=excluded.metadata_read").run(wsId, String(out.json.scope || '').split(' ').includes('https://www.googleapis.com/auth/drive.metadata.readonly') ? 1 : 0);
   cache.set(wsId, { token: out.json.access_token, exp: Date.now() + ((out.json.expires_in || 3600) - 120) * 1000 });
   return status(db, wsId);
 }
@@ -163,4 +165,9 @@ async function upload(db, wsId, req, meta) {
 }
 /* an access token Google has since refused (a 401): the next call asks for a new one */
 function dropAccessToken(wsId) { cache.delete(wsId); }
-module.exports = { ensureTable, status, config, authUrl, exchangeCode, accessToken, dropAccessToken, upload, disconnect, forget, redirectUri, readState, MAX_UPLOAD_BYTES, _row: row, _upsert: upsert };
+async function assetCountToken(db, wsId) {
+  ensureTable(db);
+  if (!db.prepare('SELECT 1 FROM cloud_drive_scopes WHERE workspace_id=? AND metadata_read=1').get(wsId)) throw err(409, 'Hubungkan ulang Google Drive setelah mengaktifkan hitung otomatis, lalu izinkan baca metadata folder.');
+  return accessToken(db, wsId);
+}
+module.exports = { ensureTable, status, config, authUrl, exchangeCode, accessToken, assetCountToken, dropAccessToken, upload, disconnect, forget, redirectUri, readState, MAX_UPLOAD_BYTES, _row: row, _upsert: upsert };

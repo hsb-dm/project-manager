@@ -1526,6 +1526,8 @@ route("DELETE", "/api/emoji/:name", (u, p) => {
   db.prepare("DELETE FROM custom_emoji WHERE workspace_id=? AND name=?").run(WS_ID, p.name);
   return readEmoji();
 });
+const driveAssetCount = require("./drive-asset-count").register(db, WS_ID, { route, forbid, can, drive: gdrive, sz, now, forViewer: (u, t) => forViewer(u, t), changed: id => { DATA_VERSION++; announceTaskChange("PUT", "/api/tasks/" + id, null, { id: null }); } });
+
 /* ---- Shared Google Drive (server/gdrive.js): one admin account for the whole workspace ---- */
 route("GET", "/api/cloud/gdrive/status", (u, p, q, b, ctx) => { forbid(can.manageCloudStorage(u), "view cloud storage settings"); return Object.assign(gdrive.status(db, WS_ID), { redirectUri: gdrive.redirectUri(ctx.req), maxUploadMB: Math.round(gdrive.MAX_UPLOAD_BYTES / 1048576) }); });
 /* The secret is write-only: it goes in encrypted and is never read back out to any browser. */
@@ -1758,6 +1760,10 @@ function keepDayOrder(cur, b) {
   const was = (cur.meta || {}).dayOrder; if (was) m.dayOrder = was; else delete m.dayOrder;
 }
 function sanitizeTaskWrite(cur, b, u, decided) {
+  b.meta = b.meta && typeof b.meta === "object" ? b.meta : {};
+  if ((cur.meta || {}).assetCountAuto) b.meta.assetCountAuto = cur.meta.assetCountAuto; else delete b.meta.assetCountAuto;
+  if (!driveAssetCount.enabled() && b.assetCount !== cur.assetCount) delete b.meta.assetCountAuto;
+  if (driveAssetCount.enabled() && driveAssetCount.source(cur) && JSON.stringify(driveAssetCount.source(cur)) === JSON.stringify(driveAssetCount.source(b)) && (cur.meta || {}).assetCountAuto?.at) { b.assetCount = cur.assetCount; delete b.meta.assetSplit; }
   cleanAssetSplit(b);
   cleanAssetSplitOk(cur, b, u);
   keepDayOrder(cur, b);
@@ -1795,12 +1801,12 @@ function sanitizeNewTask(b, u) {
   /* each person's asset count is cleaned as on an edit, and a new task is never born validated (Oct 2026): a lead's
      validation was taken as sent, so a duplicate — or any create — could arrive already "validated by" someone */
   cleanAssetSplit(b);
-  if (b.meta && typeof b.meta === "object") { delete b.meta.assetSplitOk; delete b.meta.dayOrder; }   /* a duplicate starts at the board's place in its day, not on its original's */
+  if (b.meta && typeof b.meta === "object") { delete b.meta.assetCountAuto; delete b.meta.assetSplitOk; delete b.meta.dayOrder; }   /* a duplicate starts at the board's place in its day, not on its original's */
   /* while Smart Scoring logs time, a new task — a duplicate too — starts with none logged (server/scoring.js) */
   scoring.guardNewTask(u, b);
   return b;
 }
-route("POST", "/api/tasks", (u, p, q, b) => { const firstStage = db.prepare("SELECT id FROM task_statuses WHERE workspace_id=? AND is_archived=0 ORDER BY sort_order LIMIT 1").get(WS_ID); const isRequest = can.submitRequest(u) && firstStage && b.status === firstStage.id && !b.assignee; forbid(can.createTask(u, b) || isRequest, "create tasks"); if (isRequest && !can.createTask(u, b)) { b.createdBy = u.id; b.tags = (b.tags || []).concat(["request"]); } if (!b.title || String(b.title).length > 240) throw new HttpError(400, "A title under 240 characters is required"); if (b.id != null && !security.validTaskId(b.id)) throw new HttpError(400, "Task ID contains unsupported characters"); /* v39: the server owns task numbers. Browsers still propose T-<n> (their best guess from what
+route("POST", "/api/tasks", async (u, p, q, b) => { const firstStage = db.prepare("SELECT id FROM task_statuses WHERE workspace_id=? AND is_archived=0 ORDER BY sort_order LIMIT 1").get(WS_ID); const isRequest = can.submitRequest(u) && firstStage && b.status === firstStage.id && !b.assignee; forbid(can.createTask(u, b) || isRequest, "create tasks"); if (isRequest && !can.createTask(u, b)) { b.createdBy = u.id; b.tags = (b.tags || []).concat(["request"]); } if (!b.title || String(b.title).length > 240) throw new HttpError(400, "A title under 240 characters is required"); if (b.id != null && !security.validTaskId(b.id)) throw new HttpError(400, "Task ID contains unsupported characters"); /* v39: the server owns task numbers. Browsers still propose T-<n> (their best guess from what
      they have loaded); when two people create at the same moment the second gets the next free
      number instead of a 409 — an existing task is still never overwritten. */
   if (!b.id || /^T-\d+$/.test(b.id)) { const want = b.id; if (!want || taskNumberUsed(want)) b.id = nextTaskNumber(); }
@@ -1810,8 +1816,9 @@ route("POST", "/api/tasks", (u, p, q, b) => { const firstStage = db.prepare("SEL
   b = sanitizeNewTask(b, u); validateStoredFiles(b, u.id); validateDependencies(b.id, b.dependencies || []); withSnapshot(u, "task", b.id, () => tx(db, () => { clearTaskRows(b.id, u); sz.writeTask(db, WS_ID, b, u.id); recordTaskChanges(u, null, b); }));
   /* after the save, outside it: Smart Scoring's re-evaluation and the modules hooked to it (never stops the save) */
   scoring.afterTaskWrite(b.id, u, { created: true, prevStatus: null, via: "create" });
+  await driveAssetCount.refresh(b.id);
   return forViewer(u, sz.readTask(db, b.id)); });
-route("PUT", "/api/tasks/:id", (u, p, q, b) => {
+route("PUT", "/api/tasks/:id", async (u, p, q, b) => {
   const cur = sz.readTask(db, p.id); if (!cur) throw new HttpError(404, "Task not found");
   if (b && b._slim) b = sz.mergeSlimTask(cur, b); /* never wipe history from a slim copy */
   /* v34 concurrent edits. The client sends the revision it loaded (_rev) and the fields it
@@ -1850,6 +1857,7 @@ route("PUT", "/api/tasks/:id", (u, p, q, b) => {
   b.id = p.id; validateStoredFiles(b, u.id); validateDependencies(b.id, b.dependencies || []);
   withSnapshot(u, "task", p.id, () => tx(db, () => { sz.writeTask(db, WS_ID, b, u.id); recordTaskChanges(u, cur, b); decided.forEach(v => { const row = db.prepare("SELECT id FROM file_versions WHERE task_id=? AND version_number=?").get(p.id, v.n); if (v.state === "approved") db.prepare("INSERT INTO approvals (id,task_id,version_id,decided_by,decision) VALUES (?,?,?,?,?)").run(uid("ap"), p.id, row.id, u.id, "approved"); else db.prepare("INSERT INTO revision_requests (id,task_id,version_id,requested_by,reason,feedback,priority) VALUES (?,?,?,?,?,?,?)").run(uid("rr"), p.id, row.id, u.id, v.reason || "Revision requested", v.feedback || "", b.prio || null); }); }));
   scoring.afterTaskWrite(p.id, u, { prevStatus: cur.status, via: "task" });
+  await driveAssetCount.refresh(p.id);
   { const out = forViewer(u, sz.readTask(db, p.id)); if (merged) out._merged = merged; return out; }
 });
 /* ---------- Progress notes: where a task stands, kept as versions (V1, V2…). Saving changes the latest

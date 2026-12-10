@@ -314,7 +314,7 @@ function taskAssetLinks(t){ var out=[], seen={}; if (!t) return out;
 function assetLinks(list){ var out=[]; (list||[]).forEach(function(t){ out=out.concat(taskAssetLinks(t)); }); return out; }
 /* the one link people actually want: the approved version, else the newest link on the task */
 function finalAssetLink(t){ var ls=taskAssetLinks(t); if (!ls.length) return null; var ap=ls.filter(function(l){ return l.kind==="version"&&l.state==="approved"; }); if (ap.length) return ap.sort(function(a,b){ return b.v-a.v; })[0]; var vs=ls.filter(function(l){ return l.kind==="version"; }); if (vs.length) return vs.sort(function(a,b){ return b.v-a.v; })[0]; return ls[0]; }
-function assetBadge(t){ var n=assetCount(t); return '<span class="acount'+(n?"":" zero")+'" title="Assets produced for this task">'+I.assets.replace('class="i"','style="width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2"')+n+'</span>'; }
+function assetBadge(t){ var n=assetCount(t); return '<span class="acount'+(n?"":" zero")+'" title="Assets produced for this task">'+I.assets.replace('class="i"','style="width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2"')+n+(typeof driveCountBadge==="function"?driveCountBadge(t):"")+'</span>'; }
 
 /* ---------- auto-hide / auto-archive (Settings → Automation) ---------- */
 var AUTOHIDE_DEFAULT={tasks:"month",taskDays:30,projects:"month",projectDays:30};
@@ -1104,7 +1104,7 @@ function taskRow(tk,opts){
     var labels=depBadge+labelChips(tk,true);
     var withLabels=head.replace('<div style="min-width:0">','<div class="mcell-main" style="min-width:0">').replace('</div></div>',(labels?'<span class="row-labels">'+labels+'</span>':'')+'</div></div>');
     return withLabels+'<div class="r meta-grid">'
-      + cell("assets",assetCount(tk)?assetBadge(tk):'')
+      + cell("assets",(assetCount(tk)||(tk.meta&&tk.meta.assetCountAuto&&tk.meta.assetCountAuto.at))?assetBadge(tk):'')
       + cell("due",'<span class="due '+dueCls(tk.due,tk)+'">'+dueTxt(tk.due)+'</span>')
       + cell("who",opts.showAssignee!==false?avStack(assigneesOf(tk)):'')
       + '</div></div>';
@@ -1112,7 +1112,7 @@ function taskRow(tk,opts){
   /* the right-hand side in slots of a fixed width — labels, files, due date, people — so each lines up down a list
      whatever every task carries; a slot that no task in the list fills folds away (v38.css) */
   var slot=function(name,content){ return '<span class="rcell rcell-'+name+'">'+(content||'')+'</span>'; };
-  return head+'<div class="r r-cells">'+slot("labels",depBadge+labelStack(tk,true))+slot("assets",assetCount(tk)?assetBadge(tk):'')+slot("due",'<span class="due '+dueCls(tk.due,tk)+'">'+dueTxt(tk.due)+'</span>')+slot("who",opts.showAssignee!==false?avStack(assigneesOf(tk)):'')+'</div></div>';
+  return head+'<div class="r r-cells">'+slot("labels",depBadge+labelStack(tk,true))+slot("assets",(assetCount(tk)||(tk.meta&&tk.meta.assetCountAuto&&tk.meta.assetCountAuto.at))?assetBadge(tk):'')+slot("due",'<span class="due '+dueCls(tk.due,tk)+'">'+dueTxt(tk.due)+'</span>')+slot("who",opts.showAssignee!==false?avStack(assigneesOf(tk)):'')+'</div></div>';
 }
 function projRows(list){ return list.map(function(p){ var cls=p.status==="risk"?"bad":(p.status==="done"?"good":""),progress=projectProgress(p); return '<div class="proj" onclick="go(\'projects\',\''+p.id+'\')"><div style="min-width:0"><div class="t">'+esc(p.name)+'</div><div class="m">'+projOpen(p).length+' '+tr("open")+' · '+tr("due")+' '+dueDate(p.due)+' · '+esc(first(p.owner))+'</div></div><div class="pbar '+cls+'"><i style="width:'+progress+'%"></i></div><div class="pct">'+progress+'%</div></div>'; }).join(""); }
 /* A task's projects: its own first, then the others it is also in (one task can serve two campaigns).

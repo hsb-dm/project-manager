@@ -658,7 +658,7 @@ function assetSplitPeople(tk){
   else if(assetCount(tk)&&typeof taskAssetCredit==="function") Object.keys(taskAssetCredit(tk).by).forEach(add);
   return ids;
 }
-function assetSplitOn(tk){ return !!tk&&!tk._draft&&assetSplitPeople(tk).length>1; }
+function assetSplitOn(tk){ if(typeof driveCountActive==="function"&&driveCountActive(tk)) return false; return !!tk&&!tk._draft&&assetSplitPeople(tk).length>1; }
 /* the counts shown: as typed, or as the reports credit them, whole numbers that add up to the total */
 function assetSplitShown(tk,ids){
   var raw=(tk.meta&&tk.meta.assetSplit)||null;
@@ -679,8 +679,8 @@ function avCountRow(tk,ed){
   var n=assetCount(tk);
   /* one person: one number — validated by the team's lead the same way */
   if(!assetSplitOn(tk)){ var one=assetSplitCanValidate(tk)&&n>0?assetSplitOkState(tk):null;
-    return '<div class="av-count'+(one?' av-count-val':'')+'"><span>'+tr("Assets produced")+'</span><span class="hint">'+tr("the number used in reports")+'</span>'+(one?assetSplitBadge(one):'')+'<span class="spacer"></span>'
-      + (ed?countInputHtml(n,"Assets produced","assetCount"):'<b>'+n+'</b>')
+    return '<div class="av-count'+(one?' av-count-val':'')+'"><span>'+tr("Assets produced")+'</span>'+driveCountControls(tk,ed)+'<span class="hint">'+tr("the number used in reports")+'</span>'+(one?assetSplitBadge(one):'')+'<span class="spacer"></span>'
+      + (ed&&!driveCountActive(tk)?countInputHtml(n,"Assets produced","assetCount"):'<b>'+n+'</b>')
       + (one&&one.state!=="ok"?'<button type="button" class="btn xs primary av-count-approve" title="'+attr(tr("They count even before they are validated."))+'" onclick="assetSplitApprove()">'+I.check+tr(one.state==="stale"?"Approve again":"Approve counts")+'</button>':'')+'</div>'; }
   var ids=assetSplitPeople(tk), shown=assetSplitShown(tk,ids), open=assetSplitOpen(), val=assetSplitCanValidate(tk)&&(shown.typed||n>0)?assetSplitOkState(tk):null;
   /* folded, the head says it all in one line: who, how many, the total */

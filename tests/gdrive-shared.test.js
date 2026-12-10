@@ -22,6 +22,16 @@ function loadDrive(env) {
 }
 const KEY = { COS_SECRET_KEY: "k".repeat(40) };
 
+test('folder counting requires explicit metadata consent; OAuth asks only when enabled', async () => {
+  const gd = loadDrive(KEY), db = freshDb();
+  gd._upsert(db, WS, { client_secret: require('../server/secrets').encrypt('GOCSPX-secret') });
+  assert.ok(!new URL(gd.authUrl(db, WS, null, 'admin').url).searchParams.get('scope').includes('drive.metadata.readonly'));
+  db.prepare('UPDATE cloud_connections SET config=? WHERE workspace_id=?').run(JSON.stringify({ clientId: 'cid', assetCountAuto: true }), WS);
+  assert.ok(new URL(gd.authUrl(db, WS, null, 'admin').url).searchParams.get('scope').includes('drive.metadata.readonly'));
+  await assert.rejects(gd.assetCountToken(db, WS), /Hubungkan ulang/);
+  db.close();
+});
+
 test("the client secret and refresh token are stored encrypted, and never in the workspace config", () => {
   const gd = loadDrive(KEY), db = freshDb();
   gd._upsert(db, WS, { client_secret: require("../server/secrets.js").encrypt("GOCSPX-supersecret") });
