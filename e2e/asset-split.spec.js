@@ -73,6 +73,8 @@ test("each person's count, the total as their sum, and a team lead's team figure
     await expect(page.locator("#toasts")).toContainText("Type each person's count under Assets & versions");
     expect((await saved()).count).toBe(7);
 
+    // Period reports count completed output; open counts remain available on the task itself.
+    await page.evaluate(async id => {const d=await apiFetch('GET','/api/tasks/'+id);d.reviewer=ME;d.reviewers=[ME];d.status=WS.workflow.find(s=>s.kind==='closed'&&s.id!=='declined').id;await apiFetch('PUT','/api/tasks/'+id,d);await reloadAll();},o.task);
     /* the team's lead: the team's figure beside their own (the default) */
     const teamNow = () => page.evaluate(() => { const tm = leadTeamAssets(ME); return tm && tm.total; });
     const fig = await page.evaluate(o => ({ ppl: leadTeamPeople(ME).indexOf(ME) >= 0 && leadTeamPeople(ME).indexOf(o.rina) >= 0, rina: leadTeamAssets(o.rina), team: leadTeamAssets(ME).total, report: leadTeamCredit(ME, memberAssetSets().all).count }), o);
@@ -81,7 +83,7 @@ test("each person's count, the total as their sum, and a team lead's team figure
     expect(fig.team).toBeGreaterThanOrEqual(5);
     expect(fig.report, "the report counts it the same way").toBe(fig.team);
     /* a task of 3 shared out between the two (nothing typed): 1.5 each, and the team gains 3, not 2 + 2 */
-    o.task2 = await page.evaluate(async o => { const id = (await apiFetch("POST", "/api/tasks", { title: "Shared " + Date.now(), status: WS.workflow[1].id, prio: "medium", assignee: ME, assignees: [ME, o.rina], assetCount: 3 })).id; await reloadAll(); return id; }, o);
+    o.task2 = await page.evaluate(async o => { const id = (await apiFetch("POST", "/api/tasks", { title: "Shared " + Date.now(), status: WS.workflow.find(s=>s.kind==="closed"&&s.id!=="declined").id, reviewer:ME, reviewers:[ME], prio: "medium", assignee: ME, assignees: [ME, o.rina], assetCount: 3 })).id; await reloadAll(); return id; }, o);
     await expect.poll(teamNow).toBe(fig.team + 3);
     await page.evaluate(() => { closeDrawer(); go("team", ME); });
     await expect(page.locator(".team-kpis")).toContainText("Team assets");

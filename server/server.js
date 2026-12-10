@@ -873,7 +873,7 @@ route("GET", "/api/bootstrap", (u) => (sz.sweepArchive(db, WS_ID), delivery.with
   requests: sz.readRequests(db, WS_ID), folders: sz.readFolders(db, WS_ID), assets: sz.readAssets(db, WS_ID), knowledge: sz.readKnowledge(db, WS_ID), knowledgeFolders: sz.readKnowledgeFolders(db, WS_ID),
   savedViews: sz.readViews(db, WS_ID, u.id), notifs: readNotifsFor(u.id), customEmoji: readEmoji(), activity: sz.readActivity(db, WS_ID, 200), roles: readRoles(), caps: CAPS, capGrants: can.manageRoles(u) ? capGrantsAll() : [], pendingMembers: can.approveMembers(u) ? sz.readPending(db, WS_ID) : [], mail: { transport: mailer.activeConfig().transport }, features: { impersonation: ALLOW_IMPERSONATION, scoring: SCORING_FEATURE },
 })));
-route("GET", "/api/analytics", (u, p, q) => { forbid(can.viewAnalytics(u), "view analytics"); return analytics.compute(db, WS_ID, +(q.weeks || 8), /^\d{4}-\d{2}-\d{2}$/.test(q.to || "") ? q.to : null); });
+route("GET", "/api/analytics", (u, p, q) => { forbid(can.viewAnalytics(u), "view analytics"); return analytics.compute(db, WS_ID, +(q.weeks || 8), /^\d{4}-\d{2}-\d{2}$/.test(q.to || "") ? q.to : null, q.from || q.all || q.period ? {from:q.from,to:q.to,all:q.all==="true"} : null); });
 /* ---------- AI proxies: the browser never sees the provider key ---------- */
 const aiConf = (kind, purpose, chatModelId) => {
   const settings = sz.readAIRaw(db, WS_ID) || {}, processing = Object.assign({ externalEnabled: true }, settings.processing || {});
@@ -1139,15 +1139,19 @@ route("POST", "/api/ai/image", async (u, p, q, b) => {
   return { imageUrl: kept || url, kept: !!kept, raw: { model: body.model, provider } };
 });
 
+const aiReviewReport = require("./ai-review-report");
+route("GET", "/api/ai/review-report", (u,p,q) => { forbid(can.useAIHub(u) && can.viewAnalytics(u), "view AI review reports"); return aiReviewReport.compute(db, WS_ID, {from:q.from,to:q.to,all:q.all==="true"}); });
 route("POST", "/api/ai/chat", async (u, p, q, b) => {
   forbid(can.useAIHub(u), "use AI Hub");
   /* the page says only what the question is for (intelligence, scoring, estimate, brief, report); the server picks the model */
   const c = aiConf("chat", b.purpose);
   const processing = Object.assign({ workspaceContextEnabled: true }, (sz.readAIRaw(db, WS_ID) || {}).processing || {});
   if (b.context && !processing.workspaceContextEnabled) throw new HttpError(403, "Sending workspace context to AI is disabled by the workspace admin");
-  const msgs = (Array.isArray(b.messages) ? b.messages : []).slice(-14)
+  const msgs = (Array.isArray(b.messages) ? b.messages : []).slice(-32)
     .filter(m => m && (m.role === "user" || m.role === "assistant"))
-    .map(m => ({ role: m.role, content: String(m.content || "").slice(0, 8000) }));
+    .map(m => ({ role: m.role, content: String(m.content || "").slice(0, 16000) }));
+  let historyChars = msgs.reduce((n,m) => n + m.content.length, 0);
+  while (historyChars > 128000 && msgs.length > 1) historyChars -= msgs.shift().content.length;
   if (!msgs.length) throw new HttpError(400, "No message to send");
   const latestQuestion = [...msgs].reverse().find(m => m.role === "user");
   const replyInIndonesian = /\b(apa|yang|dan|untuk|dengan|dari|pada|ini|itu|saya|kami|kamu|anda|tolong|bagaimana|berapa|siapa|proyek|tugas|terlambat|hari|minggu|kerja|cek|status|mohon|bisa|belum|sudah|ada|buat|lihat|tampilkan|ringkas|sekarang|mana|lebih|kurang|masih|bulan|aset|revisi|tingkat|rata|waktu|paling|terbanyak|berisiko|dihasilkan|menghasilkan|diselesaikan|menyelesaikan)\b/i.test((latestQuestion || {}).content || "");
@@ -1156,7 +1160,9 @@ route("POST", "/api/ai/chat", async (u, p, q, b) => {
     : "Reply in English because the latest user question is in English. Keep task IDs, proper names, file names, and campaign names exactly as written.";
   /* the browser's snapshot is up to 40 000 characters (src/ai.js AI_CTX_MAX) plus what was attached; 12 000
      used to cut off its people and its overdue list in a busy workspace */
-  const workspaceContext = String(b.context || "").slice(0, 48000);
+  let workspaceContext = String(b.context || "").slice(0, 120000);
+  const reporting = b.purpose === "intelligence" || b.purpose === "report";
+  if (reporting && processing.workspaceContextEnabled && can.viewAnalytics(u)) workspaceContext = aiReviewReport.context(aiReviewReport.compute(db, WS_ID, b.reportPeriod), 40000) + "\n\n" + workspaceContext;
   /* Opt-in, because /api/ai/chat also serves the brief writer and the report summariser, and a
      fenced JSON block in either of those would be shown to someone as gibberish. */
   const actionRule = b.actions === true
@@ -1176,14 +1182,16 @@ route("POST", "/api/ai/chat", async (u, p, q, b) => {
        Analytics' trends and quality, and the risks: say where, so they are quoted rather than added up from the lists */
     (b.purpose === "intelligence" ? "Take assets and finished tasks per person, month and project from ASSETS BY PERSON, OUTPUT BY MONTH, PROJECT OUTPUT BY MONTH and MONTHLY OUTPUT BY PERSON x PROJECT, counted as OUTPUT RULE says; never add them up yourself from the task lists, and if a section says lines were left out, say so. " +
       "By team, week, quarter, year, label and kind of work they are in PERSON x TEAM, TEAM OUTPUT BY MONTH, TEAM PEOPLE BY MONTH, WEEKLY OUTPUT, YEAR AND QUARTERS, LABEL OUTPUT BY MONTH and KIND OUTPUT BY MONTH; GLOSSARY maps the words people use, and for a person in a team say which reading you give. " +
+      "Use SERVER REVIEW REPORT for decision-based approval/revision rates in its stated period; Legacy task-based quality measures have different denominators. Never mix their denominators. When asked for a report, summarize completed output, review decisions with sample sizes, trends and uncertainties, then practical next steps; label inferences and cite evidence task IDs. Default to the reporting period in SERVER REVIEW REPORT unless the user specifies another period; acknowledge missing coverage. FOCUS never overrides SERVER REVIEW REPORT for review rates. " +
       "When the snapshot has a FOCUS section, answer from FOCUS first when it covers the question. " +
       "Trends, speed and quality are in ANALYTICS, TIME IN STATUS and PIPELINE; risk in RISK; Home's figures in HOME DASHBOARD; load in PEOPLE, TEAMS and OVER CAPACITY; the week's events in ACTIVITY. " : "") +
     languageRule + actionRule + "\n\n" +
     (c.systemExtra ? c.systemExtra + "\n\n" : "") + workspaceContext;
   /* the request and the reply in the provider's own shape: server/ai-chat-format.js (OpenAI's /v1/responses included) */
-  const req = aiChatFormat.chatRequest(c, system, msgs);
+  const reportEntry = reporting && !c.entry?.maxOutputTokens ? Object.assign({}, c.entry || {}, { maxOutputTokens: aiChatFormat.isReasoning(c.model) ? 16384 : 8192 }) : c.entry;
+  const req = aiChatFormat.chatRequest(c, system, msgs, reportEntry);
   security.log("ai_chat_requested", { userId: u.id, provider: c.provider || "chat", model: c.model, chatModel: c.registryId || null, purpose: typeof b.purpose === "string" ? b.purpose.slice(0, 20) : null, workspaceContext: !!b.context });
-  const j = await aiFetch(req.endpoint, { method: "POST", headers: req.headers, body: JSON.stringify(req.body) }, "Chat", 60000);
+  const j = await aiFetch(req.endpoint, { method: "POST", headers: req.headers, body: JSON.stringify(req.body) }, "Chat", reporting ? 120000 : 60000);
   const text = aiChatFormat.chatText(req.kind, j);
   if (!text) throw new HttpError(424, "The model returned no text.");
   return { text };

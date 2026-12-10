@@ -108,6 +108,7 @@ function taskAssetCredit(t){
   }
   /* 1. version creators — the strongest signal we actually store */
   var creators=(t.versions||[]).map(assetCreatorOf).filter(Boolean);
+  if(!creators.length&&t._slim&&Array.isArray(t._assetCreators)) creators=t._assetCreators.filter(Boolean);
   /* 2. linked asset records, for tasks that never carried a version */
   if(!creators.length&&typeof ASSETS!=="undefined"){
     creators=(ASSETS||[]).filter(function(a){ return a&&a.taskId===t.id; }).map(assetCreatorOf).filter(Boolean);

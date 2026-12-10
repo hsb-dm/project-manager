@@ -1,0 +1,22 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os'),{spawn}=require('node:child_process');
+test('report chat supplies persisted metrics, larger context/history and output limits, honoring permissions and admin limits',{timeout:30000},async t=>{
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'zc-report-chat-')),stats=path.join(dir,'stats.jsonl');
+  const child=spawn(process.execPath,['--no-warnings','-r',path.resolve('tests/fake-chat-provider.js'),'server/server.js'],{cwd:path.resolve('.'),env:{...process.env,NODE_ENV:'production',PORT:'0',COS_DATA_DIR:dir,COS_SEED_DEMO:'1',COS_ADMIN_EMAIL:'admin@report.test',COS_ADMIN_PASSWORD:'Report!Admin23456',COS_DEMO_PASSWORD:'Report!Member23456',COS_SECRET_KEY:'report-secret-longer-than-32-characters!!',COS_BACKUP_KEY:'report-backup-longer-than-32-characters!!',COS_BACKUP_INTERVAL_HOURS:'0',FAKE_CHAT_STATS:stats}});
+  let output='';child.stdout.on('data',d=>output+=d);child.stderr.on('data',d=>output+=d);
+  t.after(async()=>{if(child.exitCode===null){child.kill();await new Promise(r=>child.once('exit',r));}fs.rmSync(dir,{recursive:true,force:true,maxRetries:5,retryDelay:100});});
+  const port=await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error(output)),12000);child.stdout.on('data',()=>{const m=output.match(/localhost:(\d+)/);if(m){clearTimeout(timer);resolve(m[1]);}});});const base='http://127.0.0.1:'+port;
+  const req=(method,url,body,cookie)=>fetch(base+url,{method,headers:{'content-type':'application/json',origin:base,...(cookie?{cookie}:{})},body:body===undefined?undefined:JSON.stringify(body)});
+  const login=async(email,password)=>{const r=await req('POST','/api/auth/login',{email,password});assert.equal(r.status,200);return r.headers.get('set-cookie').split(';')[0];};
+  const admin=await login('admin@report.test','Report!Admin23456'),member=await login('sarah@zencrevia.demo','Report!Member23456');
+  let ws=(await(await req('GET','/api/bootstrap',undefined,admin)).json()).ws;
+  ws.ai.chat={provider:'openai',endpoint:'https://api.openai.com/v1/chat/completions',model:'gpt-4o-mini',key:'sk-test-dummy',systemExtra:''};
+  let r=await req('PUT','/api/workspace',ws,admin);assert.equal(r.status,200,await r.text());
+  const ask=async(who,context='x'.repeat(100000)+'CONTEXT_END_MARKER')=>{const r=await req('POST','/api/ai/chat',{purpose:'intelligence',context,messages:Array.from({length:40},(_,i)=>({role:i%2?'user':'assistant',content:'report '+i})),reportPeriod:{all:true}},who);assert.equal(r.status,200,(await r.clone().text())+output);await r.json();return JSON.parse(fs.readFileSync(stats,'utf8').trim().split('\n').pop());};
+  let s=await ask(admin);assert.equal(s.report,true);assert.equal(s.contextTail,true);assert.equal(s.messages,32);assert.equal(s.tokens,8192);
+  assert.equal((await req('GET','/api/ai/review-report?all=true',undefined,member)).status,403);assert.equal((await ask(member)).report,false);
+  ws=(await(await req('GET','/api/bootstrap',undefined,admin)).json()).ws;
+  const model=ws.ai.chatModels.find(m=>m.id===ws.ai.chatUse.intelligence);
+  r=await req('PUT','/api/ai/chat-models/'+model.id,{model:{...model,maxOutputTokens:2048}},admin);assert.equal(r.status,200,await r.text());assert.equal((await ask(admin)).tokens,2048);
+  ws=(await(await req('GET','/api/bootstrap',undefined,admin)).json()).ws;ws.ai.processing={...ws.ai.processing,workspaceContextEnabled:false};await req('PUT','/api/workspace',ws,admin);
+  assert.equal((await ask(admin,'')).report,false);
+});

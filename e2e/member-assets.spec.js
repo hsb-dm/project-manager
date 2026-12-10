@@ -33,12 +33,12 @@ test("the Team page shows each person's assets beside their hours", async ({ pag
   expect(mine.total).toBeGreaterThanOrEqual(5);
   expect(mine.delivered).toBeGreaterThanOrEqual(5);
   expect(mine.month).toBeGreaterThanOrEqual(5);
-  expect(mine.total, "the task in progress counts in the total").toBeGreaterThanOrEqual(mine.delivered + 3);
+  expect(mine.total, "only completed output in the selected month counts").toBe(mine.delivered);
   await page.evaluate(() => go("teams"));
   const row = page.locator(".wl.click", { has: page.locator(".n", { hasText: "(you)" }) }).first();
   /* the total, not only this month: early in a month that would read 0 for nearly everyone */
   await expect(row.locator(".wl-assets")).toHaveText(String(mine.total) + (mine.attributed ? "*" : ""));
-  await expect(row.locator(".wl-assets")).toHaveAttribute("title", "Assets produced: " + mine.total + " · " + mine.delivered + " delivered · " + mine.month + " this month");
+  await expect(row.locator(".wl-assets")).toHaveAttribute("title", "Assets produced: " + mine.total + " · " + await page.evaluate(()=>teamPeriodLabel()));
 });
 
 test("my profile has it as a figure, and it speaks Indonesian", async ({ page }) => {
@@ -47,10 +47,10 @@ test("my profile has it as a figure, and it speaks Indonesian", async ({ page })
   await page.evaluate(() => go("team", ME));
   const fig = page.locator(".kpi", { has: page.locator(".k", { hasText: "Assets produced" }) });
   await expect(fig.locator(".v")).toHaveText(String(mine.total) + (mine.attributed ? " *" : ""));
-  await expect(fig.locator(".d")).toHaveText(mine.delivered + " delivered · " + mine.month + " this month");
+  await expect(fig.locator(".d")).toHaveText(await page.evaluate(()=>teamPeriodLabel()));
   await page.evaluate(() => { UI_LANG = "id"; renderScreen(false); });
   const figId = page.locator(".kpi", { has: page.locator(".k", { hasText: "Aset yang dihasilkan" }) });
-  await expect(figId.locator(".d")).toHaveText(mine.delivered + " terkirim · " + mine.month + " bulan ini");
+  await expect(figId.locator(".d")).toHaveText(await page.evaluate(()=>teamPeriodLabel()));
   await page.evaluate(() => { UI_LANG = "en"; renderScreen(false); });
 });
 

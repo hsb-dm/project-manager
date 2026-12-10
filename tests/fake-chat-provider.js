@@ -21,6 +21,7 @@ globalThis.fetch = async (url, init) => {
   const first = Array.isArray(b.messages) && b.messages[0] && b.messages[0].role === "system" ? b.messages[0].content : "";
   const system = String(first || b.instructions || b.system || (b.systemInstruction && b.systemInstruction.parts && b.systemInstruction.parts[0].text) || "");
   if (process.env.FAKE_CHAT_LOG) fs.appendFileSync(process.env.FAKE_CHAT_LOG, JSON.stringify({ url: u, model, fields: Object.keys(b), key, system: system.slice(0, 60) }) + "\n");
+  if (process.env.FAKE_CHAT_STATS) fs.appendFileSync(process.env.FAKE_CHAT_STATS, JSON.stringify({ report: system.includes('SERVER REVIEW REPORT (persisted workspace data):'), contextTail: system.includes('CONTEXT_END_MARKER'), length: system.length, messages: (b.messages || []).filter(m=>m.role!=='system').length, tokens: b.max_tokens || b.max_completion_tokens || b.max_output_tokens }) + '\n');
   if (/^gpt-6/.test(model) && "max_tokens" in b) return json(400, { error: { message: "Unsupported parameter: 'max_tokens' is not supported with this model. Use 'max_completion_tokens' instead.", type: "invalid_request_error", param: "max_tokens", code: "unsupported_parameter" } });
   if (model === "no-such-model") return json(404, { error: { message: "The model `no-such-model` does not exist or you do not have access to it. Key used: " + key, code: "model_not_found" } });
   const text = /You estimate creative production work/.test(system) ? JSON.stringify(Object.assign({ explanation: "Estimated by " + model }, SCORE)) : "ready from " + model;

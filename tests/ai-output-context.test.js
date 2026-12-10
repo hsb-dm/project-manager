@@ -19,7 +19,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const root = path.join(__dirname, '..');
 const D = require('../shared/demo-data.js');
-const FILES = ['shared/scoring-engine.js', 'src/core.js', 'src/teams.js', 'src/dashboard.js', 'src/analytics.js', 'src/report-template.js', 'src/report-layout.js', 'src/export.js', 'src/effort-estimate.js', 'src/ai.js', 'src/ai-insights.js', 'src/ai-chat-actions.js'];
+const FILES = ['shared/scoring-engine.js', 'src/core.js', 'src/team-period.js', 'src/teams.js', 'src/dashboard.js', 'src/analytics.js', 'src/report-template.js', 'src/report-layout.js', 'src/export.js', 'src/effort-estimate.js', 'src/ai.js', 'src/ai-insights.js', 'src/ai-chat-actions.js'];
 
 /* a stand-in for the DOM that answers anything: the page code only touches it at load and when it draws */
 function anything() { const f = function () { return p; }; const p = new Proxy(f, { get(t, k) { if (k === Symbol.toPrimitive) return () => ''; if (k === 'length') return 0; return p; }, apply() { return p; }, construct() { return p; }, set() { return true; } }); return p; }
@@ -33,6 +33,7 @@ function page(over) {
   ctx.window = ctx; ctx.self = ctx;
   vm.createContext(ctx);
   for (const f of FILES) vm.runInContext(((over && over[f]) || fs.readFileSync(path.join(root, f), 'utf8')).replace(/^\s*<script>\s*/, '').replace(/<\/script>\s*$/, ''), ctx, { filename: f });
+  ctx.AI_CTX_MAX=40000; // Exercise packing under a restricted context budget.
   return ctx;
 }
 const run = (ctx, code) => vm.runInContext(code, ctx);
@@ -187,10 +188,10 @@ test('each figure equals the app\'s own count for the same data', () => {
   for (const id of ['ana', 'budi', 'cici']) {
     /* the person page and the Team page (memberAssets: total, delivered, this month) */
     const ma = run(p, 'memberAssets(' + JSON.stringify(id) + ')');
-    assert.equal(A.get('total', id).assets, ma.total, id + ' total');
-    assert.equal(A.get('done', id).assets, ma.delivered, id + ' delivered');
+    assert.equal(A.get(m.cur, id).assets, ma.total, id + ' total');
+    assert.equal(A.get(m.cur, id).assets, ma.delivered, id + ' delivered');
     assert.equal(A.get(m.cur, id).assets, ma.month, id + ' this month');
-    assert.equal(A.get('total', id).est, ma.attributed, id + ' estimated');
+    assert.equal(A.get(m.cur, id).est, ma.attributed, id + ' estimated');
     /* any month, any project: the reports' personAssetCredit over the tasks finished then */
     for (const mo of [m.cur, m.prev, m.m3, m.m7]) for (const pj of [null, 'p1', 'p2']) {
       const want = run(p, 'personAssetCredit(' + JSON.stringify(id) + ',TASKS.filter(function(t){ return isSuccessfulTask(t)&&aiDoneMonth(t)===' + JSON.stringify(mo) + (pj ? '&&inProject(t,' + JSON.stringify(pj) + ')' : '') + '; })).count');

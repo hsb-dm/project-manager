@@ -1,0 +1,43 @@
+const test=require('node:test'),assert=require('node:assert/strict');
+const {DatabaseSync}=require('node:sqlite');
+const {period,decisions,summarize,compute,context}=require('../server/ai-review-report');
+test('review decisions deduplicate canonical activity and states, and retain repeated real review cycles',()=>{
+  const versions=[{id:'v1',task_id:'T1',version_number:1,uploaded_by:'ana',approval_status:'approved',decided_at:'2026-12-04T12:00:00Z'},{id:'v2',task_id:'T2',version_number:1,uploaded_by:'budi',approval_status:'revision',decided_at:'2026-12-05T12:00:00Z'}];
+  const canonical=[{task_id:'T1',version_id:'v1',kind:'revision',created_at:'2026-12-01 12:00:00'},{task_id:'T1',version_id:'v1',kind:'approved',created_at:'2026-12-04 12:00:00'},{task_id:'T1',version_id:'v1',kind:'revision',created_at:'2026-12-06 12:00:00'}];
+  const activity=[{entity_id:'T1',action:'revision',payload:'{"v":1}',created_at:'2026-12-01 12:00:00'},{entity_id:'T1',action:'approved',payload:'{"v":1}',created_at:'2026-12-04 12:00:00'},{entity_id:'T3',action:'moved',payload:'{"to":"revision"}',created_at:'2026-12-07 12:00:00'}];
+  const es=decisions(versions,canonical,activity,[{id:'revision',kind:'revision'}]);assert.equal(es.length,5);assert.equal(es.filter(e=>e.kind==='approved').length,1);assert.equal(es.filter(e=>e.source==='state').length,1);
+  const s=summarize([{id:'T1'},{id:'T2'},{id:'T3'}],versions,es,{from:'2026-12-01',to:'2026-12-31'});assert.equal(s.approvalRate,20);assert.equal(s.revisionRate,80);
+  const moved=decisions([],[],[{entity_id:'T4',action:'moved',payload:'{"to":"approved"}',created_at:'2026-12-08T12:00:00Z'}],[{id:'approved',kind:'closed'}]);assert.equal(moved[0].kind,'approved');
+});
+test('no decisions yields null rates; pending is not denied, undated state is not assigned a made-up date',()=>{
+  const vs=[{id:'v',task_id:'T1',approval_status:'approved',version_number:1}];const es=decisions(vs,[],[],[]);
+  const s=summarize([{id:'T1'}],vs,es,{from:'2026-12-01',to:'2026-12-31'});assert.equal(s.approvalRate,null);assert.equal(s.undatedDecisions,1);
+  assert.equal(summarize([{id:'T1'}],vs,es,{from:null,to:null}).approved,1);
+  assert.deepEqual(period({from:'2026-02-30',to:'2026-01-01'},new Date(2026,11,10)),{from:'2026-12-01',to:'2026-12-31'});
+});
+test('database report includes archived work, per-person upload/split credit, teams and previous window',t=>{
+  const db=new DatabaseSync(':memory:');t.after(()=>db.close());
+  db.exec(`CREATE TABLE tasks(id TEXT,workspace_id TEXT,status_id TEXT,team_id TEXT,assignee_id TEXT,assignees TEXT,asset_count INTEGER,meta TEXT,completed_at TEXT);
+  CREATE TABLE task_statuses(id TEXT,workspace_id TEXT,kind TEXT,is_completed INTEGER);
+  CREATE TABLE file_versions(id TEXT,task_id TEXT,version_number INTEGER,uploaded_by TEXT,approval_status TEXT,decided_at TEXT);
+  CREATE TABLE approvals(task_id TEXT,version_id TEXT,created_at TEXT,decision TEXT);
+  CREATE TABLE revision_requests(task_id TEXT,version_id TEXT,created_at TEXT);
+  CREATE TABLE activity_logs(workspace_id TEXT,entity_type TEXT,entity_id TEXT,action TEXT,payload TEXT,created_at TEXT);
+  CREATE TABLE teams(id TEXT,name TEXT,workspace_id TEXT,is_archived INTEGER);
+  CREATE TABLE team_memberships(user_id TEXT,team_id TEXT);
+  CREATE TABLE users(id TEXT,name TEXT,is_active INTEGER);
+  CREATE TABLE workspace_members(user_id TEXT,workspace_id TEXT);
+  INSERT INTO task_statuses VALUES('done','ws','closed',1),('open','ws','active',0);
+  INSERT INTO teams VALUES('creative','Creative','ws',0);
+  INSERT INTO users VALUES('ana','Ana',1),('budi','Budi',1);
+  INSERT INTO workspace_members VALUES('ana','ws'),('budi','ws');
+  INSERT INTO team_memberships VALUES('ana','creative'),('budi','creative');
+  INSERT INTO tasks VALUES('T1','ws','done','creative','ana','["ana"]',6,'{}','2026-12-04T12:00:00Z'),('T2','ws','done','creative','ana','["ana","budi"]',4,'{"assetSplit":{"ana":1,"budi":3}}','2026-12-05T12:00:00Z'),('T3','ws','done','creative','ana','["ana"]',8,'{}','2026-11-05T12:00:00Z');
+  INSERT INTO file_versions VALUES('v1','T1',1,'budi','approved','2026-12-04T12:00:00Z'),('v2','T2',1,'ana','revision','2026-12-05T12:00:00Z');
+  INSERT INTO approvals VALUES('T1','v1','2026-12-04 12:00:00','approved');
+  INSERT INTO revision_requests VALUES('T2','v2','2026-12-05 12:00:00');
+  INSERT INTO activity_logs VALUES('ws','task','T1','approved','{"v":1}','2026-12-04 12:00:00');`);
+  const r=compute(db,'ws',{from:'2026-12-01',to:'2026-12-31'});assert.equal(r.workspace.assets,10);assert.equal(r.workspace.approvalRate,50);assert.equal(r.workspace.decisions,2);
+  assert.equal(r.people.find(p=>p.id==='budi').assets,9);assert.equal(r.people.find(p=>p.id==='budi').approvalRate,100);assert.equal(r.people.find(p=>p.id==='ana').revisionRate,100);assert.equal(r.teams[0].assets,10);assert.equal(r.previous.workspace.assets,8);
+  assert.match(context(r),/SERVER REVIEW REPORT/);assert.match(context(r),/"approvalRate":50/);assert.equal(compute(db,'ws',{all:true}).workspace.assets,18);
+});

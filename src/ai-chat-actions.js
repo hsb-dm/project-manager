@@ -113,6 +113,25 @@ function aiAttachDetail(){
    also pays for the detail in tokens instead of adding to it. The snapshot is focused on what the latest question (or,
    when it names no one, one of the few before it) names: aiFocusFor reads the chat's own messages. */
 function aiChatContext(){ var n=aiAttachList().length, att=aiAttachDetail(), focus=typeof aiFocusFor==="function"?aiFocusFor():null; return att+aiContext(n?18:60,AI_CTX_MAX-att.length,focus); }
+/* Explicit dates and named question periods override the Teams reporting window. */
+function aiReportPeriod(q){
+  q=String(q||'');
+  if(/all[ -]?time|sepanjang waktu|semua waktu|keseluruhan|seluruh periode/i.test(q))return {all:true};
+  var dates=q.match(/\b20\d\d-\d{2}-\d{2}\b/g);
+  if(dates&&dates.length)return {from:dates[0],to:dates[1]||dates[0]};
+  var focus=typeof aiFocusFor==='function'?aiFocusFor(q):null,p=typeof aiPeriodIn==='function'?aiPeriodIn(q):null;
+  p=p||(focus&&focus.period);
+  var d,end;
+  if(p){
+    if(p.kind==='month'){d=new Date(p.key+'-01T12:00:00');end=new Date(d.getFullYear(),d.getMonth()+1,0);}
+    if(p.kind==='year'){d=new Date(+p.key.slice(1),0,1);end=new Date(d.getFullYear(),11,31);}
+    if(p.kind==='quarter'){d=new Date(+p.key.slice(0,4),(+p.key.slice(-1)-1)*3,1);end=new Date(d.getFullYear(),d.getMonth()+3,0);}
+    if(p.kind==='week'){d=new Date(p.key+'T12:00:00');end=new Date(d);end.setDate(end.getDate()+6);}
+    if(d&&end&&!isNaN(d))return {from:teamPeriodIso(d),to:teamPeriodIso(end)};
+  }
+  if(typeof teamPeriodRange==='function'){var r=teamPeriodRange();return !r.from&&!r.to?{all:true}:r;}
+  return null;
+}
 
 /* ---------- 3 · proposals ---------- */
 var AI_ACTION_OPEN = "<<<ZC_ACTION", AI_ACTION_CLOSE = "ZC_ACTION>>>";

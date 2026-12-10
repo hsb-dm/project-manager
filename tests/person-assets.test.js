@@ -26,6 +26,8 @@ test('a person is credited with the assets of the versions they uploaded, and on
   assert.equal(ana.delivered, 4, 'only the finished task counts as delivered');
   assert.equal(ana.attributed, true, 'part of it is an estimate, and says so');
   assert.equal(budi.produced, 2); assert.equal(budi.delivered, 2); assert.equal(budi.attributed, false);
+  const historical = { ...banner, _slim: true, _assetCreators: ['ana','ana','budi'], versions: [] };
+  assert.equal(ctx.personAssets('budi', [historical]).produced, 2, 'historical slim tasks preserve credit by uploader');
   /* an assignee who uploaded nothing is not credited for someone else's uploads */
   assert.equal(ctx.personAssets('cici', [Object.assign({}, banner, { assignees: ['cici'] })]).produced, 0);
 });

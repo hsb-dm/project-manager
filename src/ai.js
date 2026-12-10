@@ -836,7 +836,7 @@ function aiReuse(i){
    ============================================================ */
 var AI_CHAT = { open:false, busy:false, msgs:[], loaded:false };
 function aiChatKey(){ return "cos.ai.chat."+((WS&&WS.id)||"ws")+"."+(ME||"me"); }
-function aiChatSave(){ try { localStorage.setItem(aiChatKey(), JSON.stringify(AI_CHAT.msgs.slice(-30))); } catch(e){} }
+function aiChatSave(){ try { localStorage.setItem(aiChatKey(), JSON.stringify(AI_CHAT.msgs.slice(-64))); } catch(e){} }
 function aiChatLoad(){ try { var m=JSON.parse(localStorage.getItem(aiChatKey())||"[]"); if (Array.isArray(m)) AI_CHAT.msgs=m; } catch(e){} AI_CHAT.loaded=true; }
 
 function aiChatToggle(on){
@@ -897,7 +897,7 @@ function aiAsk(q){
   AI_CHAT.msgs.push({ role:"user", text:q, attach:aiAttachList().slice() });
   AI_CHAT.busy = true; aiChatSave(); renderAIChat();
   var run = aiChatOn()
-    ? (API.on ? apiFetch("POST","/api/ai/chat",{ messages:AI_CHAT.msgs.slice(-12).map(function(m){ return {role:m.role,content:m.text}; }), context:aiChatContext(), actions:true, purpose:"intelligence" })
+    ? (API.on ? apiFetch("POST","/api/ai/chat",{ messages:AI_CHAT.msgs.slice(-32).map(function(m){ return {role:m.role,content:m.text}; }), context:aiChatContext(), reportPeriod:aiReportPeriod(q), actions:true, purpose:"intelligence" })
               : aiDirectChat(q))
     : Promise.resolve({ text: aiLocalAnswer(q) });
   run.then(function(res){
@@ -960,14 +960,14 @@ function aiDirectChat(q){
   var body, endpoint=c.endpoint;
   if (anthropic){
     headers["x-api-key"]=key; headers["anthropic-version"]="2023-06-01"; headers["anthropic-dangerous-direct-browser-access"]="true";
-    body = { model:c.model, max_tokens:1024, system:aiSystem(q)+"\n\n"+aiContext(60,AI_CTX_MAX,aiFocusFor(q)), messages:AI_CHAT.msgs.filter(function(m){return m.role!=="system"}).slice(-12).map(function(m){ return {role:m.role,content:m.text}; }) };
+    body = { model:c.model, max_tokens:1024, system:aiSystem(q)+"\n\n"+aiContext(60,AI_CTX_MAX,aiFocusFor(q)), messages:AI_CHAT.msgs.filter(function(m){return m.role!=="system"}).slice(-32).map(function(m){ return {role:m.role,content:m.text}; }) };
   } else if (gemini) {
     endpoint=(endpoint||"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent").replace("{model}",encodeURIComponent(c.model||"gemini-3.5-flash"));
     headers["x-goog-api-key"]=key;
-    body={ systemInstruction:{parts:[{text:aiSystem(q)+"\n\n"+aiContext(60,AI_CTX_MAX,aiFocusFor(q))}]}, contents:AI_CHAT.msgs.slice(-12).map(function(m){return {role:m.role==="assistant"?"model":"user",parts:[{text:m.text}]};}) };
+    body={ systemInstruction:{parts:[{text:aiSystem(q)+"\n\n"+aiContext(60,AI_CTX_MAX,aiFocusFor(q))}]}, contents:AI_CHAT.msgs.slice(-32).map(function(m){return {role:m.role==="assistant"?"model":"user",parts:[{text:m.text}]};}) };
   } else {
     headers["Authorization"]="Bearer "+key;
-    body = { model:c.model, messages:[{role:"system",content:aiSystem(q)+"\n\n"+aiContext(60,AI_CTX_MAX,aiFocusFor(q))}].concat(AI_CHAT.msgs.slice(-12).map(function(m){ return {role:m.role,content:m.text}; })) };
+    body = { model:c.model, messages:[{role:"system",content:aiSystem(q)+"\n\n"+aiContext(60,AI_CTX_MAX,aiFocusFor(q))}].concat(AI_CHAT.msgs.slice(-32).map(function(m){ return {role:m.role,content:m.text}; })) };
   }
   return fetch(endpoint,{method:"POST",headers:headers,body:JSON.stringify(body)}).then(function(r){
     return r.text().then(function(t){
@@ -1002,7 +1002,7 @@ function aiSystem(q){
    - (Nov 2026) Home's figures, risk, the pipeline, Analytics' trends and quality, the week's activity, and what each
      person produced, month by month and project by project, worked out by src/ai-insights.js with the screens' own
      functions; the long open-task list stays last. */
-var AI_CTX_MAX=40000;
+var AI_CTX_MAX=120000;
 function aiDay(off){ if(typeof off!=="number"||!isFinite(off)) return "none"; return iso(off)+" "+["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][dateOf(off).getDay()]+" ("+dueTxt(off)+")"; }
 function aiNames(ids){ return (ids||[]).map(function(id){ return person(id).name; }).join(", ")||"none"; }
 function aiUrgency(t){ var d=typeof t.due==="number"?t.due:9999; return (d<0?0:isTaskBlocked(t)?1:stageKind(t.status)==="review"?2:d<=7?3:4)*1e6+(d+5000)*10+((typeof PRANK!=="undefined"&&PRANK[t.prio])||5); }

@@ -24,11 +24,20 @@ function teamPeople(db, wsId) {
 /* a number as SQLite's sum() takes it */
 const num = v => typeof v === "number" ? v : (Number(v) || 0);
 
-function compute(db, wsId, nWeeks, toDate) {
-  const n = Math.max(1, Math.min(52, nWeeks || 8));
+function compute(db, wsId, nWeeks, toDate, reportRange) {
+  let n = Math.max(1, Math.min(52, nWeeks || 8));
   const end = toDate ? new Date(toDate + "T12:00:00") : new Date();
   const start = monday(end); start.setDate(start.getDate() - 7 * (n - 1));
-  const weeks = []; for (let i = 0; i < n; i++) { const a = new Date(start); a.setDate(start.getDate() + 7 * i); const b = new Date(a); b.setDate(a.getDate() + 7); weeks.push({ label: MO[a.getMonth()] + " " + a.getDate(), a: iso(a), b: iso(b), aDate: a, bDate: b }); }
+  let range = null, step = 7, rangeEnd = null;
+  if (reportRange) {
+    range = require('./ai-review-report').period(reportRange);
+    const oldest = db.prepare("SELECT min(d) d FROM (SELECT date(created_at) d FROM tasks WHERE workspace_id=? UNION ALL SELECT date(completed_at) d FROM tasks WHERE workspace_id=?)").get(wsId,wsId).d;
+    const today=localDate(new Date());
+    range = { from: range.from || (oldest && (!range.to || oldest<range.to) ? oldest : range.to) || today, to: range.to || (range.from && range.from>today ? range.from : today) };
+    start.setTime(new Date(range.from+'T00:00:00').getTime()); rangeEnd = new Date(range.to+'T00:00:00'); rangeEnd.setDate(rangeEnd.getDate()+1);
+    const days = Math.max(1,Math.round((rangeEnd-start)/86400000)); step=Math.max(7,Math.ceil(days/52)); n=Math.ceil(days/step);
+  }
+  const weeks = []; for (let i = 0; i < n; i++) { const a = new Date(start); a.setDate(start.getDate() + step * i); const b = new Date(a); b.setDate(a.getDate() + step); if(rangeEnd && b>rangeEnd)b.setTime(rangeEnd.getTime()); weeks.push({ label: MO[a.getMonth()] + " " + a.getDate()+(range&&step>7?" "+a.getFullYear():""), a: iso(a), b: iso(b), aDate: a, bDate: b }); }
   const first = weeks[0].a, last = weeks[n - 1].b;
   /* each week's bounds as julianday() gives them, so a row lands in the week the SQL comparison put it in */
   const jd = db.prepare("SELECT julianday(?) AS j");
@@ -60,10 +69,10 @@ function compute(db, wsId, nWeeks, toDate) {
   const bucket = {}; statuses.forEach(s => bucket[s.id] = []);
   const rows = db.prepare("SELECT entity_id task_id, payload, created_at FROM activity_logs WHERE workspace_id=? AND action='moved' AND entity_type='task' ORDER BY entity_id, created_at").all(wsId);
   let prev = null;
-  for (const r of rows) { let p; try { p = JSON.parse(r.payload); } catch { continue; } if (prev && prev.task_id === r.task_id && prev.to && bucket[prev.to]) bucket[prev.to].push((new Date(r.created_at) - new Date(prev.created_at)) / 86400000); prev = { task_id: r.task_id, to: p.to, created_at: r.created_at }; }
+  for (const r of rows) { let p; try { p = JSON.parse(r.payload); } catch { continue; } if (prev && prev.task_id === r.task_id && prev.to && bucket[prev.to] && (!range || (new Date(r.created_at)>=weeks[0].aDate && new Date(r.created_at)<weeks[n-1].bDate))) bucket[prev.to].push((new Date(r.created_at) - new Date(prev.created_at)) / 86400000); prev = { task_id: r.task_id, to: p.to, created_at: r.created_at }; }
   const timeInStatus = statuses.map(s => ({ id: s.id, name: s.name, days: bucket[s.id].length ? Math.round(avg(bucket[s.id]) * 10) / 10 : null, samples: bucket[s.id].length }));
   const people = teamPeople(db, wsId);
-  const tasks = db.prepare("SELECT k.team_id, k.assignee_id, k.assignees, k.estimated_minutes, s.is_completed FROM tasks k JOIN task_statuses s ON s.id=k.status_id LEFT JOIN projects p ON p.id=k.project_id WHERE k.workspace_id=? AND (p.id IS NULL OR p.status!='archived')").all(wsId);
+  const tasks = db.prepare("SELECT k.team_id, k.assignee_id, k.assignees, k.estimated_minutes, k.completed_at, s.is_completed FROM tasks k JOIN task_statuses s ON s.id=k.status_id LEFT JOIN projects p ON p.id=k.project_id WHERE k.workspace_id=? AND (p.id IS NULL OR p.status!='archived')").all(wsId);
   const assignedTo = (t) => {let a=[];try{a=JSON.parse(t.assignees||"[]");}catch{}if(t.assignee_id&&!a.includes(t.assignee_id))a.unshift(t.assignee_id);return [...new Set(a.filter(Boolean))];};
   /* who a task is assigned to, worked out once per task (it was once per task for every person of every team) */
   const ids = new Map(), idsOf = t => { let v = ids.get(t); if (!v) { v = assignedTo(t); ids.set(t, v); } return v; };
@@ -78,7 +87,7 @@ function compute(db, wsId, nWeeks, toDate) {
     /* a team's tasks: its own, and other teams' tasks its people are assigned to (each keeps its team) */
     const inTeam=new Set(Object.keys(people).filter(id=>(people[id].teams||[]).some(x=>x[0]===t.id))), involves=k=>k.team_id===t.id||idsOf(k).some(id=>inTeam.has(id));
     const capacity=members.reduce((n,id)=>n+(people[id].cap||0),0),assigned=members.reduce((n,id)=>n+hours(id),0),open=tasks.filter(k=>involves(k)&&!k.is_completed);
-    return {id:t.id,name:t.name,color:t.color,open:open.length,workloadHours:open.reduce((n,k)=>n+(k.estimated_minutes||0)/60,0),completed:tasks.filter(k=>involves(k)&&k.is_completed).length,capacity,assigned,utilization:capacity?Math.round(assigned/capacity*100):0};
+    return {id:t.id,name:t.name,color:t.color,open:open.length,workloadHours:open.reduce((n,k)=>n+(k.estimated_minutes||0)/60,0),completed:tasks.filter(k=>involves(k)&&k.is_completed&&(!range||(k.completed_at&&localDate(new Date(k.completed_at))>=range.from&&localDate(new Date(k.completed_at))<=range.to))).length,capacity,assigned,utilization:capacity?Math.round(assigned/capacity*100):0};
   });
   const today = localDate(new Date());
   /* the open tasks once, for every project (a task shared by two projects counts in both) */
@@ -91,6 +100,8 @@ function compute(db, wsId, nWeeks, toDate) {
     const risk = over > 0 || (daysLeft != null && daysLeft < 0) ? "high" : (daysLeft != null && daysLeft <= 7 && p.progress < 70) ? "medium" : "low";
     return { id: p.id, name: p.name, progress: p.progress, remainingHours: Math.round(open.m / 60), open: open.n, overdue: over, daysLeft, risk };
   });
-  return { weeks: weeks.map(w => w.label), created, completed, overdue, avgDays, revisionRate, approvalHrs, timeInStatus, byTeam, byProject };
+  const result = { weeks: weeks.map(w => w.label), created, completed, overdue, avgDays, revisionRate, approvalHrs, timeInStatus, byTeam, byProject };
+  if(range){ const quality=require('./ai-review-report').compute(db,wsId,range); result.period=range; result.bucketStarts=weeks.map(w=>localDate(w.aDate)); result.quality=quality.workspace; result.periodTotals={created:created.reduce((a,n)=>a+n,0),completed:quality.workspace.completedTasks,assets:quality.workspace.assets}; }
+  return result;
 }
 module.exports = { compute };

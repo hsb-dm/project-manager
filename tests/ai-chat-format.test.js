@@ -71,7 +71,7 @@ test("the key goes only to AI providers: the known ones, Azure resources, and wh
 test("the chat route sends what the format module builds", () => {
   const src = require("node:fs").readFileSync(require("node:path").join(__dirname, "../server/server.js"), "utf8");
   const route = src.slice(src.indexOf('route("POST", "/api/ai/chat"'), src.indexOf("/* v39 Generative Expand"));
-  assert.match(route, /aiChatFormat\.chatRequest\(c, system, msgs\)/);
+  assert.match(route, /aiChatFormat\.chatRequest\(c, system, msgs, reportEntry\)/);
   assert.match(route, /aiChatFormat\.chatText\(req\.kind, j\)/);
   assert.ok(!/messages: \[\{ role: "system"/.test(route), "no second copy of the request shape in the route");
 });

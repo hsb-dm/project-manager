@@ -69,7 +69,7 @@ test("the snapshot counts each person's assets by month and project, slim tasks 
     expect(ctx).toContain("- " + name + " (member of " + teamName + "): " + r.cur + ": " + teamName + " tasks=1 assets=4 of 6 (= all their work)");
     expect(r.live).toContain("**" + name + "** menghasilkan **4** aset di tim **" + teamName + "** pada " + r.monthId + " (bulan ini), dari **1** task selesai milik tim itu. Total tim pada " + r.monthId + " (bulan ini): 6 aset dari 1 task.");
     /* the person page's own count, for the same data */
-    expect(r.ma).toEqual({ total: 9, delivered: 7, month: 4, attributed: true });
+    expect(r.ma).toEqual({ total: 4, delivered: 4, month: 4, attributed: false });
     /* her project, month by month, and her line in each month */
     expect(ctx).toContain("- " + proj + ": " + r.cur + " tasks=2 assets=10; " + r.m3 + " tasks=1 assets=3 | all time: tasks=3 assets=13");
     const px = ctx.slice(ctx.indexOf("MONTHLY OUTPUT BY PERSON x PROJECT"), ctx.indexOf("\nOPEN TASKS ("));

@@ -235,7 +235,7 @@ function aiAnalytics(){
   if(!raw) raw=demoAnalytics();
   var m; try{ AN=raw; m=metrics(); } finally{ AN=keep; }
   var n=m.weeks.length, off=Math.max(0,(raw.weeks||[]).length-n), sl=function(a){ return (a||[]).slice(off,off+n); };
-  return {m:m,src:src,note:note,server:server,n:n,starts:aiWeekStarts(n),raw:{avgDays:sl(raw.avgDays),revisionRate:sl(raw.revisionRate),approvalHrs:sl(raw.approvalHrs)}};
+  return {m:m,src:src,note:note,server:server,n:n,starts:raw.bucketStarts?raw.bucketStarts.slice(off,off+n):aiWeekStarts(n),period:raw.period||null,raw:{avgDays:sl(raw.avgDays),revisionRate:sl(raw.revisionRate),approvalHrs:sl(raw.approvalHrs)}};
 }
 /* One person's review outcomes, exactly as the report's Workload sheet counts them (reportData, src/export.js): the
    versions they uploaded on the tasks they are assigned to, approved or sent back; first pass = a task approved before
@@ -306,11 +306,12 @@ function aiRevisionsIn(from,to){
 function aiOnTime(id,from){ var n=0, ok=0; TASKS.forEach(function(t){ if(t._draft||!isSuccessfulTask(t)||!t.completedAt||!isAssignee(t,id)) return; var day=aiDayKey(new Date(t.completedAt)); if(day<from) return; n++; if(day<=iso(t.due)) ok++; }); return {n:n,ok:ok}; }
 function aiAnalyticsLines(an){
   var m=an.m, raw=an.raw, nz=function(v,u){ return v==null?"-":v+(u||""); }, pc=function(v){ return v==null?"-":Math.round(v*100)+"%"; };
-  var out=["ANALYTICS (from "+an.src+an.note+"; the last "+an.n+" weeks, "+an.starts[0]+" to "+an.starts[an.n-1]+"; weeks start on Monday and the last one is the current week, still running):",
+  var out=["ANALYTICS (from "+an.src+an.note+(an.period?"; selected period "+an.period.from+" to "+an.period.to+"; chart buckets begin on the dates listed":"; the last "+an.n+" weeks, "+an.starts[0]+" to "+an.starts[an.n-1]+"; weeks start on Monday and the last one is the current week, still running")+"):",
     "- totals: created="+m.totalCreated+" completed="+m.totalCompleted+" avg completion="+m.avgCompletion+" days from created to completed (the mean of the weekly averages, Analytics' \"Avg completion\"); team utilization="+m.utilization+"% ("+m.asg+"h of "+m.cap+"h a week)",
     "- by week (overdue = tasks due that week finished late or not yet; avg_days = created to completed; revision = revision requests / versions uploaded; approval_h = hours from upload to approval):"];
   for(var i=0;i<an.n;i++) out.push("  "+an.starts[i]+": created="+m.created[i]+" completed="+m.completed[i]+" overdue="+m.overdue[i]+" avg_days="+nz(raw.avgDays[i])+" revision="+pc(raw.revisionRate[i])+" approval_h="+nz(raw.approvalHrs[i]));
-  out.push("- quality: revision rate="+m.liveRevRate+"% (Analytics' card: tasks with a version sent back / tasks with versions, all loaded tasks); weekly revision rate on average="+m.revRate+"%; approval rate="+m.approvalRate+"% (tasks whose latest version is approved / tasks with versions); average approval time="+m.avgApproval+"h");
+  if(an.period) out.push("- quality in selected period: revision rate="+(m.liveRevRate==null?"no decisions":m.liveRevRate+"%")+" approval rate="+(m.approvalRate==null?"no decisions":m.approvalRate+"%")+"; each is its decision count divided by all approved/revision decisions; pending excluded. Current workload is a live snapshot. Use SERVER REVIEW REPORT for persisted evidence and per-person/team details.");
+  else out.push("- quality: revision rate="+m.liveRevRate+"% (Analytics' card: tasks with a version sent back / tasks with versions, all loaded tasks); weekly revision rate on average="+m.revRate+"%; approval rate="+m.approvalRate+"% (tasks whose latest version is approved / tasks with versions); average approval time="+m.avgApproval+"h");
   var rr=aiRevisionRounds();
   out.push("- revision rounds (versions sent back per task, over the "+rr.tasks+" loaded tasks with versions): average="+rr.avg+", "+rr.sent+" tasks had at least one; most: "+aiFew(rr.top,function(x){ return aiRef(x.t)+" "+x.r+" rounds, up to V"+x.v; }));
   var ex=exportTasks(), ppl=Object.keys(PEOPLE).filter(function(id){ var p=PEOPLE[id]; return p&&p.active!==false&&!p.stakeholder; }).map(function(id){ return {id:id,r:aiReviewOutcomes(id,ex),o:aiOnTime(id,an.starts[0])}; })

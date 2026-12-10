@@ -173,3 +173,14 @@ test('the work no longer grows with the weeks shown, and no photo is read for it
   assert.ok(at8 <= 16, 'a handful of statements, not one per week per figure: ' + at8);
   assert.ok(!seen.some(s => /avatar_data|\bu\.\*/.test(s)), 'the people are read without their photos');
 });
+
+test('selected date ranges have exact boundaries and all-time keeps historical data within bounded chart buckets', () => {
+  const range={from:'2026-12-01',to:'2026-12-31'},a=analytics.compute(db,WS,8,null,range);
+  assert.deepEqual(a.period,range);assert.equal(a.bucketStarts[0],range.from);
+  const expected=db.prepare("SELECT count(*) n,coalesce(sum(t.asset_count),0) assets FROM tasks t JOIN task_statuses s ON s.id=t.status_id WHERE t.workspace_id=? AND s.is_completed=1 AND t.status_id!='declined' AND date(t.completed_at,'localtime') BETWEEN ? AND ?").get(WS,range.from,range.to);
+  assert.equal(a.periodTotals.completed,expected.n);assert.equal(a.periodTotals.assets,expected.assets);
+  const created=db.prepare("SELECT count(*) n FROM tasks WHERE workspace_id=? AND date(created_at,'localtime') BETWEEN ? AND ?").get(WS,range.from,range.to).n;
+  assert.equal(a.created.reduce((n,v)=>n+v,0),created);
+  const single=analytics.compute(db,WS,8,null,{from:'2026-12-10',to:'2026-12-10'});assert.equal(single.weeks.length,1);
+  const all=analytics.compute(db,WS,8,null,{all:true});assert.ok(all.weeks.length<=52);assert.ok(all.period.from<=range.from);
+});
