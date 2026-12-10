@@ -1,8 +1,8 @@
 <script>
 function calDayActions(off,k,items){
   var count=items.filter(function(x){return x.type==='task';}).length;
-  return '<div class="cal-day-actions" onclick="event.stopPropagation()"><button type="button" class="cal-view-tasks" aria-label="'+attr(tr('View all tasks')+' · '+k)+'" title="'+attr(tr('View all tasks'))+'" onclick="calCloseChoices();calAgenda('+jsq(k)+')">'+I.list+'<span>'+tr('All tasks')+' ('+count+')</span></button>'
-    +(canI.createTask()?'<button type="button" class="cal-create-task" aria-label="'+attr(tr('Create task')+' · '+k)+'" title="'+attr(tr('Create task'))+'" onclick="calCloseChoices();newTaskModal({due:'+off+'})">'+I.plus+'<span>'+tr('Create task')+'</span></button>':'')+'</div>';
+  return '<div class="cal-day-actions" onclick="event.stopPropagation()"><button type="button" class="cal-view-tasks" aria-label="'+attr(tr('View all tasks')+' · '+k)+'" title="'+attr(tr('View all tasks'))+'" onclick="calCloseChoices();calAgenda('+jsq(k)+')"><span>'+tr('All tasks')+' ('+count+')</span></button>'
+    +(canI.createTask()?'<button type="button" class="cal-create-task" aria-label="'+attr(tr('Create task')+' · '+k)+'" title="'+attr(tr('Create task'))+'" onclick="calCloseChoices();newTaskModal({due:'+off+'})"><span>'+tr('Create task')+'</span></button>':'')+'</div>';
 }
 function calCloseChoices(){document.querySelectorAll('.cal-day.cal-choosing').forEach(function(el){el.classList.remove('cal-choosing');});if(document.activeElement&&document.activeElement.closest('.cal-day'))document.activeElement.blur();}
 function calChooseDay(cell){

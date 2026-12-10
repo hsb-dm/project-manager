@@ -692,7 +692,7 @@ function avCountRow(tk,ed){
       return '<div class="av-split-row">'+av(id)+'<span class="av-split-name">'+esc(nm)+(assigneesOf(tk).indexOf(id)<0?' <span class="hint">· '+tr("not on the task now")+'</span>':'')+'</span>'
         + (ed?countInputHtml(shown.vals[i],tr("Assets produced by")+" "+nm,"split:"+id,"split"):'<b>'+shown.vals[i]+'</b>')+'</div>'; }).join("")+'</div>'
     + (shown.typed?'':'<p class="hint av-split-guess">'+tr(n?"An estimate until each person's count is typed — from who uploaded the versions, or shared out.":"Type what each person produced; the total adds them up.")+'</p>')
-    + (val?assetSplitOkHtml(val):''):'')+'</div>';
+    + (val?assetSplitOkHtml(val):''):'')+driveCountSplitControls(tk,ed)+'</div>';
 }
 /* folded or open, as this person last left it — folded at first, so it takes one line */
 function assetSplitOpen(){ try{ return localStorage.getItem("cos.avsplit.open."+ME)==="1"; }catch(e){ return false; } }

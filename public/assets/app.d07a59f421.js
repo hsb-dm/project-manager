@@ -3490,8 +3490,8 @@ function deleteTask(id){ var linked=TASKS.filter(function(t){return (t.dependenc
 
 function calDayActions(off,k,items){
   var count=items.filter(function(x){return x.type==='task';}).length;
-  return '<div class="cal-day-actions" onclick="event.stopPropagation()"><button type="button" class="cal-view-tasks" aria-label="'+attr(tr('View all tasks')+' · '+k)+'" title="'+attr(tr('View all tasks'))+'" onclick="calCloseChoices();calAgenda('+jsq(k)+')">'+I.list+'<span>'+tr('All tasks')+' ('+count+')</span></button>'
-    +(canI.createTask()?'<button type="button" class="cal-create-task" aria-label="'+attr(tr('Create task')+' · '+k)+'" title="'+attr(tr('Create task'))+'" onclick="calCloseChoices();newTaskModal({due:'+off+'})">'+I.plus+'<span>'+tr('Create task')+'</span></button>':'')+'</div>';
+  return '<div class="cal-day-actions" onclick="event.stopPropagation()"><button type="button" class="cal-view-tasks" aria-label="'+attr(tr('View all tasks')+' · '+k)+'" title="'+attr(tr('View all tasks'))+'" onclick="calCloseChoices();calAgenda('+jsq(k)+')"><span>'+tr('All tasks')+' ('+count+')</span></button>'
+    +(canI.createTask()?'<button type="button" class="cal-create-task" aria-label="'+attr(tr('Create task')+' · '+k)+'" title="'+attr(tr('Create task'))+'" onclick="calCloseChoices();newTaskModal({due:'+off+'})"><span>'+tr('Create task')+'</span></button>':'')+'</div>';
 }
 function calCloseChoices(){document.querySelectorAll('.cal-day.cal-choosing').forEach(function(el){el.classList.remove('cal-choosing');});if(document.activeElement&&document.activeElement.closest('.cal-day'))document.activeElement.blur();}
 function calChooseDay(cell){
@@ -3884,13 +3884,24 @@ function taskUploadQueue(tid){ window._taskUploads=window._taskUploads||{}; retu
 function taskUploadPendingHtml(tk){ var q=taskUploadQueue(tk.id); if(!q.length)return ""; return '<div class="file-upload-pending">'+q.map(function(x){ var r=x.upId?uploadById(x.upId):null; return '<div class="file pending'+(r?' up-row':'')+'"'+(r?' data-upwait="'+attr(r.id)+'"':'')+'>'+(x.preview?'<span class="fthumb" style="background-image:url('+attr(x.preview)+')"></span>':fileIcon({type:x.type,name:x.name}))+'<div style="min-width:0'+(r?';flex:1':'')+'"><div class="t">'+esc(x.name)+'</div>'+(r?'<div class="m">'+uploadTextHtml(r)+'<span>· '+esc(uploadDestLabel(r))+'</span></div>'+uploadBarHtml(r):'<div class="m"><span class="badge">'+tr("Uploading…")+'</span><span>'+esc(x.size)+'</span><span>· Google Drive</span></div>')+'</div>'+(r?upCancelBtnHtml(r,x.name):'<span class="spinner" aria-label="'+attr(tr("Uploading"))+'"></span>')+'</div>'; }).join("")+'</div>'; }
 function taskUploadGone(tid,x){ var q=taskUploadQueue(tid), i=q.indexOf(x); if(i>=0) q.splice(i,1); if(x.preview) try{ URL.revokeObjectURL(x.preview); }catch(e){}
   if(x.upId) document.querySelectorAll('.file.pending[data-upwait="'+x.upId+'"]').forEach(function(el){ el.remove(); }); }
+function assetLinkHtml(f,html,cls){
+  if(!f.url||!/^https?:\/\//i.test(f.url))return html;
+  if(cls==='file-icon-link'&&f.preview)return html;
+  return '<a class="file-asset-link '+cls+'" href="'+attr(f.url)+'" data-name="'+attr(f.name||f.url)+'" aria-label="'+attr((cls==='file-icon-link'?tr('Open link')+': ':'')+(f.name||f.url))+'" onclick="return assetLinkClick(event,this)">'+html+'</a>';
+}
+function assetLinkClick(e,el){
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return true;
+  e.preventDefault();e.stopPropagation();
+  if(typeof linkCardOpen==='function')linkCardOpen(el);else openExternal(el.getAttribute('href'));
+  return false;
+}
 function filesView(tk,nested){ var ed=tk._draft||canI.editTask(tk); var drive=typeof driveIcon==="function"?driveIcon():I.cloud; var h=(nested?"":assetPanel(tk,ed))+(ed?'<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">'+(tk._draft?'':'<button class="btn sm primary" onclick="attachLocal(true)">'+I.up+'Upload images</button>')+'<button class="btn sm" onclick="attachLocal()">'+I.up+'Upload file</button><button class="btn sm" onclick="linkCloudModal(\'task\')">'+drive+'Link Google Drive</button><button class="btn sm" onclick="attachTaskLinkModal()">'+I.link+tr("Attach link")+'</button><button class="btn sm" onclick="attachAssetModal()">'+I.assets.replace('class="i"','')+'Attach from library</button></div>':'');
   h+=(gdAuto()?'<div class="hint" style="margin:-6px 0 10px">'+drive+' '+tr("Uploads go straight to your Google Drive")+(gdCfg().folderId?' '+tr("folder"):'')+' — '+tr("the server only keeps the link.")+'</div>'
      :(storageMode()==="server"&&API.on?'<div class="hint" style="margin:-6px 0 10px">'+tr("Files are kept on this server.")+'</div>':''));
   var pending=taskUploadPendingHtml(tk); if (!tk.files.length) return h+pending+emptyBox(tk._draft?tr("No files yet"):"No files attached",tk._draft?tr("Attach a working file, a Google Drive link or any HTTPS link. Reference images go in the description."):"Upload a working file, link one from Google Drive, or attach any HTTPS link.",drive);
   var imgs=tk.files.filter(function(f){ return f.preview; }); h+=imgs.length?'<div class="fgallery">'+imgs.map(function(f){ return '<div class="fg" style="background-image:url('+attr(f.preview)+')" onclick="previewFile(\''+f.id+'\')" title="'+attr(f.name)+'"><span>'+esc(f.name)+'</span></div>'; }).join("")+'</div>':'';
   return h+pending+tk.files.map(function(f,i){ return fileRowHtml(tk,f,i,ed); }).join(""); }
-function fileRowHtml(tk,f,i,ed,o){ o=o||{}; return '<div class="file'+(o.cls?" "+o.cls:"")+'" data-fid="'+attr(f.id)+'">'+((f.url&&typeof isGoogleLink==="function"&&isGoogleLink(f.url)&&typeof driveIcon==="function")?'<span class="ficon ficon-drive">'+googleIcon(f.url)+'</span>':(f.url&&!f.preview&&typeof brandOf==="function"&&brandOf(f.url))?'<span class="ficon ficon-drive ficon-brand" title="'+attr(brandOf(f.url).name)+'">'+brandIconHtml(f.url,20)+'</span>':fileThumb(f))+'<div style="min-width:0"><div class="t">'+esc(f.name)+(o.tag||"")+'</div><div class="m">'+srcBadge(srcOf(f))+'<span>'+esc(f.size)+'</span><span>·</span><span>'+ago(f.ago,f.createdAt)+'</span>'+((f.url&&(typeof fileUrlLabel==="function"?fileUrlLabel(f.url):f.url)!==f.name)?'<span>·</span><span class="mono" style="overflow:hidden;text-overflow:ellipsis" title="'+attr(f.url)+'">'+esc(typeof fileUrlLabel==="function"?fileUrlLabel(f.url):f.url)+'</span>':'')+(o.meta||"")+'</div></div><div class="file-acts'+(o.btns?' two':'')+'">'+(o.btns?'<div class="fa-line fa-task">'+o.btns+'</div>':'')+'<div class="fa-line fa-file">'+(o.view||"")+((f.preview||f.driveId||(f.url&&typeof embedFor==="function"&&embedFor(f.url)))?'<button class="btn xs" onclick="previewFile(\''+f.id+'\')">'+I.eye+tr("Preview")+'</button>':'')+((f.preview||f.driveId||(f.url&&/^https?:/i.test(f.url)))?'<button class="btn xs" title="'+attr(tr("Save to device"))+'" onclick="saveFile('+attr(JSON.stringify({name:f.name,img:f.preview||"",url:f.url||"",driveId:f.driveId||null}))+')">'+I.download+tr("Save")+'</button>':'')+(f.url?'<button class="btn xs" onclick="openExternal('+jsq(f.url)+')">'+I.ext+(f.driveId?'Drive':tr("Open"))+'</button>':'')+(ed?'<button class="iconbtn flat file-del" style="width:26px;height:26px" aria-label="'+attr(tr("Remove file"))+'" title="'+attr(tr("Remove file"))+'" onclick="removeFile('+i+')">'+I.trash+'</button>':'')+'</div></div></div>'; }
+function fileRowHtml(tk,f,i,ed,o){ o=o||{}; return '<div class="file'+(o.cls?" "+o.cls:"")+'" data-fid="'+attr(f.id)+'">'+assetLinkHtml(f,((f.url&&typeof isGoogleLink==="function"&&isGoogleLink(f.url)&&typeof driveIcon==="function")?'<span class="ficon ficon-drive">'+googleIcon(f.url)+'</span>':(f.url&&!f.preview&&typeof brandOf==="function"&&brandOf(f.url))?'<span class="ficon ficon-drive ficon-brand" title="'+attr(brandOf(f.url).name)+'">'+brandIconHtml(f.url,20)+'</span>':fileThumb(f)),'file-icon-link')+'<div style="min-width:0"><div class="t">'+assetLinkHtml(f,esc(f.name),'file-title-link')+(o.tag||"")+'</div><div class="m">'+assetLinkHtml(f,srcBadge(srcOf(f)),'file-source-link')+'<span>'+esc(f.size)+'</span><span>·</span><span>'+ago(f.ago,f.createdAt)+'</span>'+((f.url&&(typeof fileUrlLabel==="function"?fileUrlLabel(f.url):f.url)!==f.name)?'<span>·</span><span class="mono" style="overflow:hidden;text-overflow:ellipsis" title="'+attr(f.url)+'">'+assetLinkHtml(f,esc(typeof fileUrlLabel==="function"?fileUrlLabel(f.url):f.url),'file-url-link')+'</span>':'')+(o.meta||"")+'</div></div><div class="file-acts'+(o.btns?' two':'')+'">'+(o.btns?'<div class="fa-line fa-task">'+o.btns+'</div>':'')+'<div class="fa-line fa-file">'+(o.view||"")+((f.preview||f.driveId||(f.url&&typeof embedFor==="function"&&embedFor(f.url)))?'<button class="btn xs" onclick="previewFile(\''+f.id+'\')">'+I.eye+tr("Preview")+'</button>':'')+((f.preview||f.driveId||(f.url&&/^https?:/i.test(f.url)))?'<button class="btn xs" title="'+attr(tr("Save to device"))+'" onclick="saveFile('+attr(JSON.stringify({name:f.name,img:f.preview||"",url:f.url||"",driveId:f.driveId||null}))+')">'+I.download+tr("Save")+'</button>':'')+(f.url?'<button class="btn xs" onclick="openExternal('+jsq(f.url)+')">'+I.ext+(f.driveId?'Drive':tr("Open"))+'</button>':'')+(ed?'<button class="iconbtn flat file-del" style="width:26px;height:26px" aria-label="'+attr(tr("Remove file"))+'" title="'+attr(tr("Remove file"))+'" onclick="removeFile('+i+')">'+I.trash+'</button>':'')+'</div></div></div>'; }
 function origLabel(url,short){ if(/^[/]files[/]/.test(String(url||""))) return tr(short?"Original":"Open original"); if(typeof isDriveUrl!=="function"||isDriveUrl(url)) return short?"Drive":tr("Open in Google Drive"); return tr(short?"Link":"Open link"); }
 function openExternalNow(url){ if (/^[/]files[/]/.test(String(url||""))) return window.open(url,"_blank","noopener"); if (/^https?:/.test(url)) window.open(url,"_blank","noopener"); else toast("Opens in the connected storage: "+url); }
 function openExternal(url,name){ if(!/^https?:/.test(url)) return openExternalNow(url); externalLinkPop(url,name); }
@@ -14665,7 +14676,7 @@ function avCountRow(tk,ed){
       return '<div class="av-split-row">'+av(id)+'<span class="av-split-name">'+esc(nm)+(assigneesOf(tk).indexOf(id)<0?' <span class="hint">· '+tr("not on the task now")+'</span>':'')+'</span>'
         + (ed?countInputHtml(shown.vals[i],tr("Assets produced by")+" "+nm,"split:"+id,"split"):'<b>'+shown.vals[i]+'</b>')+'</div>'; }).join("")+'</div>'
     + (shown.typed?'':'<p class="hint av-split-guess">'+tr(n?"An estimate until each person's count is typed — from who uploaded the versions, or shared out.":"Type what each person produced; the total adds them up.")+'</p>')
-    + (val?assetSplitOkHtml(val):''):'')+'</div>';
+    + (val?assetSplitOkHtml(val):''):'')+driveCountSplitControls(tk,ed)+'</div>';
 }
 function assetSplitOpen(){ try{ return localStorage.getItem("cos.avsplit.open."+ME)==="1"; }catch(e){ return false; } }
 function assetSplitToggle(){ var on=!assetSplitOpen(); try{ localStorage.setItem("cos.avsplit.open."+ME,on?"1":"0"); }catch(e){} renderDrawer(); }
@@ -19403,16 +19414,17 @@ function driveCountBadge(tk){
 }
 function driveCountControls(tk,ed){
   var a=tk.meta&&tk.meta.assetCountAuto, on=gdCfg().assetCountAuto===true;
-  return driveCountBadge(tk)+(a&&a.error?'<span class="hint" role="status">'+esc(a.error)+'</span>':'')
+  return driveCountBadge(tk)+(on&&a&&(a.error||a.note)?'<span class="hint" role="status">'+esc(a.error||a.note)+'</span>':'')
     +(ed&&on&&!tk._draft?'<button class="btn xs ghost" type="button" onclick="driveCountRefresh()">Hitung ulang</button>':'');
 }
+function driveCountSplitControls(tk,ed){return gdCfg().assetCountAuto===true?'<div class="drive-count-status">'+driveCountControls(tk,ed)+'</div>':'';}
 var DRIVE_COUNT_BUSY=false;
 function driveCountRefresh(){
   var tk=task(S.drawerTask); if(!tk||!API.on||DRIVE_COUNT_BUSY) return;
   DRIVE_COUNT_BUSY=true;
   apiFetch('POST','/api/tasks/'+encodeURIComponent(tk.id)+'/asset-count/refresh',{}).then(function(d){
     replaceInto(tk,hTask(d)); requestRefresh();
-    var error=d.meta&&d.meta.assetCountAuto&&d.meta.assetCountAuto.error;
+    var error=d.meta&&d.meta.assetCountAuto&&(d.meta.assetCountAuto.error||d.meta.assetCountAuto.note);
     toast(error||'Asset count diperbarui',error?'bad':undefined);
   }).catch(function(e){ toast(e.message,'bad'); }).finally(function(){ DRIVE_COUNT_BUSY=false; });
 }
@@ -19422,20 +19434,37 @@ function driveCountSettings(){
     '<label class="pref"><span class="pl"><b>Hitung otomatis dari folder final asset</b><span>Jumlah image dan video termasuk subfolder. Approval final asset dan validasi team lead tetap diperlukan seperti biasa.</span></span>'
     +'<input type="checkbox" role="switch" aria-label="Hitung otomatis asset count"'+(on?' checked':'')+(!ed||!API.on?' disabled':'')+' onchange="driveCountToggle(this.checked)"></label>'
     +'<p class="hint">Setelah mengaktifkan, hubungkan ulang akun bersama Google Drive di Integrations untuk memberikan izin baca metadata. Akun tersebut harus memiliki akses folder final asset. Link folder dihitung saat disimpan; gunakan tombol di bawah untuk memperbarui isi folder yang berubah.</p>'
-    +'<div id="driveCountResult" role="status"></div>',
+    +'<div id="driveCountResult" role="status">'+driveCountResultHtml()+'</div>',
     ed?'<button class="btn primary" type="button"'+(!on||!API.on||DRIVE_COUNT_BUSY?' disabled':'')+' onclick="driveCountRecount(this)">'+(DRIVE_COUNT_BUSY?'Menghitung…':'Hitung ulang semua task aktif')+'</button>':'',I.sync);
 }
 function driveCountToggle(on){
   var cfg=gdCfg(), old=cfg.assetCountAuto; cfg.assetCountAuto=on;
   Promise.resolve(persistWS()).then(function(saved){if(saved===false){cfg.assetCountAuto=old;renderScreen(false);return;} renderScreen(false);toast(on?'Hitung otomatis aktif. Hubungkan ulang Google Drive untuk izin baca metadata.':'Hitung otomatis dinonaktifkan');},function(e){cfg.assetCountAuto=old;renderScreen(false);toast(e.message,'bad');});
 }
+var DRIVE_COUNT_RESULT={key:null,value:null};
+function driveCountResultKey(){return 'cos.drive-count.result.'+String(WS.id||'')+'.'+String(ME||'');}
+function driveCountResultGet(){var key=driveCountResultKey();if(DRIVE_COUNT_RESULT.key!==key){var value=null;try{value=JSON.parse(sessionStorage.getItem(key)||'null');}catch(e){}DRIVE_COUNT_RESULT={key:key,value:value};}return DRIVE_COUNT_RESULT.value;}
+function driveCountResultSave(result){var key=driveCountResultKey();DRIVE_COUNT_RESULT={key:key,value:result};try{sessionStorage.setItem(key,JSON.stringify(result));}catch(e){}}
+function driveCountResultHtml(){
+  var saved=driveCountResultGet(),r=saved&&saved.summary,h=DRIVE_COUNT_BUSY?'<p>Menghitung folder final pada task aktif…</p>':'';
+  if(!saved)return h;
+  h+='<p class="hint">Hasil terakhir · '+esc(saved.at||'')+'</p>';
+  if(saved.error)return h+'<p>'+esc(saved.error)+'</p>';
+  if(!r)return h;
+  h+='<p>'+r.updated+' task diperbarui · '+r.skipped+' dilewati · '+(r.errors||[]).length+' gagal</p>';
+  (r.results||[]).forEach(function(x){h+='<p class="hint">'+esc(x.id+(x.title?' · '+x.title:'')+': '+x.images+' image + '+x.videos+' video = '+x.total+' asset')+(x.total===0?' — folder berhasil dibaca, tidak ditemukan image/video.':'')+'</p>';});
+  (r.errors||[]).forEach(function(x){h+='<p class="hint">'+esc(x.id+': '+x.error)+'</p>';});
+  if((r.skippedTasks||[]).length)h+='<details><summary>Alasan task dilewati ('+r.skippedTasks.length+')</summary>'+r.skippedTasks.map(function(x){return '<p class="hint">'+esc(x.id+(x.title?' · '+x.title:'')+': '+x.reason)+'</p>';}).join('')+'</details>';
+  if(saved.refreshError)h+='<p class="hint">Hitungan tersimpan. Penyegaran board gagal: '+esc(saved.refreshError)+'</p>';
+  return h;
+}
+function driveCountRepaint(){if(S.screen==='settings'&&S.settingsTab==='automation')renderScreen(false);}
 function driveCountRecount(btn){
-  if(DRIVE_COUNT_BUSY) return; DRIVE_COUNT_BUSY=true; btn.disabled=true; btn.textContent='Menghitung…';
+  if(DRIVE_COUNT_BUSY)return;DRIVE_COUNT_BUSY=true;driveCountRepaint();
   apiFetch('POST','/api/cloud/gdrive/asset-count/recount',{}).then(function(r){
-    var el=document.getElementById('driveCountResult');
-    if(el) el.innerHTML='<p>'+r.updated+' task diperbarui · '+r.skipped+' dilewati · '+r.errors.length+' gagal</p>'+r.errors.map(function(e){return '<p class="hint">'+esc(e.id+': '+e.error)+'</p>';}).join('');
-    toast('Penghitungan ulang selesai');
-  }).catch(function(e){toast(e.message,'bad');}).finally(function(){DRIVE_COUNT_BUSY=false;btn.disabled=false;btn.textContent='Hitung ulang semua task aktif';});
+    var result={at:new Date().toLocaleString(),summary:r};driveCountResultSave(result);
+    return reloadAll().catch(function(e){result.refreshError=e.message;driveCountResultSave(result);}).then(function(){toast('Penghitungan ulang selesai. Rincian tersimpan di Automation.');});
+  }).catch(function(e){driveCountResultSave({at:new Date().toLocaleString(),error:e.message});toast(e.message,'bad');}).finally(function(){DRIVE_COUNT_BUSY=false;driveCountRepaint();});
 }
 (function(){var base=setAutomation;setAutomation=function(){return base.apply(this,arguments)+driveCountSettings();};})();
 

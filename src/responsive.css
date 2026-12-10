@@ -2378,6 +2378,8 @@ body.bulk-on .bulk-selectable {
   .cal-day-actions button{display:flex;justify-content:center;align-items:center;gap:4px;min-height:28px;flex:1;border:0;border-radius:5px;padding:3px 5px;font:500 10px var(--font-ui);background:transparent;color:var(--color-text-secondary);cursor:pointer;white-space:nowrap}
   .cal-day-actions button:hover,.cal-day-actions button:focus-visible{background:var(--color-primary-soft);color:var(--color-primary)}
   .cal-day-actions .i{width:13px;height:13px;flex:none}
+  .cal-day-actions button{text-align:center;justify-content:center;flex:1 1 0}
+  .cal-day-actions button span{flex:0 0 auto;margin:0;text-align:center}
   .cal-day.today{outline:none;box-shadow:none}
   .cal-day.today .dn{margin:-6px -6px 3px;padding:4px 6px;min-height:22px;background:var(--color-primary);color:#fff}
   .cal-day.today .dn span:first-child{background:transparent;color:inherit;border-radius:0;padding:0;font-size:inherit;font-weight:600;box-shadow:none;min-width:0;min-height:0}

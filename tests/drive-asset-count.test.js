@@ -12,6 +12,8 @@ test('final source prefers approved versions, excludes comments, validates Googl
   assert.equal(source({ files: [{ url: folder('comment') }], comments: [{ text: folder('comment') }] }), null);
   assert.equal(source({ meta: { finalFiles: ['promoted'] }, files: [{ id: 'promoted', url: folder('comment') }], comments: [{ text: folder('comment') }] }).id, 'comment');
   assert.equal(source({ files: [{ url: folder('final') }] }).id, 'final');
+  assert.equal(folderLink('https://drive.google.com/folders/short').id,'short');
+  assert.equal(source({versions:[{n:1,state:'approved',driveUrl:'https://docs.google.com/presentation/d/proposal/edit'}],files:[{url:folder('final')}] }).id,'final','a non-folder approved version must not hide final media folder');
 });
 
 test('counts paginated image/video media recursively, ignores docs, deduplicates, passes resource key', async () => {
@@ -71,8 +73,18 @@ test('concurrent folder replacement discards in-flight results; recount requires
   await assert.rejects(s.routes['/api/cloud/gdrive/asset-count/recount']({}), /Forbidden/);
   s.content.versions[0].driveUrl = folder('root');
   s.db.exec("UPDATE tasks SET status_id='done'");
-  assert.deepEqual(await s.routes['/api/cloud/gdrive/asset-count/recount']({ admin: true }), { updated: 0, skipped: 0, errors: [] });
+  assert.deepEqual(await s.routes['/api/cloud/gdrive/asset-count/recount']({ admin: true }), { updated: 0, skipped: 0, errors: [], results: [], skippedTasks: [] });
   s.db.exec("UPDATE tasks SET status_id='active',is_hidden=1");
   assert.equal((await s.routes['/api/cloud/gdrive/asset-count/recount']({ admin: true })).updated, 0);
   s.setEnabled(false); assert.deepEqual(await s.feature.refresh('T-1'), { skipped: true });
+});
+
+test('recount reports exact media totals; comment folders produce a visible reason until promoted to final',async t=>{
+  const s=setup(t);s.content.versions=[{n:1,state:'approved',driveUrl:'https://docs.google.com/presentation/d/proposal/edit'}];
+  s.content.files=[{id:'folder',name:'Final folder',url:folder('root')}];s.content.comments=[{text:folder('root')}];
+  let r=await s.routes['/api/cloud/gdrive/asset-count/recount']({admin:true});
+  assert.equal(r.skipped,1);assert.match(r.skippedTasks[0].reason,/Mark as final/);assert.match(s.read().meta.assetCountAuto.note,/Mark as final/);assert.equal(s.read().assetCount,9);
+  const m=s.read().meta;m.finalFiles=['folder'];s.db.prepare('UPDATE tasks SET meta=? WHERE id=?').run(JSON.stringify(m),'T-1');
+  r=await s.routes['/api/cloud/gdrive/asset-count/recount']({admin:true});
+  assert.equal(r.updated,1);assert.deepEqual([r.results[0].images,r.results[0].videos,r.results[0].total],[1,0,1]);assert.equal(s.read().assetCount,1);assert.equal(s.read().versions[0].state,'approved');assert.equal(s.read().meta.assetSplitOk.by,'lead');
 });

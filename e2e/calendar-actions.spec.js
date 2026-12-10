@@ -7,6 +7,10 @@ test('date cells offer agenda or creation and clearly identify today on desktop 
   });
   const today=page.locator('.cal-grid .cal-day.today');await expect(today).toHaveAttribute('aria-current','date');
   await today.hover();await expect(today.locator('.cal-day-actions')).toBeVisible();
+  for(const button of await today.locator('.cal-day-actions button').all()){
+    const b=await button.boundingBox(),s=await button.locator('span').boundingBox();
+    expect(Math.abs((b.x+b.width/2)-(s.x+s.width/2))).toBeLessThan(1);
+  }
   await expect(page.locator('#drawer.open')).toHaveCount(0);
   await today.locator('.cal-view-tasks').click();await expect(page.locator('#modal .cal-more-list .row')).toHaveCount(5);
   await expect(page.locator('#modal .cal-more-list')).toContainText('Calendar choice 4');await page.evaluate(()=>closeModal());
