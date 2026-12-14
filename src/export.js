@@ -92,6 +92,7 @@ function taskAssetSplit(t){
 
 /* Returns { by: {userId: count}, exact: bool, how } for one task. */
 function taskAssetCredit(t){
+  if(typeof AssetDistribution!=='undefined'&&AssetDistribution.isAuto(t)){var a=AssetDistribution.state(t);return {by:a.by,exact:true,how:'split',unassigned:a.unassigned,conflict:a.conflict};}
   var total=+t.assetCount||0;
   if(!total) return {by:{},exact:true,how:""};
   var by={},add=function(id,n){ if(!id)return; by[id]=(by[id]||0)+n; };

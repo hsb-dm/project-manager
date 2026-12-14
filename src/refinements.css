@@ -948,6 +948,15 @@ body.auth #tabbar,body.auth #sheet,body.auth #aiFab,body.auth #msgFab,body.auth 
 .file-title-link{font-weight:inherit}
 .drive-count-status{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px}
 .drive-count-status .hint{flex:1;min-width:180px}
+.av-distribution{display:block!important}
+.av-distribution-head,.av-distribution-summary,.av-distribution-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px}
+.av-distribution-summary{padding-top:0;color:var(--color-text-secondary);font-size:12px}
+.av-distribution-summary span{padding:5px 9px;border-radius:8px;background:var(--color-surface-sunken)}
+.av-distribution-add{display:flex;align-items:center;gap:8px;padding:10px 12px;font-size:12px}
+.av-distribution-warning{margin:8px 12px;padding:10px;border-radius:8px;background:var(--color-warning-soft);color:var(--color-text-primary);font-size:12px}
+.av-distribution .av-split-rows{display:block}
+.av-distribution .drive-count-status .badge{display:none}
+.av-split-row input[type="number"]{width:64px;text-align:center}
 .team-period input{max-width:100%;padding:6px 8px;border:1px solid var(--color-border);border-radius:6px;background:var(--color-surface);color:var(--color-text-primary)}
 
 .kb-folder-sec{display:flex!important;align-items:center;gap:6px}.kb-folder-sec span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.kb-folder-sec button{display:grid;place-items:center;width:24px;height:24px;padding:0;border-radius:7px;color:var(--color-text-tertiary)}.kb-folder-sec button:hover{background:var(--color-danger-soft);color:var(--color-danger)}.kb-folder-sec button svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2}
@@ -1109,6 +1118,7 @@ body.auth #tabbar,body.auth #sheet,body.auth #aiFab,body.auth #msgFab,body.auth 
 [data-theme="dark"]{--color-danger:#EF4444}
 /* v31: while the real session loads, never show the demo identity or demo counters */
 html.zc-booting #meBtn,html.zc-booting .cnt,html.zc-booting #notifDot,html.zc-booting #msgFabBadge,html.zc-booting #conn{visibility:hidden}
+.conn{pointer-events:none}
 .conn.off i{background:var(--color-danger)}
 /* v31 legibility floor: status badges, labels and eyebrows went down to 9 px. */
 .sb{font-size:10.5px!important}

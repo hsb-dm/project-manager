@@ -42,6 +42,8 @@ module.exports = function scoringAssets(db, WS_ID, d) {
   /* who is credited with a task's assets — the reports' rule (src/export.js taskAssetCredit), on the stored task:
      {by: {userId: count}, exact, how: "split" | "uploads" | "assignees" | ""} */
   function credit(t) {
+    const distribution=require('../shared/asset-distribution');
+    if(distribution.isAuto(t)){const a=distribution.state(t);return {by:a.by,exact:true,how:'split',unassigned:a.unassigned};}
     const total = +t.assetCount || 0;
     if (!total) return { by: {}, exact: true, how: "" };
     const by = {}, add = (id, n) => { if (!id) return; by[id] = (by[id] || 0) + n; };

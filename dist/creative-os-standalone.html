@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light" data-density="comfortable" data-radius="round" data-font="system">
 <head>
 <meta charset="UTF-8">
-<meta name="zc-build" content="48a68eff8a3f">
+<meta name="zc-build" content="7424932e9838">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){ var Z=window.ZC_EARLY={i18nSrc:""}; if(!/^https?:$/.test(location.protocol)||typeof fetch!=="function") return;
@@ -1235,6 +1235,15 @@ body.auth #tabbar,body.auth #sheet,body.auth #aiFab,body.auth #msgFab,body.auth 
 .file-title-link{font-weight:inherit}
 .drive-count-status{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px}
 .drive-count-status .hint{flex:1;min-width:180px}
+.av-distribution{display:block!important}
+.av-distribution-head,.av-distribution-summary,.av-distribution-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px}
+.av-distribution-summary{padding-top:0;color:var(--color-text-secondary);font-size:12px}
+.av-distribution-summary span{padding:5px 9px;border-radius:8px;background:var(--color-surface-sunken)}
+.av-distribution-add{display:flex;align-items:center;gap:8px;padding:10px 12px;font-size:12px}
+.av-distribution-warning{margin:8px 12px;padding:10px;border-radius:8px;background:var(--color-warning-soft);color:var(--color-text-primary);font-size:12px}
+.av-distribution .av-split-rows{display:block}
+.av-distribution .drive-count-status .badge{display:none}
+.av-split-row input[type="number"]{width:64px;text-align:center}
 .team-period input{max-width:100%;padding:6px 8px;border:1px solid var(--color-border);border-radius:6px;background:var(--color-surface);color:var(--color-text-primary)}
 
 .kb-folder-sec{display:flex!important;align-items:center;gap:6px}.kb-folder-sec span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.kb-folder-sec button{display:grid;place-items:center;width:24px;height:24px;padding:0;border-radius:7px;color:var(--color-text-tertiary)}.kb-folder-sec button:hover{background:var(--color-danger-soft);color:var(--color-danger)}.kb-folder-sec button svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2}
@@ -1376,6 +1385,7 @@ body.auth #tabbar,body.auth #sheet,body.auth #aiFab,body.auth #msgFab,body.auth 
 :root:not([data-theme="dark"]){--color-danger:#DC2626}
 [data-theme="dark"]{--color-danger:#EF4444}
 html.zc-booting #meBtn,html.zc-booting .cnt,html.zc-booting #notifDot,html.zc-booting #msgFabBadge,html.zc-booting #conn{visibility:hidden}
+.conn{pointer-events:none}
 .conn.off i{background:var(--color-danger)}
 .sb{font-size:10.5px!important}
 .lbl{font-size:max(10.5px,1em)}
@@ -4262,7 +4272,7 @@ body.bulk-on .bulk-selectable {
   .cal-day-actions .i{width:13px;height:13px;flex:none}
   .cal-day-actions button{text-align:center;justify-content:center;flex:1 1 0}
   .cal-day-actions button span{flex:0 0 auto;margin:0;text-align:center}
-  .cal-day.today{outline:none;box-shadow:none;background:color-mix(in srgb,var(--color-primary) 5%,var(--color-surface))}
+  .cal-day.today{outline:none;box-shadow:0 4px 20px color-mix(in srgb,var(--color-primary) 15%,transparent);background:color-mix(in srgb,var(--color-primary) 13%,var(--color-surface))}
   .cal-day.today .dn{margin:0 0 2px;padding:4px 7px;min-height:22px;border-radius:8px;background:var(--color-primary);color:#fff}
   .cal-day.today .dn span:first-child{background:transparent;color:inherit;border-radius:0;padding:0;font-size:inherit;font-weight:600;box-shadow:none;min-width:0;min-height:0}
   .cal-day.today .dn small,.cal-day.today .todaytag{color:#fff}
@@ -6735,6 +6745,30 @@ analytics:{ created:[9,11,8,12,10,14,13,11], completed:[7,9,10,8,11,12,9,6], ove
   byType:{ "Social":3.2, "Banner":4.1, "Print":5.6, "Video":7.8, "App UI":6.4, "Doc":4.9 }, revisionByProject:{ p1:0.38, p2:0.29, p3:0.45, p4:0.12, p5:0.0 }, timeInStatus:{ backlog:3.1, todo:2.4, progress:3.6, review:1.2, revision:1.8, approved:0.6, delivered:0.9 } }
 }; });
 
+
+;/* shared/asset-distribution.js */
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.AssetDistribution=factory();})(typeof globalThis!=='undefined'?globalThis:this,function(){
+  const whole=n=>Number.isFinite(+n)?Math.max(0,Math.round(+n)):0;
+  function isAuto(t){return !!(t&&t.meta&&t.meta.assetCountAuto&&t.meta.assetCountAuto.at);}
+  function state(t){
+    const total=whole(t&&t.assetCount),entered={},raw=t&&t.meta&&t.meta.assetSplit||{};
+    Object.keys(raw).forEach(id=>{if(/^[-\w.@]{1,80}$/.test(id))entered[id]=whole(raw[id]);});
+    const assigned=Object.values(entered).reduce((a,n)=>a+n,0),conflict=assigned>total;
+    const by={};if(!conflict)Object.keys(entered).forEach(id=>{if(entered[id])by[id]=entered[id];});
+    return {total,entered,by,assigned,distributed:conflict?0:assigned,unassigned:conflict?total:total-assigned,conflict};
+  }
+  function suggest(t,ids){
+    const s=state(t),split=s.conflict?{}:{...s.entered};ids=[...new Set(ids.filter(Boolean))];
+    let left=s.conflict?s.total:s.unassigned;const weights={};
+    (t.versions||[]).forEach(v=>{if(ids.includes(v.by))weights[v.by]=(weights[v.by]||0)+1;});
+    let sum=ids.reduce((n,id)=>n+(weights[id]||0),0),basis=sum?'uploads':'equal';if(!sum){ids.forEach(id=>weights[id]=1);sum=ids.length;}
+    const shares=ids.map(id=>({id,exact:sum?left*(weights[id]||0)/sum:0}));shares.forEach(x=>{x.n=Math.floor(x.exact);});
+    let rest=left-shares.reduce((n,x)=>n+x.n,0);shares.slice().sort((a,b)=>(b.exact-b.n)-(a.exact-a.n)||a.id.localeCompare(b.id)).forEach(x=>{if(rest>0){x.n++;rest--;}});
+    shares.forEach(x=>split[x.id]=(split[x.id]||0)+x.n);
+    return {split,basis,reason:basis==='uploads'?'Saran untuk sisa asset berdasarkan jumlah versi yang diunggah. Unggahan adalah petunjuk; tinjau kontribusi sebenarnya.':'Saran membagi sisa asset secara merata. Sesuaikan dengan kontribusi sebenarnya sebelum diterapkan.'};
+  }
+  return {isAuto,state,suggest};
+});
 
 ;/* shared/gallery-model.js */
 (function(root){
@@ -10958,6 +10992,10 @@ function leadTeamCredit(id,tasks){
   if(assetLeadMode()!=="team"||typeof personAssetCredit!=="function") return null;
   var ppl=leadTeamPeople(id); if(!ppl.length) return null;
   var n=0, approx=false; ppl.forEach(function(m){ var c=personAssetCredit(m,tasks); n+=c.raw; if(c.attributed) approx=true; });
+  if(typeof AssetDistribution!=='undefined'){
+    var led=ledTeams(id).map(function(t){return t.id;});
+    (tasks||[]).forEach(function(t){if(!AssetDistribution.isAuto(t))return;var owner=t.team||primaryTeam(assigneesOf(t)[0]);if(led.indexOf(owner)>=0)n+=AssetDistribution.state(t).unassigned;});
+  }
   return {count:Math.round(n),attributed:approx};
 }
 function leadTeamAssets(id){
@@ -16280,6 +16318,7 @@ function taskAssetSplit(t){
 }
 
 function taskAssetCredit(t){
+  if(typeof AssetDistribution!=='undefined'&&AssetDistribution.isAuto(t)){var a=AssetDistribution.state(t);return {by:a.by,exact:true,how:'split',unassigned:a.unassigned,conflict:a.conflict};}
   var total=+t.assetCount||0;
   if(!total) return {by:{},exact:true,how:""};
   var by={},add=function(id,n){ if(!id)return; by[id]=(by[id]||0)+n; };
@@ -21381,9 +21420,10 @@ function assetSplitPeople(tk){
   else if(assetCount(tk)&&typeof taskAssetCredit==="function") Object.keys(taskAssetCredit(tk).by).forEach(add);
   return ids;
 }
-function assetSplitOn(tk){ if(typeof driveCountActive==="function"&&driveCountActive(tk)) return false; return !!tk&&!tk._draft&&assetSplitPeople(tk).length>1; }
+function assetSplitOn(tk){ return !!tk&&!tk._draft&&assetSplitPeople(tk).length>1; }
 function assetSplitShown(tk,ids){
   var raw=(tk.meta&&tk.meta.assetSplit)||null;
+  if(typeof AssetDistribution!=='undefined'&&AssetDistribution.isAuto(tk))return {vals:ids.map(function(id){return Math.max(0,Math.round(+(raw&&raw[id])||0));}),typed:true};
   if(raw&&typeof raw==="object"&&Object.keys(raw).length) return {vals:ids.map(function(id){ return Math.max(0,Math.round(+raw[id]||0)); }),typed:true};
   var total=assetCount(tk), by=total&&typeof taskAssetCredit==="function"?taskAssetCredit(tk).by:{};
   var exact=ids.map(function(id){ return by[id]||0; }), vals=exact.map(Math.floor), left=total-vals.reduce(function(a,b){ return a+b; },0);
@@ -21391,6 +21431,7 @@ function assetSplitShown(tk,ids){
   return {vals:vals,typed:false};
 }
 function assetSplitCommit(id,v){
+  var autoTask=task(S.drawerTask);if(typeof AssetDistribution!=='undefined'&&AssetDistribution.isAuto(autoTask))return assetDistributionCommit(id,v);
   var tk=task(S.drawerTask); if(!tk||!canI.editTask(tk)) return;
   var ids=assetSplitPeople(tk), shown=assetSplitShown(tk,ids), split={};
   ids.forEach(function(x,i){ split[x]=x===id?Math.max(0,Math.round(+v||0)):shown.vals[i]; });
@@ -21398,6 +21439,7 @@ function assetSplitCommit(id,v){
   editTaskWith(tk,function(t){ t.meta=t.meta||{}; t.meta.assetSplit=split; t.assetCount=Object.keys(split).reduce(function(a,k){ return a+split[k]; },0); log(t,"edited",{what:"assetCount"}); });
 }
 function avCountRow(tk,ed){
+  if(typeof AssetDistribution!=="undefined"&&AssetDistribution.isAuto(tk))return assetDistributionHtml(tk,ed);
   var n=assetCount(tk);
   if(!assetSplitOn(tk)){ var one=assetSplitCanValidate(tk)&&n>0?assetSplitOkState(tk):null;
     return '<div class="av-count'+(one?' av-count-val':'')+'"><span>'+tr("Assets produced")+'</span>'+driveCountControls(tk,ed)+'<span class="hint">'+tr("the number used in reports")+'</span>'+(one?assetSplitBadge(one):'')+'<span class="spacer"></span>'
@@ -21427,7 +21469,7 @@ function assetSplitCanValidate(tk){
 function assetSplitKey(s){ s=s||{}; return Object.keys(s).filter(function(k){ return +s[k]>0; }).sort().map(function(k){ return k+":"+Math.round(+s[k]); }).join(","); }
 function assetSplitOkState(tk){
   var ok=tk.meta&&tk.meta.assetSplitOk; if(!ok||!ok.split) return {state:"none"};
-  var same=(!assetSplitOn(tk)||assetSplitKey(ok.split)===assetSplitKey(tk.meta.assetSplit))&&(ok.total==null||+ok.total===assetCount(tk));
+  var same=(!(assetSplitOn(tk)||(typeof AssetDistribution!=="undefined"&&AssetDistribution.isAuto(tk)))||assetSplitKey(ok.split)===assetSplitKey(tk.meta.assetSplit))&&(ok.total==null||+ok.total===assetCount(tk));
   return {state:same?"ok":"stale",by:ok.by,at:ok.at};
 }
 function assetSplitBadge(val){
@@ -26142,11 +26184,12 @@ void 0;
 
 ;/* src/drive-asset-count.js */
 
+function driveCountDescription(a){return a.provider==='figma'?(a.total||0)+' frame/component · '+(a.pageCount||0)+' page':(a.total||0)+' output: '+(a.images||0)+' image/SVG · '+(a.videos||0)+' video · '+(a.documents||0)+' PDF/dokumen · '+(a.others||0)+' file lain'+(a.frames?' · '+a.frames+' frame/component Figma ('+(a.pageCount||0)+' page)':'');}
 function driveCountActive(tk){ return !!(gdCfg().assetCountAuto&&tk&&tk.meta&&tk.meta.assetCountAuto&&tk.meta.assetCountAuto.at); }
 function driveCountBadge(tk){
   var a=tk&&tk.meta&&tk.meta.assetCountAuto;
   if(!a||!a.at) return '';
-  return '<small class="badge" style="margin-left:4px" title="'+attr((a.images||0)+' image · '+(a.videos||0)+' video · '+a.at+(a.error?' · '+a.error:''))+'">Auto</small>';
+  return '<small class="badge" style="margin-left:4px" title="'+attr(driveCountDescription(a)+' · '+a.at+(a.error?' · '+a.error:''))+'">Auto</small>';
 }
 function driveCountControls(tk,ed){
   var a=tk.meta&&tk.meta.assetCountAuto, on=gdCfg().assetCountAuto===true;
@@ -26166,16 +26209,16 @@ function driveCountRefresh(){
 }
 function driveCountSettings(){
   var ed=canI.manageWorkspace(), on=gdCfg().assetCountAuto===true;
-  return sp('Asset count dari Google Drive',
-    '<label class="pref"><span class="pl"><b>Hitung otomatis dari folder final asset</b><span>Jumlah image dan video termasuk subfolder. Approval final asset dan validasi team lead tetap diperlukan seperti biasa.</span></span>'
+  return sp('Asset count otomatis',
+    '<label class="pref"><span class="pl"><b>Hitung otomatis dari final asset</b><span>Semua file output termasuk PDF, SVG, dokumen, dan isi subfolder. Link Figma tetap dapat dibuka dan dipreview. Jumlah isi page/frame diisi manual atau dihitung dari hasil export di Google Drive. Approval final asset dan validasi team lead tetap diperlukan seperti biasa.</span></span>'
     +'<input type="checkbox" role="switch" aria-label="Hitung otomatis asset count"'+(on?' checked':'')+(!ed||!API.on?' disabled':'')+' onchange="driveCountToggle(this.checked)"></label>'
-    +'<p class="hint">Setelah mengaktifkan, hubungkan ulang akun bersama Google Drive di Integrations untuk memberikan izin baca metadata. Akun tersebut harus memiliki akses folder final asset. Link folder dihitung saat disimpan; gunakan tombol di bawah untuk memperbarui isi folder yang berubah.</p>'
+    +'<p class="hint">Setelah mengaktifkan, hubungkan ulang akun bersama Google Drive di Integrations untuk memberikan izin baca metadata. Akun tersebut harus memiliki akses output final. Hitung ulang mencakup task yang masih tampil, termasuk task selesai yang belum masuk arsip otomatis. Setiap file dihitung satu output; folder hanya menjadi wadah.</p>'
     +'<div id="driveCountResult" role="status">'+driveCountResultHtml()+'</div>',
     ed?'<button class="btn primary" type="button"'+(!on||!API.on||DRIVE_COUNT_BUSY?' disabled':'')+' onclick="driveCountRecount(this)">'+(DRIVE_COUNT_BUSY?'Menghitung…':'Hitung ulang semua task aktif')+'</button>':'',I.sync);
 }
 function driveCountToggle(on){
   var cfg=gdCfg(), old=cfg.assetCountAuto; cfg.assetCountAuto=on;
-  Promise.resolve(persistWS()).then(function(saved){if(saved===false){cfg.assetCountAuto=old;renderScreen(false);return;} renderScreen(false);toast(on?'Hitung otomatis aktif. Hubungkan ulang Google Drive untuk izin baca metadata.':'Hitung otomatis dinonaktifkan');},function(e){cfg.assetCountAuto=old;renderScreen(false);toast(e.message,'bad');});
+  Promise.resolve(persistWS()).then(function(saved){if(saved===false){cfg.assetCountAuto=old;renderScreen(false);return;} renderScreen(false);toast(on?'Hitung otomatis aktif. Hubungkan Google Drive sesuai sumber final asset.':'Hitung otomatis dinonaktifkan');},function(e){cfg.assetCountAuto=old;renderScreen(false);toast(e.message,'bad');});
 }
 var DRIVE_COUNT_RESULT={key:null,value:null};
 function driveCountResultKey(){return 'cos.drive-count.result.'+String(WS.id||'')+'.'+String(ME||'');}
@@ -26188,7 +26231,7 @@ function driveCountResultHtml(){
   if(saved.error)return h+'<p>'+esc(saved.error)+'</p>';
   if(!r)return h;
   h+='<p>'+r.updated+' task diperbarui · '+r.skipped+' dilewati · '+(r.errors||[]).length+' gagal</p>';
-  (r.results||[]).forEach(function(x){h+='<p class="hint">'+esc(x.id+(x.title?' · '+x.title:'')+': '+x.images+' image + '+x.videos+' video = '+x.total+' asset')+(x.total===0?' — folder berhasil dibaca, tidak ditemukan image/video.':'')+'</p>';});
+  (r.results||[]).forEach(function(x){h+='<p class="hint">'+esc(x.id+(x.title?' · '+x.title:'')+': '+driveCountDescription(x))+(x.total===0?' — sumber berhasil dibaca, belum ada output yang dihitung.':'')+'</p>';});
   (r.errors||[]).forEach(function(x){h+='<p class="hint">'+esc(x.id+': '+x.error)+'</p>';});
   if((r.skippedTasks||[]).length)h+='<details><summary>Alasan task dilewati ('+r.skippedTasks.length+')</summary>'+r.skippedTasks.map(function(x){return '<p class="hint">'+esc(x.id+(x.title?' · '+x.title:'')+': '+x.reason)+'</p>';}).join('')+'</details>';
   if(saved.refreshError)h+='<p class="hint">Hitungan tersimpan. Penyegaran board gagal: '+esc(saved.refreshError)+'</p>';
@@ -26203,6 +26246,60 @@ function driveCountRecount(btn){
   }).catch(function(e){driveCountResultSave({at:new Date().toLocaleString(),error:e.message});toast(e.message,'bad');}).finally(function(){DRIVE_COUNT_BUSY=false;driveCountRepaint();});
 }
 (function(){var base=setAutomation;setAutomation=function(){return base.apply(this,arguments)+driveCountSettings();};})();
+
+;/* src/asset-distribution.js */
+
+var ASSET_DISTRIBUTION_DRAFT=null;
+function assetDistributionPool(tk){
+  var ids=assigneesOf(tk).slice(),teams=tk.team?[tk.team]:[];
+  if(!teams.length)ids.forEach(function(id){teamsOf(id).forEach(function(t){if(teams.indexOf(t)<0)teams.push(t);});});
+  teams.forEach(function(t){teamMembers(t).forEach(function(id){if(ids.indexOf(id)<0)ids.push(id);});});
+  Object.keys(tk.meta&&tk.meta.assetSplit||{}).forEach(function(id){if(ids.indexOf(id)<0)ids.push(id);});
+  return ids.filter(function(id){return PEOPLE[id]&&!PEOPLE[id].stakeholder&&PEOPLE[id].active!==false;});
+}
+function assetDistributionIds(tk){return Array.from(new Set(assigneesOf(tk).concat(Object.keys(tk.meta&&tk.meta.assetSplit||{})))).filter(function(id){return !!PEOPLE[id];});}
+function assetDistributionHtml(tk,ed){
+  var s=AssetDistribution.state(tk),ids=assetDistributionIds(tk),available=assetDistributionPool(tk).filter(function(id){return ids.indexOf(id)<0;}),val=assetSplitCanValidate(tk)?assetSplitOkState(tk):null;
+  return '<div class="av-count av-distribution"><div class="av-distribution-head"><b>'+tr('Assets produced')+'</b>'+driveCountBadge(tk)+'<span class="spacer"></span><b>Total team '+s.total+'</b></div>'
+    +'<div class="av-distribution-summary"><span>Terdistribusi <b>'+s.distributed+'</b></span><span>Belum dibagikan (team) <b>'+s.unassigned+'</b></span></div>'
+    +(s.conflict?'<p class="av-distribution-warning" role="alert">Total output berubah. Distribusi '+s.assigned+' melebihi total '+s.total+'. Sesuaikan pembagian; sementara seluruh asset tetap pada team dan belum dikreditkan ke per orang.</p>':'')
+    +'<div class="av-split-rows">'+ids.map(function(id){return '<div class="av-split-row">'+av(id)+'<span class="av-split-name">'+esc(person(id).name)+'</span>'+(ed?countInputHtml(s.entered[id]||0,'Distribusi untuk '+person(id).name,'split:'+id,'split'):'<b>'+(s.entered[id]||0)+'</b>')+'</div>';}).join('')+'</div>'
+    +(ed&&available.length?'<label class="av-distribution-add">Tambahkan anggota team <select aria-label="Tambahkan penerima asset" onchange="assetDistributionAdd(this.value)"><option value="">Pilih anggota</option>'+available.map(function(id){return '<option value="'+attr(id)+'">'+esc(person(id).name)+'</option>';}).join('')+'</select></label>':'')
+    +'<p class="hint av-split-guess">Total mengikuti sumber final asset. Sisa tetap menjadi asset team sampai dibagikan. Pembagian tidak mengubah approval final asset.</p>'
+    +'<div class="av-distribution-tools">'+(ed?'<button type="button" class="btn xs" onclick="assetDistributionSuggest()">Rekomendasi distribusi</button>':'')+(val?assetSplitBadge(val):'')+(val&&val.state!=='ok'&&!s.conflict?'<button type="button" class="btn xs primary" onclick="assetSplitApprove()">'+tr(val.state==='stale'?'Approve again':'Approve counts')+'</button>':'')+'</div>'
+    +driveCountSplitControls(tk,ed)+'</div>';
+}
+function assetDistributionCommit(id,value){
+  var tk=task(S.drawerTask);if(!tk||!canI.editTask(tk)||!AssetDistribution.isAuto(tk))return;
+  var split=Object.assign({},tk.meta.assetSplit||{});split[id]=Math.max(0,Math.round(+value||0));
+  if(Object.values(split).reduce(function(a,n){return a+(+n||0);},0)>assetCount(tk)){renderDrawer();return toast('Jumlah distribusi tidak boleh melebihi total asset otomatis.','bad');}
+  return editTaskWith(tk,function(t){t.meta.assetSplit=split;log(t,'edited',{what:'asset distribution'});});
+}
+function assetDistributionAdd(id){var tk=task(S.drawerTask);if(!id||!tk||!canI.editTask(tk)||assetDistributionPool(tk).indexOf(id)<0)return;return editTaskWith(tk,function(t){t.meta.assetSplit=Object.assign({},t.meta.assetSplit||{});t.meta.assetSplit[id]=t.meta.assetSplit[id]||0;});}
+function assetDistributionSuggest(){
+  var tk=task(S.drawerTask);if(!tk||!canI.editTask(tk))return;
+  var ids=Array.from(new Set(assigneesOf(tk).concat(Object.keys(tk.meta.assetSplit||{})))).filter(function(id){return assetDistributionPool(tk).indexOf(id)>=0;});if(!ids.length)ids=assetDistributionPool(tk);
+  var suggestion=AssetDistribution.suggest(tk,ids);
+  ASSET_DISTRIBUTION_DRAFT={taskId:tk.id,total:assetCount(tk),base:JSON.stringify(tk.meta.assetSplit||{}),split:suggestion.split,reason:suggestion.reason,basis:suggestion.basis,busy:false};assetDistributionModal();
+}
+function assetDistributionModal(){
+  var d=ASSET_DISTRIBUTION_DRAFT,tk=d&&task(d.taskId);if(!tk)return;
+  var ids=Array.from(new Set(assetDistributionIds(tk).concat(Object.keys(d.split)))),sum=Object.values(d.split).reduce(function(a,n){return a+(+n||0);},0),ai=API.on&&has('use_ai_hub')&&typeof aiChatReady==='function'&&aiChatReady('intelligence');
+  openModal('Rekomendasi distribusi','<p class="hint">'+esc(d.reason)+'</p><div class="av-split-rows">'+ids.map(function(id){return '<label class="av-split-row">'+av(id)+'<span class="av-split-name">'+esc(person(id).name)+'</span><input type="number" min="0" max="'+d.total+'" aria-label="Saran untuk '+attr(person(id).name)+'" value="'+(+d.split[id]||0)+'" onchange="assetDistributionDraftSet('+jsq(id)+',this.value)"></label>';}).join('')+'</div><p>Distribusi <b>'+sum+'</b> dari '+d.total+' asset · Sisa team <b>'+Math.max(0,d.total-sum)+'</b></p><p class="hint">Saran belum disimpan. Tinjau lalu terapkan; validasi team lead dilakukan terpisah.</p>',
+    (ai?'<button type="button" class="btn"'+(d.busy?' disabled':'')+' onclick="assetDistributionAI()">'+(d.busy?'Meminta saran…':'Saran AI Intelligence')+'</button>':'')+'<span class="spacer"></span><button class="btn" onclick="closeModal()">Batal</button><button class="btn primary"'+(sum>d.total||d.busy?' disabled':'')+' onclick="assetDistributionApply()">Terapkan distribusi</button>');
+}
+function assetDistributionDraftSet(id,n){var d=ASSET_DISTRIBUTION_DRAFT;if(!d)return;d.split[id]=Math.max(0,Math.round(+n||0));assetDistributionModal();}
+function assetDistributionAI(){
+  var d=ASSET_DISTRIBUTION_DRAFT;if(!d||d.busy)return;d.busy=true;assetDistributionModal();
+  apiFetch('POST','/api/tasks/'+encodeURIComponent(d.taskId)+'/asset-distribution/suggest',{}).then(function(r){if(d!==ASSET_DISTRIBUTION_DRAFT)return;d.split=r.split;d.reason=r.reason;d.basis=r.basis;}).catch(function(e){if(d===ASSET_DISTRIBUTION_DRAFT)d.reason='AI belum tersedia: '+e.message+'. Saran dasar tetap bisa ditinjau.';}).finally(function(){d.busy=false;if(d===ASSET_DISTRIBUTION_DRAFT&&document.querySelector('#modalWrap.open'))assetDistributionModal();});
+}
+function assetDistributionApply(){
+  var d=ASSET_DISTRIBUTION_DRAFT,tk=d&&task(d.taskId);if(!tk||!canI.editTask(tk))return;
+  if(assetCount(tk)!==d.total||JSON.stringify(tk.meta.assetSplit||{})!==d.base){closeModal();return toast('Total atau pembagian sudah berubah. Buka rekomendasi lagi.','bad');}
+  if(Object.values(d.split).reduce(function(a,n){return a+(+n||0);},0)>assetCount(tk))return toast('Distribusi melebihi total.','bad');
+  closeModal();ASSET_DISTRIBUTION_DRAFT=null;
+  editTaskWith(tk,function(t){t.meta.assetSplit=Object.assign({},d.split);log(t,'edited',{what:'asset distribution'});}).then(function(saved){if(saved!==false)toast('Distribusi disimpan. Approval team lead tetap terpisah.');});
+}
 
 ;/* src/boot.js */
 

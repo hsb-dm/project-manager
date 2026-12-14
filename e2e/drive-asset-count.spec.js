@@ -28,7 +28,7 @@ test('automatic count settings, refresh, Auto badge and pending team lead valida
   await expect(page.locator('#drawer .av-count')).toContainText('Auto');
   await expect(page.locator('#drawer .av-count')).toContainText('5');
   await expect(page.locator('#drawer .av-count')).toContainText('Not validated yet');
-  await expect(page.locator('#drawer .av-count input')).toHaveCount(0);
+  await expect(page.locator('#drawer .av-count input.count-input')).toHaveCount(1);
   await expect(page.locator('#drawer').getByRole('button', { name: 'Approve counts', exact: true })).toBeVisible();
   await page.evaluate(() => { closeDrawer(); go('tasks', 'kanban'); });
   await expect(page.locator('.kcard[data-id="' + task.id + '"] .acount')).toContainText('Auto');
@@ -46,7 +46,7 @@ test('asset icons, names and URLs open the existing link popup; split counts sho
   });
   await expect(page.locator('#drawer .av-count.av-split')).toHaveCount(1);
   for(const id of ['f_drive','f_figma'])for(const cls of ['file-icon-link','file-title-link','file-url-link']){
-    const el=page.locator('#drawer .file[data-fid="'+id+'"] .'+cls);await el.click();
+    const el=page.locator('#drawer .file[data-fid="'+id+'"] .'+cls);await el.scrollIntoViewIfNeeded();await el.click();
     await expect(page.locator('.link-card.open')).toBeVisible();await expect(page.locator('.link-card.open button[data-act=open]')).toBeVisible();await expect(page.locator('.link-card.open button[data-act=copy]')).toBeVisible();await page.evaluate(()=>linkCardClose());
   }
   await page.route('**/api/tasks/'+t.id+'/asset-count/refresh',r=>r.fulfill({json:{...t,meta:{assetCountAuto:{error:'Folder tidak dapat dibaca (403)',attemptedAt:new Date().toISOString()}}}}));

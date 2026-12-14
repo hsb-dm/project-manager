@@ -2391,7 +2391,7 @@ body.bulk-on .bulk-selectable {
   .cal-day-actions .i{width:13px;height:13px;flex:none}
   .cal-day-actions button{text-align:center;justify-content:center;flex:1 1 0}
   .cal-day-actions button span{flex:0 0 auto;margin:0;text-align:center}
-  .cal-day.today{outline:none;box-shadow:none;background:color-mix(in srgb,var(--color-primary) 5%,var(--color-surface))}
+  .cal-day.today{outline:none;box-shadow:0 4px 20px color-mix(in srgb,var(--color-primary) 15%,transparent);background:color-mix(in srgb,var(--color-primary) 13%,var(--color-surface))}
   .cal-day.today .dn{margin:0 0 2px;padding:4px 7px;min-height:22px;border-radius:8px;background:var(--color-primary);color:#fff}
   .cal-day.today .dn span:first-child{background:transparent;color:inherit;border-radius:0;padding:0;font-size:inherit;font-weight:600;box-shadow:none;min-width:0;min-height:0}
   .cal-day.today .dn small,.cal-day.today .todaytag{color:#fff}

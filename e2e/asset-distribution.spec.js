@@ -1,0 +1,30 @@
+const {test,expect}=require('@playwright/test');
+const {DatabaseSync}=require('node:sqlite'),path=require('node:path'),os=require('node:os');
+let fixtureTask;
+test.afterEach(async({page})=>{if(fixtureTask){await page.evaluate(id=>apiFetch('DELETE','/api/tasks/'+id).catch(()=>{}),fixtureTask);fixtureTask=null;}});
+test('auto total stays with the team, individual inputs remain, partial distribution and recommendations require applying',async({page})=>{
+  await page.goto('/');await page.locator('#au_email').fill('admin@e2e.test');await page.locator('#au_pw').fill('E2E!Admin-2026');await page.getByRole('button',{name:'Sign in',exact:true}).click();await page.waitForFunction(()=>window.ZC_READY===true&&API.on);
+  const data=await page.evaluate(async()=>{
+    const tag=Date.now();for(const name of ['Coauthor','Recipient'])await apiFetch('POST','/api/members',{name:name+' '+tag,email:name+tag+'@e2e.test',perm:'member',cap:40});
+    const people=(await apiFetch('GET','/api/bootstrap')).people,co=Object.keys(people).find(id=>people[id].name==='Coauthor '+tag),recipient=Object.keys(people).find(id=>people[id].name==='Recipient '+tag),tid='dist'+tag;
+    await apiFetch('POST','/api/teams',{id:tid,name:'Distribution Creative',lead:ME,color:'blue'});for(const id of [ME,co,recipient])await apiFetch('POST','/api/members/'+id+'/team',{teamId:tid,isPrimary:true});
+    gdCfg().assetCountAuto=true;await persistWS();const t=await apiFetch('POST','/api/tasks',{title:'Ten final assets',status:WS.workflow[1].id,assignee:ME,assignees:[ME,co],reviewer:ME,team:tid,assetCount:10,files:[{id:'dist-folder',name:'Final output',source:'gdrive',type:'document',size:'Link',url:'https://drive.google.com/drive/folders/root'}]});return {id:t.id,me:ME,co,recipient,tid};
+  });
+  const db=new DatabaseSync(path.join(os.tmpdir(),'zencrevia-e2e-'+(process.env.E2E_PORT||'3310'),'creative-os.db'));
+  fixtureTask=data.id;
+  db.prepare('UPDATE tasks SET asset_count=10,meta=? WHERE id=?').run(JSON.stringify({assetCountAuto:{at:new Date().toISOString(),folderId:'root',resourceKey:'',total:10},assetSplit:{}}),data.id);db.close();
+  await page.evaluate(async id=>{const t=await apiFetch('GET','/api/tasks/'+id);await apiFetch('PUT','/api/tasks/'+id,t);await reloadAll();openTask(id);S.drawerTab='files';renderDrawer();},data.id);
+  const panel=page.locator('#drawer .av-distribution');await expect(panel.locator('input.count-input')).toHaveCount(2);await expect(panel).toContainText('Belum dibagikan (team) 10');
+  expect(await page.evaluate(id=>taskAssetCredit(task(id)).by,data.id)).toEqual({});
+  const input=panel.locator('input.count-input').first();await input.fill('3');await input.press('Enter');
+  await expect(panel).toContainText('Belum dibagikan (team) 7');expect(await page.evaluate(id=>assetCount(task(id)),data.id)).toBe(10);
+  const credit=await page.evaluate(d=>({person:personAssetCredit(d.me,[task(d.id)]).count,team:leadTeamCredit(d.me,[task(d.id)]).count,unassigned:taskAssetCredit(task(d.id)).unassigned}),data);
+  expect(credit).toEqual({person:3,team:10,unassigned:7});
+  await panel.getByRole('combobox',{name:'Tambahkan penerima asset'}).selectOption(data.recipient,{force:true});await expect(panel.locator('input.count-input')).toHaveCount(3);
+  await panel.getByRole('button',{name:'Rekomendasi distribusi',exact:true}).click();await expect(page.locator('#modal')).toContainText('Saran belum disimpan');
+  expect(await page.evaluate(id=>AssetDistribution.state(task(id)).unassigned,data.id)).toBe(7);
+  await page.locator('#modal').getByRole('button',{name:'Terapkan distribusi',exact:true}).click();await expect(panel).toContainText('Belum dibagikan (team) 0');
+  const result=await page.evaluate(id=>({total:assetCount(task(id)),assigned:AssetDistribution.state(task(id)).distributed,ok:task(id).meta.assetSplitOk,versionStates:task(id).versions.map(v=>v.state)}),data.id);
+  expect(result.total).toBe(10);expect(result.assigned).toBe(10);expect(result.ok).toBeUndefined();
+  await page.screenshot({path:'e2e/results/asset-distribution-preview.png',fullPage:true});
+});

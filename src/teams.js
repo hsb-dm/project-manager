@@ -84,6 +84,10 @@ function leadTeamCredit(id,tasks){
   if(assetLeadMode()!=="team"||typeof personAssetCredit!=="function") return null;
   var ppl=leadTeamPeople(id); if(!ppl.length) return null;
   var n=0, approx=false; ppl.forEach(function(m){ var c=personAssetCredit(m,tasks); n+=c.raw; if(c.attributed) approx=true; });
+  if(typeof AssetDistribution!=='undefined'){
+    var led=ledTeams(id).map(function(t){return t.id;});
+    (tasks||[]).forEach(function(t){if(!AssetDistribution.isAuto(t))return;var owner=t.team||primaryTeam(assigneesOf(t)[0]);if(led.indexOf(owner)>=0)n+=AssetDistribution.state(t).unassigned;});
+  }
   return {count:Math.round(n),attributed:approx};
 }
 /* the same, as the member chip and the person's page count: all, delivered, this month */

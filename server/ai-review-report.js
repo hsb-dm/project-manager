@@ -39,7 +39,8 @@ function summarize(tasks,versions,events,r){
   const ids=new Set(tasks.map(t=>t.id)),v=versions.filter(v=>ids.has(v.task_id)),es=events.filter(e=>ids.has(e.taskId)&&inRange(e.at,r));
   const approved=es.filter(e=>e.kind==='approved').length,revision=es.filter(e=>e.kind==='revision').length;
   const done=tasks.filter(t=>t.is_completed&&t.status_id!=='declined'&&inRange(t.completed_at,r));
-  return {completedTasks:done.length,assets:done.reduce((n,t)=>n+(t.asset_count||0),0),approved,revision,decisions:es.length,approvalRate:rate(approved,es.length),revisionRate:rate(revision,es.length),pendingVersions:v.filter(v=>v.approval_status==='pending').length,undatedDecisions:events.filter(e=>ids.has(e.taskId)&&!day(e.at)).length,stateFallback:es.filter(e=>e.source==='state').length,evidence:es.slice(-5).map(e=>({task:e.taskId,version:e.version,decision:e.kind,at:e.at,source:e.source}))};
+  const teamUnassigned=done.reduce((n,t)=>{const task={assetCount:t.asset_count,meta:json(t.meta,{})};return n+(require('../shared/asset-distribution').isAuto(task)?require('../shared/asset-distribution').state(task).unassigned:0);},0);
+  return {unassignedAssets:teamUnassigned,completedTasks:done.length,assets:done.reduce((n,t)=>n+(t.asset_count||0),0),approved,revision,decisions:es.length,approvalRate:rate(approved,es.length),revisionRate:rate(revision,es.length),pendingVersions:v.filter(v=>v.approval_status==='pending').length,undatedDecisions:events.filter(e=>ids.has(e.taskId)&&!day(e.at)).length,stateFallback:es.filter(e=>e.source==='state').length,evidence:es.slice(-5).map(e=>({task:e.taskId,version:e.version,decision:e.kind,at:e.at,source:e.source}))};
 }
 function compute(db,wsId,range){
   const tasks=db.prepare('SELECT t.*,s.is_completed FROM tasks t LEFT JOIN task_statuses s ON s.id=t.status_id WHERE t.workspace_id=?').all(wsId);
@@ -61,15 +62,16 @@ function compute(db,wsId,range){
   const taskVersions=new Map();for(const v of versions){if(!taskVersions.has(v.task_id))taskVersions.set(v.task_id,[]);taskVersions.get(v.task_id).push(v);}
   const report={period:r,workspace:summarize(own,versions,events,r),people:[],teams:[]};
   for(const p of people){
-    const involved=own.filter(t=>owners(t).includes(p.id)||(taskVersions.get(t.id)||[]).some(v=>v.uploaded_by===p.id));
+    const involved=own.filter(t=>(owners(t).includes(p.id)||+(json(t.meta,{}).assetSplit||{})[p.id]>0)||(taskVersions.get(t.id)||[]).some(v=>v.uploaded_by===p.id));
     const assigned=new Set(involved.filter(t=>owners(t).includes(p.id)).map(t=>t.id));
     const credited=events.filter(e=>e.by===p.id||(!e.by&&assigned.has(e.taskId)));
     const personVersions=versions.filter(v=>v.uploaded_by===p.id||(!v.uploaded_by&&assigned.has(v.task_id)));
-    const s=summarize(involved,personVersions,credited,r);
+    const s=summarize(involved,personVersions,credited,r);s.unassignedAssets=0;
     // Asset credit is the same order as reports: entered split, then upload shares, then assigned shares.
     s.assets=0;
     for(const t of involved.filter(t=>t.is_completed&&inRange(t.completed_at,r))){
       const split=json(t.meta,{}).assetSplit,vs=(taskVersions.get(t.id)||[]).filter(v=>v.uploaded_by),os=owners(t);
+      const automatic={assetCount:t.asset_count,meta:json(t.meta,{})};if(require('../shared/asset-distribution').isAuto(automatic)){s.assets+=require('../shared/asset-distribution').state(automatic).by[p.id]||0;continue;}
       s.assets+=split&&Object.values(split).some(n=>+n>0)?+(split[p.id]||0):vs.length?(t.asset_count||0)*vs.filter(v=>v.uploaded_by===p.id).length/vs.length:os.includes(p.id)?(t.asset_count||0)/os.length:0;
     }
     s.assets=Math.round(s.assets*10)/10;
@@ -80,7 +82,7 @@ function compute(db,wsId,range){
   return report;
 }
 function context(report,max=40000){
-  const rule='SERVER REVIEW REPORT (persisted workspace data): approvalRate = approved decisions / (approved + revision decisions) × 100; revisionRate uses the same denominator. Pending is not a decision. null means no decisions, never 0%. Dates filter by decision time; completedTasks/assets filter by completion time. Canonical decisions override duplicate activity; version state is fallback. Undated decisions are excluded from dated periods. Person decisions belong to the version uploader, otherwise estimated from assignees; team tasks include tasks assigned to its members, so teams can overlap and must not be added together. Pending counts describe current state, not historical snapshots. State fallback is incomplete historical evidence. Compare samples and prior period before concluding; label hypotheses, cite task IDs, and do not infer causes or judge people from rates alone.';
+  const rule='SERVER REVIEW REPORT (persisted workspace data): approvalRate = approved decisions / (approved + revision decisions) × 100; revisionRate uses the same denominator. Pending is not a decision. null means no decisions, never 0%. Dates filter by decision time; completedTasks/assets filter by completion time. Canonical decisions override duplicate activity; version state is fallback. Undated decisions are excluded from dated periods. Automatically counted assets belong to the team until explicitly distributed: never infer individual asset ownership from uploaders or assignees; unassignedAssets is team-only. Person decisions belong to the version uploader, otherwise estimated from assignees; team tasks include tasks assigned to its members, so teams can overlap and must not be added together. Pending counts describe current state, not historical snapshots. State fallback is incomplete historical evidence. Compare samples and prior period before concluding; label hypotheses, cite task IDs, and do not infer causes or judge people from rates alone.';
   const head={period:report.period,workspace:report.workspace,previous:report.previous};
   const lines=[rule,JSON.stringify(head)],rows=report.teams.map(x=>({team:x})).concat(report.people.map(x=>({person:x})));
   let omitted=0;for(const r of rows){const line=JSON.stringify(r);if(lines.join('\n').length+line.length+120>max)omitted++;else lines.push(line);}

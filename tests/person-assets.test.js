@@ -32,6 +32,13 @@ test('a person is credited with the assets of the versions they uploaded, and on
   assert.equal(ctx.personAssets('cici', [Object.assign({}, banner, { assignees: ['cici'] })]).produced, 0);
 });
 
+test('auto counts are team-owned until distributed and never fall back to uploader or assignee credit',()=>{
+  const {ctx}=load();ctx.AssetDistribution=require('../shared/asset-distribution');
+  const t={assetCount:10,assignees:['ana','budi'],versions:[{by:'ana'}],meta:{assetCountAuto:{at:'2026-12-10',total:10}}};
+  assert.equal(ctx.personAssetCredit('ana',[t]).count,0);assert.equal(ctx.taskAssetCredit(t).unassigned,10);
+  t.meta.assetSplit={budi:3};assert.equal(ctx.personAssetCredit('budi',[t]).count,3);assert.equal(ctx.personAssetCredit('ana',[t]).count,0);assert.equal(ctx.taskAssetCredit(t).unassigned,7);
+});
+
 test('the Workload sheet and the workload slide show each person\'s assets', () => {
   const { ctx, d } = load();
   d.people = [

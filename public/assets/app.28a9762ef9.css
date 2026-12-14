@@ -1206,6 +1206,15 @@ body.auth #tabbar,body.auth #sheet,body.auth #aiFab,body.auth #msgFab,body.auth 
 .file-title-link{font-weight:inherit}
 .drive-count-status{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px}
 .drive-count-status .hint{flex:1;min-width:180px}
+.av-distribution{display:block!important}
+.av-distribution-head,.av-distribution-summary,.av-distribution-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px}
+.av-distribution-summary{padding-top:0;color:var(--color-text-secondary);font-size:12px}
+.av-distribution-summary span{padding:5px 9px;border-radius:8px;background:var(--color-surface-sunken)}
+.av-distribution-add{display:flex;align-items:center;gap:8px;padding:10px 12px;font-size:12px}
+.av-distribution-warning{margin:8px 12px;padding:10px;border-radius:8px;background:var(--color-warning-soft);color:var(--color-text-primary);font-size:12px}
+.av-distribution .av-split-rows{display:block}
+.av-distribution .drive-count-status .badge{display:none}
+.av-split-row input[type="number"]{width:64px;text-align:center}
 .team-period input{max-width:100%;padding:6px 8px;border:1px solid var(--color-border);border-radius:6px;background:var(--color-surface);color:var(--color-text-primary)}
 
 .kb-folder-sec{display:flex!important;align-items:center;gap:6px}.kb-folder-sec span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.kb-folder-sec button{display:grid;place-items:center;width:24px;height:24px;padding:0;border-radius:7px;color:var(--color-text-tertiary)}.kb-folder-sec button:hover{background:var(--color-danger-soft);color:var(--color-danger)}.kb-folder-sec button svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2}
@@ -1347,6 +1356,7 @@ body.auth #tabbar,body.auth #sheet,body.auth #aiFab,body.auth #msgFab,body.auth 
 :root:not([data-theme="dark"]){--color-danger:#DC2626}
 [data-theme="dark"]{--color-danger:#EF4444}
 html.zc-booting #meBtn,html.zc-booting .cnt,html.zc-booting #notifDot,html.zc-booting #msgFabBadge,html.zc-booting #conn{visibility:hidden}
+.conn{pointer-events:none}
 .conn.off i{background:var(--color-danger)}
 .sb{font-size:10.5px!important}
 .lbl{font-size:max(10.5px,1em)}
@@ -4233,7 +4243,7 @@ body.bulk-on .bulk-selectable {
   .cal-day-actions .i{width:13px;height:13px;flex:none}
   .cal-day-actions button{text-align:center;justify-content:center;flex:1 1 0}
   .cal-day-actions button span{flex:0 0 auto;margin:0;text-align:center}
-  .cal-day.today{outline:none;box-shadow:none;background:color-mix(in srgb,var(--color-primary) 5%,var(--color-surface))}
+  .cal-day.today{outline:none;box-shadow:0 4px 20px color-mix(in srgb,var(--color-primary) 15%,transparent);background:color-mix(in srgb,var(--color-primary) 13%,var(--color-surface))}
   .cal-day.today .dn{margin:0 0 2px;padding:4px 7px;min-height:22px;border-radius:8px;background:var(--color-primary);color:#fff}
   .cal-day.today .dn span:first-child{background:transparent;color:inherit;border-radius:0;padding:0;font-size:inherit;font-weight:600;box-shadow:none;min-width:0;min-height:0}
   .cal-day.today .dn small,.cal-day.today .todaytag{color:#fff}

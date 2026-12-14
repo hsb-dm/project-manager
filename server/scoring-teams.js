@@ -92,7 +92,7 @@ function tally(tasks, o) {
         who.forEach(id => { const x = of(people, id)[m]; if (v === null) x.notScored++; else { x.planned += v / who.length; if (done) x.done += v / who.length; } });
       });
       if (o.on.assets) {
-        const c = assetCredit({ assetCount: t.assetCount, meta: { assetSplit: t.assetSplit }, uploaders: t.uploaders || [], assignees: who });
+        const c = assetCredit({ assetCount: t.assetCount, meta: { assetSplit: t.assetSplit, assetCountAuto: t.assetAuto }, uploaders: t.uploaders || [], assignees: who });
         /* several kinds of work (meta.kinds): points by the split, and its primary kind (o.hours: the workspace's hours) */
         const r = engine.assetPoints(o.assets, { kind: engine.kindOfTask(t, o.kinds, o.hours), mix: engine.kindMix(t, o.kinds), split: c.by, validated: t.assetOk });
         const ids = Object.keys(r.perPerson);
@@ -147,7 +147,7 @@ module.exports = function scoringTeams(db, WS_ID, d) {
     const logged = src => "(SELECT sum(e.minutes) FROM task_time_entries e WHERE e.task_id=t.id AND e.deleted_at IS NULL AND e.kind<>'blocked' AND e.source" + src + ")";
     const rows = db.prepare("SELECT t.id, t.title, t.team_id, t.status_id, t.assignee_id, t.assignees, t.asset_count, t.estimated_minutes, substr(t.due_date,1,10) AS due, substr(t.completed_at,1,10) AS done_day, "
       + "ss.final_value AS story, ws.final_value AS weighted, hs.status AS h_status, hs.source AS h_source, hs.final_value AS h_final, hs.locked_value AS h_locked, "
-      + meta("actualEffort") + " AS typed_actual, " + meta("assetSplit") + " AS asset_split, " + meta("assetSplitOk") + " AS asset_ok, " + meta("kind") + " AS kind_pick, " + meta("kinds") + " AS kind_mix, "
+      + meta("actualEffort") + " AS typed_actual, " + meta("assetSplit") + " AS asset_split, " + meta("assetCountAuto") + " AS asset_auto, " + meta("assetSplitOk") + " AS asset_ok, " + meta("kind") + " AS kind_pick, " + meta("kinds") + " AS kind_mix, "
       + (on.hours ? logged("<>'legacy'") + " AS tm_manual, " + logged("='legacy'") + " AS tm_legacy " : "NULL AS tm_manual, NULL AS tm_legacy ")
       + "FROM tasks t LEFT JOIN task_scoring ss ON ss.task_id=t.id AND ss.module='story' LEFT JOIN task_scoring ws ON ws.task_id=t.id AND ws.module='weighted' "
       + "LEFT JOIN task_scoring hs ON hs.task_id=t.id AND hs.module='hours' WHERE " + where + " ORDER BY t.id").all(...params);
@@ -159,7 +159,7 @@ module.exports = function scoringTeams(db, WS_ID, d) {
       const a = J(r.assignees, []), assignees = Array.isArray(a) ? a.filter(x => typeof x === "string" && x) : [];
       if (r.assignee_id && assignees.indexOf(r.assignee_id) < 0) assignees.unshift(r.assignee_id);
       return { id: r.id, title: r.title, meta: { kind: r.kind_pick, kinds: J(r.kind_mix, null) }, team: r.team_id, status: r.status_id, assignees, due: r.due, doneDay: r.done_day,
-        story: r.story, weighted: r.weighted, assetCount: +r.asset_count || 0, assetSplit: J(r.asset_split, null), assetOk: J(r.asset_ok, null), uploaders: ups.get(r.id) || [],
+        story: r.story, weighted: r.weighted, assetCount: +r.asset_count || 0, assetSplit: J(r.asset_split, null), assetAuto: J(r.asset_auto, null), assetOk: J(r.asset_ok, null), uploaders: ups.get(r.id) || [],
         hours: r.h_status ? { status: r.h_status, source: r.h_source, final: r.h_final, locked: r.h_locked } : null,
         estimatedMinutes: +r.estimated_minutes || 0, typedActual: +r.typed_actual || 0, time: { manual: +r.tm_manual || 0, legacy: +r.tm_legacy || 0 } };
     });

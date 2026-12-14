@@ -658,10 +658,11 @@ function assetSplitPeople(tk){
   else if(assetCount(tk)&&typeof taskAssetCredit==="function") Object.keys(taskAssetCredit(tk).by).forEach(add);
   return ids;
 }
-function assetSplitOn(tk){ if(typeof driveCountActive==="function"&&driveCountActive(tk)) return false; return !!tk&&!tk._draft&&assetSplitPeople(tk).length>1; }
+function assetSplitOn(tk){ return !!tk&&!tk._draft&&assetSplitPeople(tk).length>1; }
 /* the counts shown: as typed, or as the reports credit them, whole numbers that add up to the total */
 function assetSplitShown(tk,ids){
   var raw=(tk.meta&&tk.meta.assetSplit)||null;
+  if(typeof AssetDistribution!=='undefined'&&AssetDistribution.isAuto(tk))return {vals:ids.map(function(id){return Math.max(0,Math.round(+(raw&&raw[id])||0));}),typed:true};
   if(raw&&typeof raw==="object"&&Object.keys(raw).length) return {vals:ids.map(function(id){ return Math.max(0,Math.round(+raw[id]||0)); }),typed:true};
   var total=assetCount(tk), by=total&&typeof taskAssetCredit==="function"?taskAssetCredit(tk).by:{};
   var exact=ids.map(function(id){ return by[id]||0; }), vals=exact.map(Math.floor), left=total-vals.reduce(function(a,b){ return a+b; },0);
@@ -669,6 +670,7 @@ function assetSplitShown(tk,ids){
   return {vals:vals,typed:false};
 }
 function assetSplitCommit(id,v){
+  var autoTask=task(S.drawerTask);if(typeof AssetDistribution!=='undefined'&&AssetDistribution.isAuto(autoTask))return assetDistributionCommit(id,v);
   var tk=task(S.drawerTask); if(!tk||!canI.editTask(tk)) return;
   var ids=assetSplitPeople(tk), shown=assetSplitShown(tk,ids), split={};
   ids.forEach(function(x,i){ split[x]=x===id?Math.max(0,Math.round(+v||0)):shown.vals[i]; });
@@ -676,6 +678,7 @@ function assetSplitCommit(id,v){
   editTaskWith(tk,function(t){ t.meta=t.meta||{}; t.meta.assetSplit=split; t.assetCount=Object.keys(split).reduce(function(a,k){ return a+split[k]; },0); log(t,"edited",{what:"assetCount"}); });
 }
 function avCountRow(tk,ed){
+  if(typeof AssetDistribution!=="undefined"&&AssetDistribution.isAuto(tk))return assetDistributionHtml(tk,ed);
   var n=assetCount(tk);
   /* one person: one number — validated by the team's lead the same way */
   if(!assetSplitOn(tk)){ var one=assetSplitCanValidate(tk)&&n>0?assetSplitOkState(tk):null;
@@ -714,7 +717,7 @@ function assetSplitKey(s){ s=s||{}; return Object.keys(s).filter(function(k){ re
 /* what was validated: each person's count and the total, so one person's number changed shows too */
 function assetSplitOkState(tk){
   var ok=tk.meta&&tk.meta.assetSplitOk; if(!ok||!ok.split) return {state:"none"};
-  var same=(!assetSplitOn(tk)||assetSplitKey(ok.split)===assetSplitKey(tk.meta.assetSplit))&&(ok.total==null||+ok.total===assetCount(tk));
+  var same=(!(assetSplitOn(tk)||(typeof AssetDistribution!=="undefined"&&AssetDistribution.isAuto(tk)))||assetSplitKey(ok.split)===assetSplitKey(tk.meta.assetSplit))&&(ok.total==null||+ok.total===assetCount(tk));
   return {state:same?"ok":"stale",by:ok.by,at:ok.at};
 }
 function assetSplitBadge(val){

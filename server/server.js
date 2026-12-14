@@ -1534,6 +1534,7 @@ route("DELETE", "/api/emoji/:name", (u, p) => {
   db.prepare("DELETE FROM custom_emoji WHERE workspace_id=? AND name=?").run(WS_ID, p.name);
   return readEmoji();
 });
+require("./asset-distribution").register(db, WS_ID, {route,forbid,can,HttpError,sz,aiConf,aiFetch,chatFormat:aiChatFormat});
 const driveAssetCount = require("./drive-asset-count").register(db, WS_ID, { route, forbid, can, drive: gdrive, sz, now, forViewer: (u, t) => forViewer(u, t), changed: id => { DATA_VERSION++; announceTaskChange("PUT", "/api/tasks/" + id, null, { id: null }); } });
 
 /* ---- Shared Google Drive (server/gdrive.js): one admin account for the whole workspace ---- */
@@ -1731,12 +1732,21 @@ function sanitizeVersions(prevVersions, bodyVersions, u, decided) {
 }
 /* each person's count of assets produced, typed under Assets & versions (Oct 2026): whole numbers, and the task's
    total is their sum — the reports credit each person with their own (taskAssetCredit in src/export.js) */
-function cleanAssetSplit(b) {
+function cleanAssetSplit(b, cur) {
   const m = b.meta; if (!m || typeof m !== "object" || m.assetSplit === undefined) return;
   const s = m.assetSplit, out = {};
   if (s && typeof s === "object" && !Array.isArray(s)) Object.keys(s).slice(0, 60).forEach(id => { if (/^[-\w.@]{1,80}$/.test(id)) out[id] = Math.min(99999, Math.max(0, Math.round(+s[id] || 0))); });
   if (!Object.keys(out).length) { delete m.assetSplit; return; }
-  m.assetSplit = out; b.assetCount = Object.values(out).reduce((a, n) => a + n, 0);
+  m.assetSplit = out;
+  if(cur && require('../shared/asset-distribution').isAuto(b)) {
+    const pool = new Set([b.assignee,...(b.assignees||[])] .filter(Boolean));
+    const teamIds = new Set([b.team].filter(Boolean));
+    if(!teamIds.size) db.prepare("SELECT team_id FROM team_memberships WHERE user_id IN (SELECT value FROM json_each(?))").all(JSON.stringify([...pool])).forEach(r=>teamIds.add(r.team_id));
+    for(const tid of teamIds)db.prepare("SELECT user_id FROM team_memberships WHERE team_id=?").all(tid).forEach(r=>pool.add(r.user_id));
+    Object.keys(out).forEach(id=>{if(!pool.has(id) && !(cur.meta&&Object.prototype.hasOwnProperty.call(cur.meta.assetSplit||{},id)))throw new HttpError(400,'Penerima distribusi harus anggota team atau assignee task.');});
+    const over=Object.values(out).reduce((a,n)=>a+n,0)>b.assetCount;
+    if(over && JSON.stringify(out)!==JSON.stringify((cur.meta||{}).assetSplit||{}))throw new HttpError(400,'Jumlah distribusi tidak boleh melebihi total asset otomatis.');
+  } else b.assetCount = Object.values(out).reduce((a, n) => a + n, 0);
 }
 /* A team's lead validates those counts (Oct 2026): the lead of the task's team or of a team someone counted on it is
    in, or whoever manages the workspace. Members never see it, and the counts count the same either way. Who validated
@@ -1771,8 +1781,8 @@ function sanitizeTaskWrite(cur, b, u, decided) {
   b.meta = b.meta && typeof b.meta === "object" ? b.meta : {};
   if ((cur.meta || {}).assetCountAuto) b.meta.assetCountAuto = cur.meta.assetCountAuto; else delete b.meta.assetCountAuto;
   if (!driveAssetCount.enabled() && b.assetCount !== cur.assetCount) delete b.meta.assetCountAuto;
-  if (driveAssetCount.enabled() && driveAssetCount.source(cur) && JSON.stringify(driveAssetCount.source(cur)) === JSON.stringify(driveAssetCount.source(b)) && (cur.meta || {}).assetCountAuto?.at) { b.assetCount = cur.assetCount; delete b.meta.assetSplit; }
-  cleanAssetSplit(b);
+  if (b.meta.assetCountAuto?.at) b.assetCount = cur.assetCount;
+  cleanAssetSplit(b, cur);
   cleanAssetSplitOk(cur, b, u);
   keepDayOrder(cur, b);
   if (!PRIOS.has(b.prio)) b.prio = PRIOS.has(cur.prio) ? cur.prio : "medium";
