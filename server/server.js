@@ -635,7 +635,8 @@ function notifWanted(userId, type, way) {
   return np[way === "push" ? cat : cat + ":" + way] !== false;   /* the browser's are the switches people had before: one name each */
 }
 /* what someone's bell holds: what they want to see there */
-const readNotifsFor = (userId) => sz.readNotifs(db, WS_ID, userId).filter(n => notifWanted(userId, n.k, "app"));
+let inventoryFeature=null;
+const readNotifsFor = (userId) => sz.readNotifs(db, WS_ID, userId).filter(n => notifWanted(userId, n.k, "app") && (n.entityType!=="inventory" || (inventoryFeature&&inventoryFeature.canRead(userContext(userId),n.t))));
 function memberPrefs(userId) { try { const m = db.prepare("SELECT prefs FROM workspace_members WHERE workspace_id=? AND user_id=?").get(WS_ID, userId); return JSON.parse((m && m.prefs) || "{}") || {}; } catch (e) { return {}; } }
 function userLang(userId) { return memberPrefs(userId).language === "id" ? "id" : "en"; }
 /* each kind follows the person's own switch in Settings → Notifications (notify-delivery.js NOTIF_PREF_DEFAULT) */
@@ -1535,6 +1536,7 @@ route("DELETE", "/api/emoji/:name", (u, p) => {
   return readEmoji();
 });
 require("./asset-distribution").register(db, WS_ID, {route,forbid,can,HttpError,sz,aiConf,aiFetch,chatFormat:aiChatFormat});
+inventoryFeature=require("./inventory").register(db, WS_ID, {route,can,HttpError,drive:gdrive,userContext,notifyPayment:(recipient,itemId,message)=>{const id=uid('nt');sz.writeNotif(db,WS_ID,{id,recipient,k:'subscription_payment',entityType:'inventory',t:itemId,message});setImmediate(()=>{try{const n=readNotifsFor(recipient).find(n=>n.id===id);if(n&&typeof chat!=='undefined'&&chat.publishToUsers)chat.publishToUsers([recipient],{type:'notification_created',notification:n});}catch(e){}});}});
 const driveAssetCount = require("./drive-asset-count").register(db, WS_ID, { route, forbid, can, drive: gdrive, sz, now, forViewer: (u, t) => forViewer(u, t), changed: id => { DATA_VERSION++; announceTaskChange("PUT", "/api/tasks/" + id, null, { id: null }); } });
 
 /* ---- Shared Google Drive (server/gdrive.js): one admin account for the whole workspace ---- */
