@@ -2392,8 +2392,29 @@ body.bulk-on .bulk-selectable {
   .cal-day-actions button{text-align:center;justify-content:center;flex:1 1 0}
   .cal-day-actions button span{flex:0 0 auto;margin:0;text-align:center}
   .cal-day.today{outline:none;box-shadow:0 4px 20px color-mix(in srgb,var(--color-primary) 15%,transparent);background:color-mix(in srgb,var(--color-primary) 13%,var(--color-surface))}
-  .cal-day.today .dn{margin:0 0 2px;padding:4px 7px;min-height:22px;border-radius:8px;background:var(--color-primary);color:#fff}
+  .cal-day.today .dn{margin:0 0 2px;padding:4px 7px;min-height:22px;border-radius:8px;background:var(--color-primary);color:var(--color-primary-ink)}
   .cal-day.today .dn span:first-child{background:transparent;color:inherit;border-radius:0;padding:0;font-size:inherit;font-weight:600;box-shadow:none;min-width:0;min-height:0}
-  .cal-day.today .dn small,.cal-day.today .todaytag{color:#fff}
+  .cal-day.today .dn small,.cal-day.today .todaytag{color:var(--color-primary-ink)}
   .cal-day.today .todaytag{background:transparent;font-size:9px;letter-spacing:.04em}
+}
+/* Keep each phone agenda item in its own grid so long metadata grows its row. */
+@media(max-width:640px){
+  .cal-more-list,.cal-more-list.cal-dd{display:block}
+  .cal-more-list>.row{display:grid;grid-template-columns:8px 24px minmax(0,1fr);grid-template-rows:auto auto;gap:8px;align-items:start;height:auto;min-height:0;padding:14px 8px;container-type:normal}
+  .cal-more-list.cal-dd>.row{grid-template-columns:16px 8px 24px minmax(0,1fr)}
+  .cal-more-list .row>.cal-dd-h{display:flex;grid-column:1;grid-row:1;align-self:center;width:16px;margin:0}
+  .cal-more-list .row>.prio,.cal-more-list .row>.cal-context-icon{grid-column:1;grid-row:1;align-self:center;margin:0}
+  .cal-more-list .row>.tcheck,.cal-more-list .row>.cal-context-spacer{grid-column:2;grid-row:1;align-self:center;margin:0}
+  .cal-more-list .row>.mcell-main{grid-column:3;grid-row:1;min-width:0;margin:0}
+  .cal-more-list.cal-dd .row>.prio,.cal-more-list.cal-dd .row>.cal-context-icon{grid-column:2}
+  .cal-more-list.cal-dd .row>.tcheck,.cal-more-list.cal-dd .row>.cal-context-spacer{grid-column:3}
+  .cal-more-list.cal-dd .row>.mcell-main{grid-column:4}
+  .cal-more-list .row>.r.meta-grid{display:flex;grid-column:3;grid-row:2;flex-wrap:wrap;gap:8px 12px;width:auto;min-width:0;max-width:100%;justify-content:flex-start}
+  .cal-more-list.cal-dd .row>.r.meta-grid{grid-column:4}
+  .cal-more-list .row .mcell{min-width:0;max-width:100%;justify-content:flex-start;grid-column:auto;grid-row:auto}
+  .cal-more-list .row .mcell:empty{display:none}
+  .cal-more-list .row .mcell-main .t{white-space:normal;overflow-wrap:anywhere;line-height:1.4}
+  .cal-more-list .row .m{height:auto;line-height:1.5;gap:4px 6px}
+  .cal-more-list .row .m>.m-proj{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cal-more-list .row .badge,.cal-more-list .row .tbadge{max-width:100%}
 }

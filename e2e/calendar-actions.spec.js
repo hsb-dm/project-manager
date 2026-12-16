@@ -22,3 +22,35 @@ test('date cells offer agenda or creation and clearly identify today on desktop 
   await expect(page.locator('#modal .cal-more-list')).toContainText('Calendar choice 4');
   await page.evaluate(()=>closeModal());await page.screenshot({path:'e2e/results/calendar-actions-mobile.png',fullPage:true});
 });
+
+test('today text follows accent contrast and a crowded phone agenda never overlaps rows',async({page})=>{
+  await page.goto('/');await page.locator('#au_email').fill('admin@e2e.test');await page.locator('#au_pw').fill('E2E!Admin-2026');await page.getByRole('button',{name:'Sign in',exact:true}).click();await page.waitForFunction(()=>window.ZC_READY===true&&API.on);
+  await page.evaluate(async()=>{
+    for(let i=0;i<13;i++)await apiFetch('POST','/api/tasks',{title:'Mobile calendar request '+i+' — Revamp withdrawal page and loyalty programme deliverables',status:WS.workflow[i%3].id,assignee:ME,reviewer:ME,assetCount:10,dueDate:iso(1),startDate:iso(1)});
+    await reloadAll();S.calMode='month';S.calScope='all';go('calendar');calToday();
+  });
+  for(const appearance of ['light','dark'])for(const accent of ['#ffffff','#fef3a0','#879fff','#183eaa']){
+    await page.evaluate(x=>{WS.theme=Object.assign({},WS.theme,x);myPrefs().theme={accent:x.accent};applyTheme();}, {appearance,accent});
+    const ink=await page.locator('.cal-day.today .todaytag').evaluate(el=>getComputedStyle(el).color);
+    expect(ink,appearance+' '+accent).toBe(accent==='#183eaa'?'rgb(255, 255, 255)':'rgb(0, 0, 0)');
+  }
+  await page.setViewportSize({width:390,height:844});
+  await page.evaluate(()=>{
+    Object.values(TASKS).filter(t=>t.title.startsWith('Mobile calendar request')).forEach(t=>{t.meta=Object.assign({},t.meta,{assetCountAuto:{at:new Date().toISOString(),total:10}});});
+    calAgenda(iso(1));
+  });
+  const list=page.locator('#modal .cal-more-list');await expect(list.locator('.row')).toHaveCount(13);
+  for(const width of [320,390,430]){
+    await page.setViewportSize({width,height:844});
+    const issues=await list.evaluate(el=>{
+      const rows=[...el.querySelectorAll(':scope > .row')],issues=[];
+      rows.forEach((row,i)=>{const box=row.getBoundingClientRect(),main=row.querySelector('.mcell-main').getBoundingClientRect(),meta=row.querySelector('.meta-grid').getBoundingClientRect();
+        if(meta.top<main.bottom-1||meta.bottom>box.bottom+1)issues.push('metadata overlaps '+i);
+        if(row.scrollWidth>row.clientWidth+1)issues.push('horizontal overflow '+i);
+        if(i&&box.top<rows[i-1].getBoundingClientRect().bottom-1)issues.push('row overlaps '+i);
+      });return issues;
+    });expect(issues).toEqual([]);
+  }
+  await page.screenshot({path:'e2e/results/calendar-agenda-mobile-crowded.png',fullPage:true});
+  await list.locator('.row').last().scrollIntoViewIfNeeded();await expect(list.locator('.row').last()).toBeVisible();
+});
