@@ -171,7 +171,8 @@ test("a screenshot posted in a comment is kept under From comments, not counted 
 test("View comment opens the comment it came from", async ({ page }) => {
   await signIn(page);
   await openTab(page, "files");
-  await page.locator("#drBody .av-from-comments .file", { hasText: "fix-this.png" }).getByRole("button", { name: "View comment" }).click();
+  await page.locator("#drBody .av-from-comments .file", { hasText: "fix-this.png" }).getByRole("button", { name: "Aksi file fix-this.png" }).click();
+  await page.locator("#ctxMenu").getByRole("button", { name: "View comment", exact: true }).click();
   await expect(page.locator("#drHead .tab.on")).toContainText("Comments");
   await expect(page.locator("#drawer .cmt.cmt-flash")).toContainText("crop I mean");
 });
@@ -188,7 +189,8 @@ test("Mark as final moves it, counts it, and outlives a reload; Not final moves 
   await page.reload(); await ready(page);
   await openTab(page, "files");
   await expect(page.locator("#drBody .av-from-comments"), "still final after a reload").toHaveCount(0);
-  await page.locator("#drBody .file", { hasText: "fix-this.png" }).getByRole("button", { name: "Not final" }).click();
+  await page.locator("#drBody .file", { hasText: "fix-this.png" }).getByRole("button", { name: "Aksi file fix-this.png" }).click();
+  await page.locator("#ctxMenu").getByRole("button", { name: "Not final", exact: true }).click();
   await expect(page.locator("#drBody .av-from-comments .file", { hasText: "fix-this.png" })).toBeVisible();
 });
 
@@ -346,7 +348,8 @@ test("a link handed over in a comment becomes the next version, without uploadin
   await expect.poll(async () => (await taskNow(page)).files.some(f => f.url === ROUND4), { timeout: 10000 }).toBe(true);
   await openTab(page, "files");
   const row = page.locator("#drBody .av-from-comments .file", { hasText: "drive.google.com" }).or(page.locator("#drBody .av-from-comments .file").filter({ has: page.locator(".ficon-drive") })).first();
-  await row.getByRole("button", { name: "Use as new version" }).click();
+  await row.getByRole("button", { name: /^Aksi file / }).click();
+  await page.locator("#ctxMenu").getByRole("button", { name: "Use as new version", exact: true }).click();
   await expect(page.locator("#modal")).toContainText("Use as Version 4");
   await expect(page.locator("#modal")).toContainText("nothing is uploaded again");
   await page.locator("#modal .btn.primary", { hasText: "Create Version 4" }).click();
@@ -366,7 +369,8 @@ test("a link handed over in a comment becomes the next version, without uploadin
 test("a screenshot from a comment works the same; past a few rounds, a list of every version", async ({ page }) => {
   await signIn(page);
   await openTab(page, "files");
-  await page.locator("#drBody .av-from-comments .file", { hasText: "fix-this.png" }).getByRole("button", { name: "Use as new version" }).click();
+  await page.locator("#drBody .av-from-comments .file", { hasText: "fix-this.png" }).getByRole("button", { name: "Aksi file fix-this.png" }).click();
+  await page.locator("#ctxMenu").getByRole("button", { name: "Use as new version", exact: true }).click();
   await page.locator("#modal .btn.primary", { hasText: "Create Version 5" }).click();
   await expect.poll(() => page.evaluate(id => task(id).versions.length, taskId), { timeout: 10000 }).toBe(5);
   const s = await savedWhen(page, x => x.versions.length === 5);

@@ -14,9 +14,9 @@
 .av-distribution-picker svg{width:13px;height:13px}
 .av-final-files>.av-tools{display:none!important}
 .av-final-files>.av-head .m-attach{display:inline-flex!important}
-.av-final-files .av-final-acts{display:flex;align-items:center}
-.av-final-acts .fa-line{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap}
-.av-final-acts .iconbtn{width:28px;height:28px;border-radius:8px;flex:none}
-.av-final-acts .iconbtn svg{width:15px;height:15px;fill:currentColor;stroke:none}
-.av-final-acts .av-state{font-size:10px}
-@media(max-width:640px){.task-naming .task-naming-quick{max-width:95px}#drawer .task-naming>.av-head{gap:6px}.av-final-files .file{row-gap:8px}.av-final-files .av-final-acts{min-width:0}.av-final-acts .fa-line{justify-content:flex-start}}
+.av-compact-acts{display:flex;align-items:center}
+.av-compact-acts .fa-line{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap}
+.av-compact-acts .iconbtn{width:28px;height:28px;border-radius:8px;flex:none}
+.av-compact-acts .iconbtn svg{width:15px;height:15px;fill:currentColor;stroke:none}
+.av-compact-acts .av-state{font-size:10px}
+@media(max-width:640px){.task-naming .task-naming-quick{max-width:95px}#drawer .task-naming>.av-head{gap:6px}:is(.av-final-files,.av-from-comments) .file{row-gap:8px}.av-compact-acts{min-width:0}.av-compact-acts .fa-line{justify-content:flex-start}}
