@@ -2,6 +2,7 @@
 function driveCountDescription(a){return a.provider==='figma'?(a.total||0)+' frame/component · '+(a.pageCount||0)+' page':(a.total||0)+' output: '+(a.images||0)+' image/SVG · '+(a.videos||0)+' video · '+(a.documents||0)+' PDF/dokumen · '+(a.others||0)+' file lain'+(a.frames?' · '+a.frames+' frame/component Figma ('+(a.pageCount||0)+' page)':'');}
 function driveCountActive(tk){ return !!(gdCfg().assetCountAuto&&tk&&tk.meta&&tk.meta.assetCountAuto&&tk.meta.assetCountAuto.at); }
 function driveCountBadge(tk){
+  if(!taskFeatureVisible(tk,"assetCount"))return "";
   var a=tk&&tk.meta&&tk.meta.assetCountAuto;
   if(!a||!a.at) return '';
   return '<small class="badge" style="margin-left:4px" title="'+attr(driveCountDescription(a)+' · '+a.at+(a.error?' · '+a.error:''))+'">Auto</small>';

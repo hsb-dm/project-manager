@@ -1,0 +1,52 @@
+/* Keep naming aligned with the adjacent Version and Final files sections. */
+#drawer .task-naming{box-sizing:border-box;margin:0 0 18px!important;padding:14px!important;border:1px solid var(--color-border);border-radius:var(--radius);background:var(--color-surface);min-width:0}
+#drawer .task-naming>.av-head{gap:8px;margin-bottom:10px;flex-wrap:nowrap}
+.task-naming .task-naming-row{padding:10px 0;border-top:1px solid var(--color-border)}
+.task-naming .task-naming-row:first-child{border-top:0;padding-top:0}
+.task-naming .task-naming-picks{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr) minmax(0,1fr);gap:8px;align-items:end;margin:0 0 10px}
+.task-naming-picks .field{display:flex;flex-direction:column;gap:5px}
+.task-naming-picks .field>span{font-size:10px;line-height:1.3;font-weight:600;color:var(--color-text-secondary)}
+.task-naming .task-naming-picks input,.task-naming .task-naming-picks select{box-sizing:border-box;min-width:0;width:100%;height:34px;margin:0;font-size:11px;padding:6px 9px;border-radius:9px}
+.task-naming-search{position:relative;min-width:0}.task-naming-search>svg{position:absolute;left:9px;top:10px;width:14px;height:14px;pointer-events:none;color:var(--color-text-tertiary);stroke:currentColor;fill:none;stroke-width:1.8}
+.task-naming .task-naming-search input{padding-left:28px}
+.task-naming .task-naming-copyline,.task-naming .task-naming-compact{align-items:center;border:1px solid color-mix(in srgb,var(--color-primary) 16%,var(--color-border));background:color-mix(in srgb,var(--color-primary) 7%,var(--color-surface));border-radius:10px;padding:10px 12px;gap:10px}
+.task-naming .task-naming-copyline output,.task-naming .task-naming-compact output{font-size:11px;line-height:1.65;color:var(--color-text-primary);font-weight:600}
+.task-naming .task-naming-copyline>.btn{margin:0;flex:none;align-self:center}
+.task-naming .task-naming-row-meta{display:flex;align-items:flex-start;gap:10px;min-height:30px;padding-top:4px;position:relative}
+.task-naming .task-naming-details{margin:0;min-width:0;flex:1}
+.task-naming-details summary{font-size:10px;color:var(--color-text-tertiary);cursor:pointer;padding:7px 0;width:fit-content}
+.task-naming-details[open]{flex-basis:100%}
+.task-naming-details .sop-form{margin:5px 0 8px;padding:12px;border-radius:10px;background:var(--color-surface-sunken)}
+.task-naming-row-meta:has(details[open]){flex-wrap:wrap}
+.task-naming-state{font-size:10px;line-height:30px;color:var(--color-text-tertiary)}
+.task-naming-row-tools{display:flex;gap:2px;flex:none}
+.task-naming-row-tools .iconbtn{height:28px;width:28px;border-radius:8px;color:var(--color-text-tertiary)}
+.task-naming-row-tools .iconbtn:hover{background:var(--color-surface-hover);color:var(--color-text-primary)}
+.task-naming-row-tools .iconbtn svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.7}
+.task-naming-row-tools .naming-quick-saved{color:var(--color-primary)}
+.task-naming-row-tools .naming-quick-saved svg{fill:var(--color-primary-soft)}
+.task-naming .sop-error{font-size:10px;margin:3px 0}
+.task-naming .task-naming-footer{padding-top:10px;gap:6px}
+.task-naming .task-naming-footer .btn{font-size:10px}
+.task-naming .task-naming-quick{max-width:190px;gap:5px;color:var(--color-primary);background:var(--color-primary-soft);border-color:transparent}
+.task-naming-quick span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.task-naming .task-naming-quick svg{width:12px;height:12px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6}
+.task-naming #task-naming-copy-status:empty{display:none}
+.dash .home-shortcuts{padding:0;margin:0;height:100%;box-sizing:border-box}
+.home-shortcuts .panel-head{gap:8px;flex-wrap:wrap}
+.home-shortcuts .panel-head h2{font-size:14px}
+.home-shortcuts-body{padding:0 18px 16px}
+.home-shortcuts .panel-head>.btn{font-size:10px}
+.dash>[data-sec=shortcuts].collapsed .home-shortcuts{height:auto}
+@media(max-width:640px){
+  #drawer .task-naming{padding:12px!important}
+  .task-naming .task-naming-picks{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,1fr);gap:6px}
+  .task-naming .task-naming-picks input,.task-naming .task-naming-picks select{font-size:10px;padding-left:6px;padding-right:4px}
+  .task-naming .task-naming-search input{padding-left:24px}
+  .task-naming-search>svg{left:6px;width:12px}
+  .task-naming .task-naming-quick{max-width:115px;padding:4px 6px;font-size:9px}
+  .task-naming .task-naming-copyline,.task-naming .task-naming-compact{padding:8px}
+  .task-naming .task-naming-copyline output{font-size:10px}
+  .home-shortcuts-body{padding:0 14px 14px}
+  .home-shortcuts .panel-head .dctl{opacity:1;pointer-events:auto}
+}

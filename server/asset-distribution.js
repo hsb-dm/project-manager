@@ -15,7 +15,7 @@ function register(db,wsId,d){
   route('POST','/api/tasks/:id/asset-distribution/suggest',async(u,p)=>{
     const row=db.prepare('SELECT 1 FROM tasks WHERE id=? AND workspace_id=?').get(p.id,wsId),t=row&&sz.readTask(db,p.id);
     if(!t)throw new HttpError(404,'Task tidak ditemukan.');
-    forbid(can.editTask(u,t)&&can.useAIHub(u),'request AI distribution suggestions');
+    forbid(can.editTask(u,t)&&can.useAIHub(u)&&(!d.taskFeatureAllowed||d.taskFeatureAllowed(u,t,'assetCount')),'request AI distribution suggestions');
     if(!distribution.isAuto(t))throw new HttpError(400,'Saran distribusi ini untuk asset yang dihitung otomatis.');
     const settings=sz.readAIRaw(db,wsId)||{};
     if(settings.processing?.workspaceContextEnabled===false)throw new HttpError(403,'Workspace context untuk AI dinonaktifkan.');

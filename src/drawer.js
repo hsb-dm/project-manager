@@ -186,7 +186,7 @@ function renderDrawer(){ if(typeof signedIn==="function"&&!signedIn()) return; v
     tags:function(){ return tagPicker("tp_task_"+tk.id,tk.tags||[],function(value){ editTaskTags(value); },{readonly:!ed}); }
   };
   var primary=[], secondary=[], tagsField=null;
-  taskFields().forEach(function(f){ if(f.displayMode==="hidden"||!cell[f.id])return; if(f.id==="tags"){tagsField=f;return;} (f.displayMode==="secondary"?secondary:primary).push(metaCell(esc(locName(f)),cell[f.id](),f.id)); });
+  taskFields().forEach(function(f){ if(f.displayMode==="hidden"||!cell[f.id]||(f.id==="assetCount"&&!taskFeatureVisible(tk,"assetCount")))return; if(f.id==="tags"){tagsField=f;return;} (f.displayMode==="secondary"?secondary:primary).push(metaCell(esc(locName(f)),cell[f.id](),f.id)); });
   (WS.customFields||[]).forEach(function(cf){ var mode=["primary","secondary","hidden"].indexOf(cf.displayMode)>=0?cf.displayMode:"secondary"; if(mode==="hidden")return; (mode==="primary"?primary:secondary).push(metaCell(esc(locName(cf)),taskCustomCell(cf,tk,ed,ro),"custom-"+cf.id)); });
   /* v34 phones: project/labels/more/tags fold behind one toggle so the brief starts higher. The toggle is a cell of
      the grid, beside the due date, so it stays in one place open or folded; what it opens comes under it (v38.css) */
@@ -442,7 +442,7 @@ function sendRevision(){ var tk=task(S.drawerTask); if (!require(["revReason","r
 function fileIcon(f){ var c={image:"#8E24AA",video:"#0F766E",pdf:"#D63B3B",psd:"#1E5BB8",ai:"#E65100",figma:"#A259FF",other:"#546E7A",document:"#475569"}; return '<span class="ficon" style="background:'+(c[f.type]||"#546E7A")+'">'+(f.name.match(/\.(\w+)$/)?f.name.match(/\.(\w+)$/)[1].slice(0,4):f.type)+'</span>'; }
 function assetPanel(tk,ed){ var links=taskAssetLinks(tk); var fin=finalAssetLink(tk); var n=assetCount(tk);
   var h='<div class="panel" style="margin-bottom:14px"><div class="panel-head"><span class="sq blue">'+I.assets+'</span><h2>Assets</h2><span class="cnt">'+n+' '+tr("produced")+' \u00b7 '+links.length+' '+tr(links.length===1?"link":"links")+'</span><span class="spacer"></span>';
-  h+=(ed?'<label class="pillsel"><span>Assets produced</span>'+countInputHtml(n,"Assets produced","assetCount","pill")+'</label>':'<span class="badge">'+n+' '+tr("assets")+'</span>');
+  if(taskFeatureVisible(tk,'assetCount'))h+=(ed?'<label class="pillsel"><span>Assets produced</span>'+countInputHtml(n,"Assets produced","assetCount","pill")+'</label>':'<span class="badge">'+n+' '+tr("assets")+'</span>');
   h+=(fin?'<button class="btn sm primary" onclick="openExternal('+jsq(fin.url)+')">'+I.ext+'Open final asset</button>':'')+'</div>';
   h+=links.length?'<div class="panel-body">'+links.map(function(l){ var isFinal=fin&&l.url===fin.url; return '<div class="alink">'+(l.kind==="version"?'<span class="ficon" style="background:var(--color-ink)">V'+l.v+'</span>':'<span class="ficon" style="background:#475569">'+esc((String(l.name).match(/\.(\w+)$/)||["","link"])[1].slice(0,4))+'</span>')+'<div style="min-width:0;flex:1"><div class="t">'+esc(l.name)+(isFinal?' <span class="badge approved">final</span>':'')+'</div><div class="u">'+esc(l.url)+'</div></div><button class="btn xs" onclick="openExternal('+jsq(l.url)+')">'+I.ext+'Open</button></div>'; }).join("")+'</div>':'<div class="panel-body pad"><p class="hint">No asset link yet. Upload a version or attach a cloud link below \u2014 links show up here, on the project Assets tab and in the Excel export.</p></div>';
   return h+'</div>'; }

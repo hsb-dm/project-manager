@@ -54,7 +54,7 @@ function assetsTabSimple(tk){
   setTimeout(function(){ avHealDriveNames(tk); },0);
   /* the tip under a link to a whole Figma file shows once in the tab (src/version-preview.js) */
   if(typeof figmaTipReset==="function") figmaTipReset();
-  return avVersionSection(tk,ed)+avFinalFiles(tk,ed)+avCommentFiles(tk,ed)+avCountRow(tk,ed);
+  var versionHtml=avVersionSection(tk,ed);return taskAssetLayout({versions:versionHtml,fileNaming:namingTaskHtml(tk),finalFiles:avFinalFiles(tk,ed),assetCount:avCountRow(tk,ed),commentFiles:avCommentFiles(tk,ed)});
 }
 
 /* ---------- 1. the version ---------- */
@@ -678,6 +678,7 @@ function assetSplitCommit(id,v){
   editTaskWith(tk,function(t){ t.meta=t.meta||{}; t.meta.assetSplit=split; t.assetCount=Object.keys(split).reduce(function(a,k){ return a+split[k]; },0); log(t,"edited",{what:"assetCount"}); });
 }
 function avCountRow(tk,ed){
+  if(!taskFeatureVisible(tk,"assetCount"))return "";
   if(typeof AssetDistribution!=="undefined"&&AssetDistribution.isAuto(tk))return assetDistributionHtml(tk,ed);
   var n=assetCount(tk);
   /* one person: one number — validated by the team's lead the same way */

@@ -375,7 +375,7 @@ function announceTaskChange(method, pathname, out, user, tab) {
 }
 /* v38 live updates for projects, teams, members, assets, knowledge, workspace settings and roles.
    Clients refetch only the named collection via GET /api/live/:kind. */
-const LIVE_KINDS = [[/^\/api\/projects(?!\/[^\/]+\/comments(\/|$))(\/|$)/, "projects"], [/^\/api\/teams(\/|$)/, "teams"], [/^\/api\/members\/[^\/]+\/cap-grants$/, "grants"], [/^\/api\/members(\/|$)/, "people"], [/^\/api\/(assets|folders)(\/|$)/, "assets"], [/^\/api\/knowledge(-folders)?(\/|$)/, "knowledge"], [/^\/api\/workspace(\/notif-prefs)?$/, "workspace"], [/^\/api\/roles(\/|$)/, "roles"], [/^\/api\/ai\/templates(\/|$)/, "workspace"], [/^\/api\/emoji(\/|$)/, "emoji"], [/^\/api\/scoring\/settings$/, "workspace"], [/^\/api\/scoring\/delegate-leads$/, "roles"], [/^\/api\/outcomes(\/|$)/, "outcomes"]];
+const LIVE_KINDS = [[/^\/api\/projects(?!\/[^\/]+\/comments(\/|$))(\/|$)/, "projects"], [/^\/api\/teams(\/|$)/, "teams"], [/^\/api\/members\/[^\/]+\/cap-grants$/, "grants"], [/^\/api\/members(\/|$)/, "people"], [/^\/api\/(assets|folders)(\/|$)/, "assets"], [/^\/api\/knowledge(-folders)?(\/|$)/, "knowledge"], [/^\/api\/workspace(\/(notif-prefs|task-features))?$/, "workspace"], [/^\/api\/roles(\/|$)/, "roles"], [/^\/api\/ai\/templates(\/|$)/, "workspace"], [/^\/api\/emoji(\/|$)/, "emoji"], [/^\/api\/scoring\/settings$/, "workspace"], [/^\/api\/scoring\/delegate-leads$/, "roles"], [/^\/api\/outcomes(\/|$)/, "outcomes"]];
 function announceWorkspaceChange(pathname, user, tab) {
   try {
     const hit = LIVE_KINDS.find(([re]) => re.test(pathname)); if (!hit) return;
@@ -597,7 +597,7 @@ const RAW_BODY = new Set(["/api/cloud/gdrive/upload", "/api/files/upload"]);
 const OPEN = new Set(["/api/auth/session", "/api/auth/status", "/api/auth/login", "/api/auth/register", "/api/auth/logout", "/api/auth/forgot", "/api/auth/reset", "/api/auth/reset/check", "/api/health"]);
 function readRoles() { return db.prepare("SELECT * FROM roles ORDER BY rank DESC, sort_order, name").all().map(r => ({ id: r.id, name: r.name, description: r.description || "", permissions: J(r.permissions, []), rank: r.rank || 0, system: !!r.is_system })); }
 function publicUser(id) { const u = db.prepare("SELECT id, name, email, initials, avatar_color FROM users WHERE id=?").get(id); const m = db.prepare("SELECT role_id, job_title FROM workspace_members WHERE user_id=? AND workspace_id=?").get(id, WS_ID); return u && { id: u.id, name: u.name, email: u.email, ini: u.initials, c: u.avatar_color, perm: m ? m.role_id : null, role: m ? m.job_title : "" }; }
-function workspaceFor(u) { const w = sz.readWorkspace(db, WS_ID); if (!can.manageWorkspace(u)) w.joinCode = ""; if (!can.manageWorkspace(u) && w.ai && Array.isArray(w.ai.chatModels)) w.ai.chatModels = require("./ai-chat-models").pure.publicState({ models: w.ai.chatModels, use: w.ai.chatUse, purposes: [] }).models;   /* the chat models' settings are the admins': everyone else learns which there are and whether each is ready */ if (w.ai && Array.isArray(w.ai.promptTemplates)) w.ai.promptTemplates = w.ai.promptTemplates.filter(t => !t || !t.private || t.owner === u.id);   /* someone's own templates are theirs alone */ /* read-only: lets the page refuse an oversized file before uploading it; writeWorkspace ignores it */ w.fileMaxBytes = filestore.MAX_BYTES; return w; }
+function workspaceFor(u) { const w = sz.readWorkspace(db, WS_ID); w.taskFeatures=taskFeatures.settings(); if (!can.manageWorkspace(u)) w.joinCode = ""; if (!can.manageWorkspace(u) && w.ai && Array.isArray(w.ai.chatModels)) w.ai.chatModels = require("./ai-chat-models").pure.publicState({ models: w.ai.chatModels, use: w.ai.chatUse, purposes: [] }).models;   /* the chat models' settings are the admins': everyone else learns which there are and whether each is ready */ if (w.ai && Array.isArray(w.ai.promptTemplates)) w.ai.promptTemplates = w.ai.promptTemplates.filter(t => !t || !t.private || t.owner === u.id);   /* someone's own templates are theirs alone */ /* read-only: lets the page refuse an oversized file before uploading it; writeWorkspace ignores it */ w.fileMaxBytes = filestore.MAX_BYTES; return w; }
 const route = (method, pattern, handler) => routes.push({ method, re: new RegExp("^" + pattern.replace(/:(\w+)/g, "(?<$1>[^/]+)") + "$"), handler });
 /* saved views, AI Gallery and the announcements' list, live for whoever may see them (server/live-more.js); the
    messages module, which carries the event, is made further down and is asked for when something is sent */
@@ -870,7 +870,7 @@ const TASKS_JSON = new WeakMap();
 function bootstrapTasksJson(bt) { let j = TASKS_JSON.get(bt); if (j === undefined) { j = JSON.stringify(bt.tasks); TASKS_JSON.set(bt, j); } return j; }
 route("GET", "/api/bootstrap", (u) => (sz.sweepArchive(db, WS_ID), delivery.withParts({
   me: u, ws: workspaceFor(u), teams: sz.readTeams(db, WS_ID), people: sz.readPeople(db, WS_ID), projects: sz.readProjects(db, WS_ID),
-  ...((bt) => (u.stakeholder || !can.progressView(u)) ? Object.assign({}, bt, { tasks: bt.tasks.map(t => forViewer(u, t)) }) : Object.assign({}, bt, { tasks: delivery.rawJson(bootstrapTasksJson(bt)) }))(bootstrapTasks()),
+  ...((bt) => (u.role!=="admin" || u.stakeholder || !can.progressView(u)) ? Object.assign({}, bt, { tasks: bt.tasks.map(t => forViewer(u, t)) }) : Object.assign({}, bt, { tasks: delivery.rawJson(bootstrapTasksJson(bt)) }))(bootstrapTasks()),
   requests: sz.readRequests(db, WS_ID), folders: sz.readFolders(db, WS_ID), assets: sz.readAssets(db, WS_ID), knowledge: sz.readKnowledge(db, WS_ID), knowledgeFolders: sz.readKnowledgeFolders(db, WS_ID),
   savedViews: sz.readViews(db, WS_ID, u.id), notifs: readNotifsFor(u.id), customEmoji: readEmoji(), activity: sz.readActivity(db, WS_ID, 200), roles: readRoles(), caps: CAPS, capGrants: can.manageRoles(u) ? capGrantsAll() : [], pendingMembers: can.approveMembers(u) ? sz.readPending(db, WS_ID) : [], mail: { transport: mailer.activeConfig().transport }, features: { impersonation: ALLOW_IMPERSONATION, scoring: SCORING_FEATURE },
 })));
@@ -1535,9 +1535,11 @@ route("DELETE", "/api/emoji/:name", (u, p) => {
   db.prepare("DELETE FROM custom_emoji WHERE workspace_id=? AND name=?").run(WS_ID, p.name);
   return readEmoji();
 });
-require("./asset-distribution").register(db, WS_ID, {route,forbid,can,HttpError,sz,aiConf,aiFetch,chatFormat:aiChatFormat});
+const taskFeatures = require("./task-features").register(db,WS_ID,{route,can,HttpError});
+require("./asset-distribution").register(db, WS_ID, {route,forbid,can,HttpError,sz,aiConf,aiFetch,chatFormat:aiChatFormat,taskFeatureAllowed:taskFeatures.allowed});
 inventoryFeature=require("./inventory").register(db, WS_ID, {route,can,HttpError,drive:gdrive,userContext,notifyPayment:(recipient,itemId,message)=>{const id=uid('nt');sz.writeNotif(db,WS_ID,{id,recipient,k:'subscription_payment',entityType:'inventory',t:itemId,message});setImmediate(()=>{try{const n=readNotifsFor(recipient).find(n=>n.id===id);if(n&&typeof chat!=='undefined'&&chat.publishToUsers)chat.publishToUsers([recipient],{type:'notification_created',notification:n});}catch(e){}});}});
-const driveAssetCount = require("./drive-asset-count").register(db, WS_ID, { route, forbid, can, drive: gdrive, sz, now, forViewer: (u, t) => forViewer(u, t), changed: id => { DATA_VERSION++; announceTaskChange("PUT", "/api/tasks/" + id, null, { id: null }); } });
+require('./sop').register(db,WS_ID,{route,can,HttpError,sz,installCreativeCatalog:true,workspaceTimeZone:()=>db.prepare("SELECT time_zone FROM workspaces WHERE id=?").get(WS_ID)?.time_zone||"Asia/Bangkok",taskFeatureAllowed:taskFeatures.allowed,featureAllowed:(u,key)=>key==='aihub'?can.useAIHub(u):key==='analytics'?can.viewAnalytics(u):key==='inventory'?inventoryFeature.rights(u).view:key==='messages'?require('./permissions').has(u,'view_messages'):key==='aigallery'?require('./permissions').has(u,'view_ai_gallery'):true});
+const driveAssetCount = require("./drive-asset-count").register(db, WS_ID, { route, forbid, can, drive: gdrive, sz, now, taskFeatureAllowed:taskFeatures.allowed, forViewer: (u, t) => forViewer(u, t), changed: id => { DATA_VERSION++; announceTaskChange("PUT", "/api/tasks/" + id, null, { id: null }); } });
 
 /* ---- Shared Google Drive (server/gdrive.js): one admin account for the whole workspace ---- */
 route("GET", "/api/cloud/gdrive/status", (u, p, q, b, ctx) => { forbid(can.manageCloudStorage(u), "view cloud storage settings"); return Object.assign(gdrive.status(db, WS_ID), { redirectUri: gdrive.redirectUri(ctx.req), maxUploadMB: Math.round(gdrive.MAX_UPLOAD_BYTES / 1048576) }); });
@@ -1635,7 +1637,7 @@ function checkVersionNumbers(list) { const seen = new Set(); (Array.isArray(list
    hid the others, but they were in what the server sent. */
 /* what a person may see of a task: a stakeholder only client-visible comments; progress notes only with the capability */
 /* and a task's Smart Scoring summary is the team's: a stakeholder's copy goes without it */
-const forViewer = (u, t) => { if (!t || !u) return t; const noNotes = !can.progressView(u); if (!u.stakeholder && !noNotes) return t; const out = Object.assign({}, t, u.stakeholder ? { comments: Array.isArray(t.comments) ? t.comments.filter(c => c && c.vis === "client") : t.comments } : {}, noNotes ? { progress: [] } : {}); if (u.stakeholder) delete out.scoring; return out; };
+const forViewer = (u, t) => { if (!t || !u) return t; t=taskFeatures.redact(u,t); const noNotes = !can.progressView(u); if (!u.stakeholder && !noNotes) return t; const out = Object.assign({}, t, u.stakeholder ? { comments: Array.isArray(t.comments) ? t.comments.filter(c => c && c.vis === "client") : t.comments } : {}, noNotes ? { progress: [] } : {}); if (u.stakeholder) delete out.scoring; return out; };
 route("POST", "/api/projects", (u, p, q, b) => { forbid(can.createProject(u), "create projects"); b.id = b.id || uid("p"); rejectExistingId("projects", b.id); b.sort = b.sort || db.prepare("SELECT coalesce(max(sort_order),0)+1 s FROM projects WHERE workspace_id=?").get(WS_ID).s; withSnapshot(u, "project", b.id, () => { tx(db, () => sz.writeProject(db, WS_ID, b)); act(u, "project_created", "project", b.id, { project: b.id, what: b.name }); }); return sz.readProjects(db, WS_ID); });
 route("PUT", "/api/projects/:id", (u, p, q, b) => { const cur = sz.readProjects(db, WS_ID).find(x => x.id === p.id); if (!cur) throw new HttpError(404, "Project not found"); forbid(can.editProject(u, cur), "edit this project"); b.id = p.id;
   const changed = ["name", "description", "brief", "owner", "status", "startDate", "dueDate", "tags", "teams"].some(k => b[k] !== undefined && JSON.stringify(b[k]) !== JSON.stringify(cur[k]));
@@ -1781,6 +1783,7 @@ function keepDayOrder(cur, b) {
 }
 function sanitizeTaskWrite(cur, b, u, decided) {
   b.meta = b.meta && typeof b.meta === "object" ? b.meta : {};
+  if(!taskFeatures.allowed(u,cur,"assetCount"))taskFeatures.preserve(cur,b);
   if ((cur.meta || {}).assetCountAuto) b.meta.assetCountAuto = cur.meta.assetCountAuto; else delete b.meta.assetCountAuto;
   if (!driveAssetCount.enabled() && b.assetCount !== cur.assetCount) delete b.meta.assetCountAuto;
   if (b.meta.assetCountAuto?.at) b.assetCount = cur.assetCount;
@@ -2318,7 +2321,7 @@ const server = http.createServer(async (req, res) => {
       if (!ctx.setCookie && ctx.session) { const exp = auth.renewSession(db, ctx.token, ctx.session); if (exp) ctx.setCookie = auth.cookie(ctx.token, exp); }
       if (ctx.setCookie) res.setHeader("Set-Cookie", ctx.setCookie);
       /* sign-ins, chat, read receipts, saved views, AI calls and a person's own checks never touch tasks */
-      if (req.method !== "GET" && !/^\/api\/(auth|messages|notifications|views|ai|live|cloud|task-checks)(\/|$)/.test(url.pathname) && url.searchParams.get("prefsOnly") !== "1") DATA_VERSION++;
+      if (req.method !== "GET" && !/^\/api\/(auth|messages|notifications|views|ai|live|cloud|task-checks|sop)(\/|$)/.test(url.pathname) && url.searchParams.get("prefsOnly") !== "1") DATA_VERSION++;
       const tab = requestTab(req);
       if (req.method !== "GET" && user) announceTaskChange(req.method, url.pathname, out, user, tab);
       /* v38.1 personal preferences (theme, layout, saved items) are nobody else's business: told only to the person's

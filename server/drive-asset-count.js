@@ -131,7 +131,7 @@ function register(db, wsId, deps) {
     return error ? { error } : result;
   }
   route('POST', '/api/tasks/:id/asset-count/refresh', async (u, p) => {
-    const t = readTask(p.id); forbid(t && can.editTask(u, t), 'recount assets on this task');
+    const t = readTask(p.id); forbid(t && can.editTask(u, t) && (!deps.taskFeatureAllowed||deps.taskFeatureAllowed(u,t,'assetCount')), 'recount assets on this task');
     await refresh(p.id, true); return deps.forViewer(u, readTask(p.id));
   });
   let busy = false;

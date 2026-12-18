@@ -19,9 +19,9 @@ function rail(){ var st=localStages(); var counts={}; var max=1; st.forEach(func
   st.forEach(function(sg){ var n=counts[sg.id]||0; var over=railTasks().filter(function(x){ return x.status===sg.id&&x.due<0&&sg.kind!=="closed"; }).length; var cls=sg.kind==="closed"?"good":sg.kind==="review"?"warn":sg.kind==="revision"?"bad":"";
     h+='<div class="stage '+cls+(S.railFilter===sg.id?" on":"")+(n===0?" empty":"")+'" onclick="S.railFilter=(S.railFilter===\''+sg.id+'\')?null:\''+sg.id+'\';renderScreen(false)" title="'+attr(sg.name)+'">'+(over?'<span class="flag"></span>':'')+'<div class="n">'+n+'</div><div class="l">'+esc(sg.name)+'</div><div class="bar"><i style="width:'+Math.round(n/max*100)+'%"></i></div></div>'; });
   return h+'</div></div>'; }
-var DASH_DEFAULT=["myspace","kpis","rail","priorities","review","workload","projects","deadlines","requests","activity"];
+var DASH_DEFAULT=["shortcuts","myspace","kpis","rail","priorities","review","workload","projects","deadlines","requests","activity"];
 function dashOrder(){ var p=myPrefs(); var saved=p.dashboard; var o=(saved||[]).filter(function(k){ return DASH_DEFAULT.indexOf(k)>=0; }); DASH_DEFAULT.forEach(function(k){ if (o.indexOf(k)<0) o.push(k); }); return o; }
-function dashWide(k){ var p=myPrefs(); var w=p.dashWide||{}; return w[k]!=null?!!w[k]:(k==="myspace"||k==="kpis"||k==="rail"||k==="activity"); }
+function dashWide(k){ var p=myPrefs(); var w=p.dashWide||{}; return w[k]!=null?!!w[k]:(k==="shortcuts"||k==="myspace"||k==="kpis"||k==="rail"||k==="activity"); }
 function toggleDashWide(k){ var pf=myPrefs(); pf.dashWide=pf.dashWide||{}; pf.dashWide[k]=!dashWide(k); saveMyPrefs(); renderScreen(false); }
 function dashPrefs(){ return myPrefs(); }
 function saveDashPrefs(){ saveMyPrefs(); }
@@ -34,7 +34,7 @@ function toggleDashCollapse(k){ var pf=dashPrefs(); var c=dashCollapsed().slice(
 var KPI_ALL=[["mytasks","My tasks"],["duetoday","Due today"],["inreview","In review"],["overdue","Overdue"],["assetsdone","Assets delivered"],["assetsopen","Assets in production"],["assetlinks","Asset links"],["autohidden","Auto-hidden"]];
 function kpiHidden(){ return myPrefs().kpiHidden||[]; }
 Object.assign(UI_ID,{"Show":"Tampilkan","Show all":"Tampilkan semua","Priorities":"Prioritas","No open tasks":"Tidak ada task yang belum selesai","Only what you are on is shown.":"Hanya yang melibatkanmu yang ditampilkan.","No teams yet":"Belum ada tim","You are not in a team yet":"Kamu belum masuk tim mana pun","No active projects":"Tidak ada project aktif","No active projects of yours":"Tidak ada project aktif milikmu","No activity yet":"Belum ada aktivitas"});
-var DASH_NAMES={myspace:"My space",kpis:"KPI cards",rail:"Workflow pipeline",priorities:"My priorities",review:"Needs your review",workload:"Team workload",projects:"Active projects",deadlines:"Upcoming deadlines",requests:"Inbox \u2014 new requests",activity:"Recent activity"};
+var DASH_NAMES={shortcuts:"Shortcut saya",myspace:"My space",kpis:"KPI cards",rail:"Workflow pipeline",priorities:"My priorities",review:"Needs your review",workload:"Team workload",projects:"Active projects",deadlines:"Upcoming deadlines",requests:"Inbox \u2014 new requests",activity:"Recent activity"};
 /* ---------- one modal: tick everything, then apply ---------- */
 var CUST=null;
 function dashMenu(){ customizeModal(); }
@@ -143,6 +143,7 @@ function loadPreset(id){
   custCounts(); toast('Loaded "'+p.name+'" \u2014 press Apply to use it');
 }
 function resetDashboard(){ var pf=myPrefs(); pf.dashHidden=[]; pf.dashCollapsed=[]; pf.dashboard=null; pf.dashWide=null; saveMyPrefs(); renderScreen(false); toast("Home layout restored to default"); }
+function moveDashCard(key,dir){var order=dashOrder(),i=order.indexOf(key),j=i+dir;if(i<0||j<0||j>=order.length)return;order.splice(j,0,order.splice(i,1)[0]);saveDashOrder(order);renderScreen(false);}
 function saveDashOrder(order){ myPrefs().dashboard=order; saveMyPrefs(); }
 var DDRAG=null;
 function dStart(e,k){ DDRAG=k; e.dataTransfer.effectAllowed="move"; setTimeout(function(){ var el=document.querySelector('[data-sec="'+k+'"]'); if (el) el.classList.add("drag"); },0); }
@@ -170,6 +171,7 @@ function renderDashboard(){ var dc=dashCounts(), ot=dc.ot; var hr=new Date().get
   var projList=sc("projects",liveProjects().filter(function(p){return p.status!=="done";}),projMine), wlTeams=sc("workload",workloadTeams(),function(t){ return myTeam(t.id); });
   var none=function(k,all,mineText){ return dashScope(k)==="all"?emptyBox(all,""):emptyBox(mineText,tr("Only what you are on is shown."),null,dashShowAll(k)); };
   var sec={
+    shortcuts:{full:true,html:typeof homeShortcutsHtml==="function"?homeShortcutsHtml():""},
     /* v19.4 My space is a normal Home card: draggable, hideable, collapsible, restorable from Customize */
     myspace:{full:true,html:typeof workbenchHtml==="function"?workbenchHtml():""},
     kpis:{full:true,html:(function(){ var kh=kpiHidden(); var cards={
@@ -220,7 +222,7 @@ function renderDashboard(){ var dc=dashCounts(), ot=dc.ot; var hr=new Date().get
       + '<button class="btn xs ghost" onclick="S.railFilter=null;renderScreen(false)">'+I.x+'Clear</button></div>';
   }
   var questDash=typeof wqRequiredDashboard==="function"?wqRequiredDashboard():null;
-  h+='<div class="dash">'+dashOrder().filter(function(k){ return hidden.indexOf(k)<0||questDash===k||(rf&&(k==="priorities"||k==="rail")); }).map(function(k){ var s=sec[k]; var col=collapsed.indexOf(k)>=0; var wide=dashWide(k); var ctl='<div class="dctl"><button title="'+(wide?"Half width":"Full width")+'" onclick="event.stopPropagation();toggleDashWide(\''+k+'\')">'+(wide?'<svg viewBox="0 0 24 24"><path d="M9 5l-6 7 6 7M15 5l6 7-6 7"/></svg>':'<svg viewBox="0 0 24 24"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>')+'</button><button title="'+(col?"Expand":"Minimize")+'" aria-label="'+(col?"Expand":"Minimize")+'" aria-expanded="'+(col?"false":"true")+'" onclick="event.stopPropagation();toggleDashCollapse(\''+k+'\')">'+(col?I.chevd:I.chevu)+'</button><button title="Hide from my dashboard" onclick="event.stopPropagation();toggleDashHide(\''+k+'\')">'+I.x+'</button></div>';
+  h+='<div class="dash">'+dashOrder().filter(function(k){ return hidden.indexOf(k)<0||questDash===k||(rf&&(k==="priorities"||k==="rail")); }).map(function(k){ var s=sec[k]; var col=collapsed.indexOf(k)>=0; var wide=dashWide(k); var ctl='<div class="dctl">'+(k==='shortcuts'?'<button type="button" aria-label="Pindahkan Shortcut saya ke atas" title="Pindahkan ke atas" onclick="event.stopPropagation();moveDashCard(\'shortcuts\',-1)">'+I.chevu+'</button><button type="button" aria-label="Pindahkan Shortcut saya ke bawah" title="Pindahkan ke bawah" onclick="event.stopPropagation();moveDashCard(\'shortcuts\',1)">'+I.chevd+'</button>':'')+'<button title="'+(wide?"Half width":"Full width")+'" onclick="event.stopPropagation();toggleDashWide(\''+k+'\')">'+(wide?'<svg viewBox="0 0 24 24"><path d="M9 5l-6 7 6 7M15 5l6 7-6 7"/></svg>':'<svg viewBox="0 0 24 24"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>')+'</button><button title="'+(col?"Expand":"Minimize")+'" aria-label="'+(col?"Expand":"Minimize")+'" aria-expanded="'+(col?"false":"true")+'" onclick="event.stopPropagation();toggleDashCollapse(\''+k+'\')">'+(col?I.chevd:I.chevu)+'</button><button title="Hide from my dashboard" onclick="event.stopPropagation();toggleDashHide(\''+k+'\')">'+I.x+'</button></div>';
     return '<div data-sec="'+k+'" data-tour="home-'+k+'" class="'+(wide?"full":"")+(col?" collapsed":"")+'" draggable="true" ondragstart="dStart(event,\''+k+'\')" ondragend="this.classList.remove(\'drag\')" ondragover="dOver(event,this)" ondragleave="this.classList.remove(\'over\')" ondrop="dDrop(event,\''+k+'\')">'+(k==="myspace"?s.html.replace(/<\/div>(<div class="wb-body">|<\/section>)/,ctl+'</div>$1'):card(ctl,s.html))+'</div>'; }).join("")+'</div><div class="hint" style="text-align:center">'+(hidden.length?'<a href="#" onclick="customizeModal();return false" style="color:var(--color-primary);font-weight:600">'+hidden.length+' hidden — restore</a>':'')+'</div>';
   document.getElementById("content").innerHTML=h; }
 function dashboardCreateAction(){var taskAllowed=canI.createTask(),requestAllowed=canI.submitRequest();if(taskAllowed&&requestAllowed)return '<button class="btn primary m-primary" aria-label="'+attr(tr("Create"))+'" data-menu aria-haspopup="menu" title="'+tr("Create a task or submit a work request")+'" onclick="openMenu(\'createMenu\',this,dashboardCreateMenu())">'+I.plus+tr("Create")+I.chevd+'</button>';if(taskAllowed)return '<button class="btn primary m-primary" aria-label="'+attr(tr("New task"))+'" onclick="newTaskModal()">'+I.plus+tr("New task")+'</button>';if(requestAllowed)return '<button class="btn primary m-primary" aria-label="'+attr(tr("Request work"))+'" onclick="newRequestModal()">'+I.inbox+tr("Request work")+'</button>';return '';}

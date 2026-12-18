@@ -1,0 +1,9 @@
+.task-layout-settings{padding:16px 0 24px;border-bottom:1px solid var(--color-border)}
+.task-layout-settings h3,.task-feature-access h3{margin:0 0 6px}
+#task-layout-order{display:flex;flex-direction:column;gap:8px;max-width:680px;margin:18px 0 12px}
+.task-layout-item{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--color-surface-sunken);border:1px solid var(--color-border);border-radius:14px}
+.task-layout-grip{cursor:grab;color:var(--color-text-tertiary);display:flex}.task-layout-grip svg{width:14px}
+.task-layout-position{width:25px;height:25px;display:grid;place-items:center;border-radius:8px;background:var(--color-surface);font-size:11px;color:var(--color-text-secondary)}
+.task-layout-item b{font-size:12px}.task-layout-item .btn{min-width:28px;padding:4px}
+.task-feature-access{padding:24px 0!important}.task-feature-access>.hint{margin-bottom:18px}
+@media(max-width:600px){.task-layout-item{gap:8px;padding:10px}.task-layout-position{width:20px}.task-layout-grip{display:none}}

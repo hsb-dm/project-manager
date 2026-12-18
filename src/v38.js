@@ -406,7 +406,7 @@ var LIVE_PREFS={n:0,busy:0};
     else if(kind==="people") return peopleFrom(d.people,take);
     else if(kind==="assets"){ ASSETS=d.assets.map(hAsset); ASSET_FOLDERS=d.folders; }
     else if(kind==="knowledge"){ KNOWLEDGE=d.knowledge.map(hPage); KNOWLEDGE_FOLDERS=(d.knowledgeFolders||[]).slice(); }
-    else if(kind==="workspace"){ var ws=clone(d.ws); ws.cloud=(ws.cloud||[]).map(hCloud); ws.people=PEOPLE; WS=ws; applyTheme(); applyShell(); }
+    else if(kind==="workspace"){ var ws=clone(d.ws); ws.cloud=(ws.cloud||[]).map(hCloud); ws.people=PEOPLE; if(typeof taskFeaturesSync==="function")taskFeaturesSync(WS.taskFeatures,ws.taskFeatures); WS=ws; applyTheme(); applyShell(); }
     else if(kind==="roles") ROLES=d.roles;
     /* KPIs and OKRs (src/scoring-outcomes.js): patched in place where they are shown */
     else if(kind==="outcomes"){ if(typeof SCO==="undefined"||!d||!Array.isArray(d.metrics)) return false; SCO.data={on:d.on,objectives:d.objectives,metrics:d.metrics,can:d.can}; SCO.loadedAt=Date.now(); SCO.err=false; SCO.taskAt={};

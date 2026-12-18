@@ -1,5 +1,592 @@
 ;/* demo settings */
 var CREATIVE_OS_DEMO={"ws":{"id":"ws_zencrevia","name":"ZenCrevia","logo":"ZC","logoImg":null,"favicon":null,"tagline":"Team operations workspace","timeZone":"Asia/Jakarta","workingDays":[1,2,3,4,5],"workStart":"09:00","workEnd":"18:00","theme":{"accent":"#1F4FD8","secondary":"#C6F24E","appearance":"light","density":"comfortable","radius":"round","font":"system"},"autoHide":{"tasks":"month","taskDays":30,"projects":"month","projectDays":30},"labels":[{"id":"lb_gd","name":"Graphic Designer","color":"#1F4FD8"},{"id":"lb_ve","name":"Video Editor","color":"#7C3AED"},{"id":"lb_mo","name":"Motion","color":"#D97706"},{"id":"lb_cw","name":"Copywriter","color":"#DB2777"},{"id":"lb_ui","name":"UI/UX","color":"#0F766E"},{"id":"lb_ph","name":"Photographer","color":"#16A34A"},{"id":"lb_cm","name":"Compliance","color":"#DC2626"}],"taskFields":[],"brand":{"primary":"#0B2A5B","palette":[{"name":"HSB Navy","hex":"#0B2A5B"},{"name":"Signal Blue","hex":"#1F4FD8"},{"name":"Paper","hex":"#F4F6FA"},{"name":"Bull Green","hex":"#16A34A"},{"name":"Bear Red","hex":"#DC2626"}],"headlineFont":"Poppins","bodyFont":"Inter","cjkFont":"Noto Sans","voice":"Calm, precise, never hyped. Short sentences. We talk about risk before reward. No profit claims, no exclamation marks, no rocket emojis.","photography":"Real people at a desk or on a phone, cool daylight. No stacks of cash, no Lamborghinis, no stock “success” imagery. Charts are illustration, never a real account screenshot.","guidelines":"as6","logoNotes":"Primary logo on white or paper. Mono white on navy only. Minimum clear space = height of the “H”. Regulator lockup always sits with the logo in the footer."},"briefFields":[["objective","Objective"],["background","Background"],["audience","Audience"],["deliverables","Deliverables"],["keyMessage","Key message"],["copy","Copy"],["cta","CTA"],["platform","Platform"],["dimensions","Dimensions"],["brand","Brand requirements"],["mandatory","Mandatory elements"],["references","References"],["notes","Additional notes"]],"notifPrefs":{"email":true,"assigned":true,"mention":true,"comment":true,"revision":true,"approval":true,"deadline":true,"missed":true,"upload":true,"request":true,"request_status":true,"status":false,"transition":false}},"roles":[["admin","Admin","Full workspace access"],["creative_lead","Creative Lead","Create projects/tasks, assign, review, approve, analytics"],["team_lead","Team Lead","Manage team workload, assign and review team tasks"],["member","Member","Work on assigned tasks, upload, comment, submit for review"],["viewer","Viewer","View everything, submit requests and comment"]],"workflow":[{"id":"backlog","kind":"queue","name":"Backlog","color":"gray"},{"id":"todo","kind":"queue","name":"To Do","color":"gray"},{"id":"progress","kind":"work","name":"In Progress","color":"blue"},{"id":"review","kind":"review","name":"Internal Review","color":"orange"},{"id":"compliance","kind":"review","name":"Compliance","color":"purple"},{"id":"revision","kind":"revision","name":"Revision","color":"red"},{"id":"approved","kind":"closed","name":"Approved","color":"green"},{"id":"delivered","kind":"closed","name":"Delivered","color":"green"},{"id":"done","kind":"closed","name":"Done","color":"green"},{"id":"declined","kind":"closed","name":"Declined","color":"red"}],"briefTemplates":[{"id":"social","name":"Social Media","description":"Feed, stories, reels","fields":["objective","audience","deliverables","keyMessage","copy","cta","platform","dimensions","brand","mandatory","references","notes"],"required":["objective","deliverables","platform"]},{"id":"banner","name":"Banner","description":"Web and app banners","fields":["objective","background","audience","deliverables","keyMessage","copy","cta","platform","dimensions","brand","mandatory","references","notes"],"required":["objective","deliverables","dimensions"]},{"id":"presentation","name":"Presentation","description":"Decks","fields":["objective","background","audience","deliverables","keyMessage","brand","references","notes"],"required":["objective"]},{"id":"branding","name":"Branding","description":"Identity work","fields":["objective","background","audience","deliverables","keyMessage","brand","mandatory","references","notes"],"required":["objective","deliverables"]},{"id":"video","name":"Video","description":"Video and motion","fields":["objective","background","audience","deliverables","keyMessage","copy","cta","platform","dimensions","mandatory","references","notes"],"required":["objective","deliverables","platform"]},{"id":"print","name":"Print","description":"Posters, menus, packaging","fields":["objective","audience","deliverables","copy","dimensions","brand","mandatory","references","notes"],"required":["objective","dimensions"]},{"id":"general","name":"General Creative Request","description":"Anything else","fields":["objective","background","audience","deliverables","keyMessage","platform","dimensions","brand","mandatory","references","notes"],"required":["objective"]}],"customFields":[{"id":"channel","name":"Channel","type":"select","options":["Web","App","Social","Email","Webinar","Paid Ads","OOH","Branch"]},{"id":"budget","name":"Budget (IDR m)","type":"number","options":[]},{"id":"legal","name":"Compliance check","type":"checkbox","options":[]}],"tags":["banner","web","print","branch","social","video","app","ui","brand","doc","email","education","webinar","ooh","copy","deck","compliance"],"cloud":[{"id":"gdrive","name":"Google Drive","connected":false,"account":"","folder":"/ZenCrevia","lastSync":12,"color":"#1FA463","config":{"autoUpload":true,"publicLinks":false}}],"knowledge":[{"id":"k1","folder":"Getting Started","title":"Creative request to approval — how work flows","by":"zein","ago":14400,"fav":true,"pinned":true,"body":"# How work flows\n\nEvery piece of work follows the same path so nobody has to ask where something is.\n\n1. **Request** — Marketing submits a creative request.\n2. **Brief** — a lead turns it into a structured creative brief.\n3. **Production** — the assignee uploads versions.\n4. **Review** — reviewer approves or requests revision with specific feedback.\n5. **Delivery** — approved files go to the delivery bucket.\n\n> Rule of thumb: if it is not in ZenCrevia, it is not a task."},{"id":"k2","folder":"Compliance SOP","title":"What compliance will reject","by":"zein","ago":17280,"fav":true,"pinned":true,"body":"# What compliance will reject\n\nSend it to the **Compliance** stage before it goes anywhere public. These come back every single time:\n\n1. Any number presented as an expected return.\n2. The words *pasti*, *dijamin*, *bebas risiko*, or an equivalent in English.\n3. A screenshot of a real account P/L, even blurred.\n4. A risk disclaimer under 11pt, or below 4.5:1 contrast.\n5. Missing regulator lockup in the footer.\n6. Testimonials that mention a profit amount.\n\nWhen in doubt: describe the tool, not the outcome."},{"id":"k2b","folder":"Design SOP","title":"Review etiquette","by":"laura","ago":43200,"fav":false,"pinned":false,"body":"# Review etiquette\n\n- Review within **one working day**.\n- Use image annotations for placement feedback; use comments for direction.\n- One revision round per version — batch your feedback.\n- Internal comments stay internal. Stakeholder-visible comments are written for the stakeholder.\n- Anything public-facing goes through **Compliance** after internal review, never instead of it."},{"id":"k3","folder":"Brand Guidelines","title":"Color","by":"laura","ago":86400,"fav":true,"pinned":false,"body":"# Color\n\nPrimary **HSB Navy** `#0B2A5B`. Support with signal blue `#1F4FD8` and paper `#F4F6FA`.\n\n- Green `#16A34A` and red `#DC2626` are **market colours only** — up and down. Never use them decoratively.\n- The risk disclaimer must clear 4.5:1 contrast on whatever it sits on. No exceptions."},{"id":"k4","folder":"Brand Guidelines","title":"Typography","by":"zein","ago":7200,"fav":false,"pinned":false,"body":"# Typography\n\nHeadlines: **Poppins** (600/700).\nBody: **Inter**.\nNumbers in charts and price tables: **Inter tabular figures**, always.\n\n| Role | Size | Leading |\n|---|---|---|\n| Display | 64–96 | 0.95 |\n| Headline | 32–48 | 1.05 |\n| Body | 15–17 | 1.5 |\n| Disclaimer | 11 min | 1.35 |"},{"id":"k5","folder":"Design SOP","title":"Photography","by":"sarah","ago":64800,"fav":false,"pinned":false,"body":"# Photography\n\nReal people at a desk or on a phone, cool daylight. No stacks of cash, no supercars, no stock “success” imagery — compliance rejects all three on sight. Charts are illustration; never screenshot a real account."},{"id":"k6","folder":"File Naming","title":"Naming convention","by":"zein","ago":129600,"fav":true,"pinned":false,"body":"# Naming convention\n\n`{project}-{deliverable}-v{n}.{ext}`\n\nExamples:\n\n- `hsbpro-hero-v2.psd`\n- `standee-branch12-v1.ai`\n\nFinal files get the suffix `-FINAL` and are copied to the S3 delivery bucket."},{"id":"k7","folder":"Export Guidelines","title":"Web and app exports","by":"rizky","ago":36000,"fav":false,"pinned":false,"body":"# Web and app exports\n\n- Hero: 1920×720 WebP, ≤ 350 KB\n- App splash: 1170×2532 PNG @2x\n- Always export a 2x and 1x variant; name them `@2x` and `@1x`."},{"id":"k8","folder":"Social Specs","title":"Instagram and TikTok","by":"andi","ago":21600,"fav":false,"pinned":true,"body":"# Instagram and TikTok\n\n| Format | Size | Safe zone |\n|---|---|---|\n| Feed | 1080×1350 | 80 px sides |\n| Story / Reels | 1080×1920 | 250 px top, 340 px bottom |\n| TikTok | 1080×1920 | 300 px bottom |"},{"id":"k9","folder":"Video SOP","title":"Reels and TikTok delivery","by":"andi","ago":10080,"fav":false,"pinned":false,"body":"# Reels and TikTok delivery\n\n- Master: ProRes 422, 1080×1920, 30 fps.\n- Deliver H.264 ≤ 30 MB with burned-in captions.\n- Sound-on hook in the first second; logo end card 1.5 s."},{"id":"k10","folder":"Getting Started","title":"Weekly creative sync","by":"zein","ago":10080,"fav":false,"pinned":false,"body":"# Weekly creative sync\n\nMonday 10:00. Agenda comes from the dashboard: overdue first, then needs review, then workload."}]},CREATIVE_OS_DEMO_SRC="/assets/demo-data.dce6395f22.js";
+;/* shared/creative-naming.js */
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.CreativeNaming=factory();})(typeof globalThis!=='undefined'?globalThis:this,function(){
+const catalog=[
+  {
+    "name": "Instagram Feed",
+    "group": "Social Media",
+    "category": "SM",
+    "platform": "IG",
+    "sizes": [
+      "1080x1440px",
+      "1080x1350px",
+      "1080x1080px"
+    ]
+  },
+  {
+    "name": "Instagram Carousel",
+    "group": "Social Media",
+    "category": "SM",
+    "platform": "IG",
+    "sizes": [
+      "1080x1440px",
+      "1080x1350px",
+      "1080x1080px"
+    ]
+  },
+  {
+    "name": "Instagram Story",
+    "group": "Social Media",
+    "category": "SM",
+    "platform": "IG",
+    "sizes": [
+      "1080x1920px"
+    ]
+  },
+  {
+    "name": "Instagram Reels",
+    "group": "Social Media",
+    "category": "SM",
+    "platform": "IG",
+    "sizes": [
+      "1080x1920px"
+    ]
+  },
+  {
+    "name": "Instagram Reels Cover",
+    "group": "Social Media",
+    "category": "SM",
+    "platform": "IG",
+    "sizes": [
+      "1080x1920px"
+    ]
+  },
+  {
+    "name": "Facebook Feed",
+    "group": "Social Media",
+    "category": "SM",
+    "platform": "FB",
+    "sizes": [
+      "1080x1080px",
+      "1080x1350px",
+      "1200x630px"
+    ]
+  },
+  {
+    "name": "Facebook Story",
+    "group": "Social Media",
+    "category": "SM",
+    "platform": "FB",
+    "sizes": [
+      "1080x1920px"
+    ]
+  },
+  {
+    "name": "Facebook Reels",
+    "group": "Social Media",
+    "category": "SM",
+    "platform": "FB",
+    "sizes": [
+      "1080x1920px"
+    ]
+  },
+  {
+    "name": "TikTok Video",
+    "group": "Social Media",
+    "category": "SM",
+    "platform": "TT",
+    "sizes": [
+      "1080x1920px"
+    ]
+  },
+  {
+    "name": "TikTok Photo Carousel",
+    "group": "Social Media",
+    "category": "SM",
+    "platform": "TT",
+    "sizes": [
+      "1080x1920px",
+      "1080x1440px"
+    ]
+  },
+  {
+    "name": "YouTube Thumbnail",
+    "group": "Social Media",
+    "category": "SM",
+    "platform": "YT",
+    "sizes": [
+      "1280x720px",
+      "1920x1080px"
+    ]
+  },
+  {
+    "name": "YouTube Shorts",
+    "group": "Social Media",
+    "category": "SM",
+    "platform": "YT",
+    "sizes": [
+      "1080x1920px"
+    ]
+  },
+  {
+    "name": "YouTube Video",
+    "group": "Social Media",
+    "category": "SM",
+    "platform": "YT",
+    "sizes": [
+      "1920x1080px",
+      "3840x2160px"
+    ]
+  },
+  {
+    "name": "LinkedIn Post",
+    "group": "Social Media",
+    "category": "SM",
+    "platform": "LI",
+    "sizes": [
+      "1200x627px",
+      "1080x1080px",
+      "1080x1350px"
+    ]
+  },
+  {
+    "name": "X Post",
+    "group": "Social Media",
+    "category": "SM",
+    "platform": "X",
+    "sizes": [
+      "1600x900px",
+      "1080x1080px"
+    ]
+  },
+  {
+    "name": "Instagram Feed Ads",
+    "group": "Ads",
+    "category": "ADS",
+    "platform": "IG",
+    "sizes": [
+      "1080x1350px",
+      "1080x1080px"
+    ]
+  },
+  {
+    "name": "Instagram Carousel Ads",
+    "group": "Ads",
+    "category": "ADS",
+    "platform": "IG",
+    "sizes": [
+      "1080x1080px"
+    ]
+  },
+  {
+    "name": "Instagram Story Ads",
+    "group": "Ads",
+    "category": "ADS",
+    "platform": "IG",
+    "sizes": [
+      "1080x1920px"
+    ]
+  },
+  {
+    "name": "Instagram Reels Ads",
+    "group": "Ads",
+    "category": "ADS",
+    "platform": "IG",
+    "sizes": [
+      "1080x1920px"
+    ]
+  },
+  {
+    "name": "Facebook Feed Ads",
+    "group": "Ads",
+    "category": "ADS",
+    "platform": "FB",
+    "sizes": [
+      "1080x1080px",
+      "1080x1350px",
+      "1200x628px"
+    ]
+  },
+  {
+    "name": "Facebook Story Ads",
+    "group": "Ads",
+    "category": "ADS",
+    "platform": "FB",
+    "sizes": [
+      "1080x1920px"
+    ]
+  },
+  {
+    "name": "Meta Multi-placement Ads",
+    "group": "Ads",
+    "category": "ADS",
+    "platform": "META",
+    "sizes": [
+      "1080x1080px",
+      "1080x1350px",
+      "1080x1920px"
+    ]
+  },
+  {
+    "name": "TikTok In-Feed Ads",
+    "group": "Ads",
+    "category": "ADS",
+    "platform": "TT",
+    "sizes": [
+      "1080x1920px"
+    ]
+  },
+  {
+    "name": "YouTube Video Ads",
+    "group": "Ads",
+    "category": "ADS",
+    "platform": "YT",
+    "sizes": [
+      "1920x1080px",
+      "1080x1920px",
+      "1080x1080px"
+    ]
+  },
+  {
+    "name": "Google Display Rectangle",
+    "group": "Ads",
+    "category": "ADS",
+    "platform": "GDN",
+    "sizes": [
+      "300x250px",
+      "336x280px"
+    ]
+  },
+  {
+    "name": "Google Display Horizontal",
+    "group": "Ads",
+    "category": "ADS",
+    "platform": "GDN",
+    "sizes": [
+      "728x90px",
+      "970x250px",
+      "970x90px"
+    ]
+  },
+  {
+    "name": "Google Display Vertical",
+    "group": "Ads",
+    "category": "ADS",
+    "platform": "GDN",
+    "sizes": [
+      "300x600px",
+      "160x600px"
+    ]
+  },
+  {
+    "name": "Google Display Mobile",
+    "group": "Ads",
+    "category": "ADS",
+    "platform": "GDN",
+    "sizes": [
+      "320x50px",
+      "320x100px"
+    ]
+  },
+  {
+    "name": "Google Performance Max Image",
+    "group": "Ads",
+    "category": "ADS",
+    "platform": "PMAX",
+    "sizes": [
+      "1200x628px",
+      "1200x1200px",
+      "960x1200px"
+    ]
+  },
+  {
+    "name": "LinkedIn Single Image Ads",
+    "group": "Ads",
+    "category": "ADS",
+    "platform": "LI",
+    "sizes": [
+      "1200x627px",
+      "1080x1080px"
+    ]
+  },
+  {
+    "name": "Home Banner",
+    "group": "In-App Banner",
+    "category": "APP",
+    "platform": "HOME",
+    "sizes": [
+      "800x400px",
+      "1200x600px"
+    ]
+  },
+  {
+    "name": "Promo Center Banner",
+    "group": "In-App Banner",
+    "category": "APP",
+    "platform": "PROMO",
+    "sizes": [
+      "800x400px",
+      "1200x600px"
+    ]
+  },
+  {
+    "name": "Promo Card",
+    "group": "In-App Banner",
+    "category": "APP",
+    "platform": "CARD",
+    "sizes": [
+      "600x400px",
+      "900x600px"
+    ]
+  },
+  {
+    "name": "Popup Banner",
+    "group": "In-App Banner",
+    "category": "APP",
+    "platform": "POPUP",
+    "sizes": [
+      "900x1200px",
+      "1080x1080px"
+    ]
+  },
+  {
+    "name": "Full Screen Promo",
+    "group": "In-App Banner",
+    "category": "APP",
+    "platform": "FULL",
+    "sizes": [
+      "1080x1920px",
+      "1080x2340px"
+    ]
+  },
+  {
+    "name": "Inbox Banner",
+    "group": "In-App Banner",
+    "category": "APP",
+    "platform": "INBOX",
+    "sizes": [
+      "800x400px",
+      "1200x600px"
+    ]
+  },
+  {
+    "name": "Announcement Strip",
+    "group": "In-App Banner",
+    "category": "APP",
+    "platform": "STRIP",
+    "sizes": [
+      "1080x180px",
+      "720x120px"
+    ]
+  },
+  {
+    "name": "Onboarding Illustration",
+    "group": "In-App Banner",
+    "category": "APP",
+    "platform": "ONBOARD",
+    "sizes": [
+      "1080x1080px",
+      "720x720px"
+    ]
+  },
+  {
+    "name": "Splash Artwork",
+    "group": "In-App Banner",
+    "category": "APP",
+    "platform": "SPLASH",
+    "sizes": [
+      "1080x1920px",
+      "1080x2400px"
+    ]
+  },
+  {
+    "name": "Hero Desktop",
+    "group": "Landing Page",
+    "category": "LP",
+    "platform": "HERO-D",
+    "sizes": [
+      "1920x800px",
+      "1920x900px",
+      "1440x600px"
+    ]
+  },
+  {
+    "name": "Hero Tablet",
+    "group": "Landing Page",
+    "category": "LP",
+    "platform": "HERO-T",
+    "sizes": [
+      "1536x1024px",
+      "1024x768px"
+    ]
+  },
+  {
+    "name": "Hero Mobile",
+    "group": "Landing Page",
+    "category": "LP",
+    "platform": "HERO-M",
+    "sizes": [
+      "780x960px",
+      "750x900px",
+      "1080x1350px"
+    ]
+  },
+  {
+    "name": "Section Banner Desktop",
+    "group": "Landing Page",
+    "category": "LP",
+    "platform": "BODY-D",
+    "sizes": [
+      "1440x480px",
+      "1200x400px"
+    ]
+  },
+  {
+    "name": "Section Banner Mobile",
+    "group": "Landing Page",
+    "category": "LP",
+    "platform": "BODY-M",
+    "sizes": [
+      "780x520px",
+      "750x500px"
+    ]
+  },
+  {
+    "name": "CTA Banner Desktop",
+    "group": "Landing Page",
+    "category": "LP",
+    "platform": "CTA-D",
+    "sizes": [
+      "1440x320px",
+      "1200x300px"
+    ]
+  },
+  {
+    "name": "CTA Banner Mobile",
+    "group": "Landing Page",
+    "category": "LP",
+    "platform": "CTA-M",
+    "sizes": [
+      "780x400px",
+      "750x400px"
+    ]
+  },
+  {
+    "name": "Feature Card",
+    "group": "Landing Page",
+    "category": "LP",
+    "platform": "CARD",
+    "sizes": [
+      "800x600px",
+      "600x600px"
+    ]
+  },
+  {
+    "name": "Background Desktop",
+    "group": "Landing Page",
+    "category": "LP",
+    "platform": "BG-D",
+    "sizes": [
+      "1920x1080px",
+      "1920x1200px"
+    ]
+  },
+  {
+    "name": "Background Mobile",
+    "group": "Landing Page",
+    "category": "LP",
+    "platform": "BG-M",
+    "sizes": [
+      "1080x1920px",
+      "780x1688px"
+    ]
+  },
+  {
+    "name": "Social Share Preview",
+    "group": "Landing Page",
+    "category": "LP",
+    "platform": "OG",
+    "sizes": [
+      "1200x630px"
+    ]
+  },
+  {
+    "name": "Full Page Desktop",
+    "group": "Landing Page",
+    "category": "LP",
+    "platform": "DESIGN-D",
+    "sizes": [
+      "1440x3200px",
+      "1920x4000px"
+    ]
+  },
+  {
+    "name": "Full Page Mobile",
+    "group": "Landing Page",
+    "category": "LP",
+    "platform": "DESIGN-M",
+    "sizes": [
+      "390x4800px",
+      "375x4600px"
+    ]
+  }
+];
+function templates(){return catalog.map(function(row){const slug=row.name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),aliases=[row.name.toLowerCase(),row.name.toLowerCase().replace(/instagram/g,'ig').replace(/facebook/g,'fb').replace(/youtube/g,'yt')];if(row.name==='TikTok Video')aliases.push('tiktok','tik tok');if(row.name==='YouTube Thumbnail')aliases.push('thumbnail','yt thumbnail');return {id:'creative-'+slug,catalogKey:slug,catalog:'creative-v1',group:row.group,name:row.name,active:true,aliases,separator:'_',wordSeparator:'space',maxLength:240,rules:{terms:aliases,platform:row.platform},fields:[{id:'date',label:'Tanggal',type:'date',required:true},{id:'category',label:'Kategori',type:'fixed',value:row.category,editable:false,required:true},{id:'platform',label:'Platform / slot',type:'select',options:[{id:row.platform,code:row.platform,label:row.platform,active:true}],default:row.platform,editable:false,required:true},{id:'size',label:'Ukuran',type:'dimensions',options:row.sizes.map(s=>({id:s,code:s,label:s,active:true})),default:row.sizes[0],allowCustom:true,required:true},{id:'title',label:'Nama project',type:'title',required:true},{id:'variant',label:'Pembeda (opsional)',type:'variant'}]};});}
+return {catalog,templates};
+});
+
+;/* shared/task-features.js */
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.TaskFeatures=factory();})(typeof globalThis!=='undefined'?globalThis:this,function(){
+  const keys=['assetCount','fileNaming'],sections=['versions','fileNaming','finalFiles','assetCount','commentFiles'];
+  function normalize(value){const out={};for(const key of keys){const v=value&&value[key]||{};out[key]={everyone:v.everyone===true,involved:v.involved!==false,taskTeam:v.taskTeam!==false,roles:Array.isArray(v.roles)?[...new Set(v.roles.filter(x=>typeof x==='string'))].slice(0,200):[],teams:Array.isArray(v.teams)?[...new Set(v.teams.filter(x=>typeof x==='string'))].slice(0,500):[],people:Array.isArray(v.people)?[...new Set(v.people.filter(x=>typeof x==='string'))].slice(0,2000):[]};}out.layout=[...new Set((Array.isArray(value?.layout)?value.layout:[]).filter(k=>sections.includes(k)).concat(sections))];return out;}
+  function allowed(settings,key,user,task){if(!user||!task||!keys.includes(key))return false;if(user.role==='admin')return true;const v=normalize(settings)[key],teams=[...(user.teams||[]),...(user.ledTeams||[])];return v.everyone||v.people.includes(user.id)||v.roles.includes(user.role)||teams.some(id=>v.teams.includes(id))||v.taskTeam&&!!task.team&&teams.includes(task.team)||v.involved&&[task.assignee,task.reviewer,...(task.assignees||[]),...(task.reviewers||[])].includes(user.id);}
+  function redact(task,access){if(access.assetCount)return {...task,_taskFeatures:access};const meta={...(task.meta||{})};for(const k of ['assetCountAuto','assetSplit','assetSplitOk'])delete meta[k];const out={...task,meta,_taskFeatures:access};delete out.assetCount;delete out.assetSplit;delete out._assetCreators;return out;}
+  function preserve(cur,next){next.assetCount=cur.assetCount;next.meta={...(next.meta||{})};for(const k of ['assetCountAuto','assetSplit','assetSplitOk']){if(cur.meta&&Object.hasOwn(cur.meta,k))next.meta[k]=cur.meta[k];else delete next.meta[k];}return next;}
+  return {keys,sections,normalize,allowed,redact,preserve};
+});
+
+;/* shared/file-naming.js */
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.FileNaming=factory();})(typeof globalThis!=='undefined'?globalThis:this,function(){
+  const clone=v=>JSON.parse(JSON.stringify(v));
+  const id=v=>String(v||'').slice(0,100);
+  const reserved=v=>/^(CON|PRN|AUX|NUL|COM[1-9¹²³]|LPT[1-9¹²³])(?:\.|$)/i.test(String(v).trim());
+  function clean(v,words='space'){let s=String(v??'').normalize('NFC').replace(/[\x00-\x1f\x7f/\\:*?"<>|]/g,' ').replace(/\s+/g,' ').trim().replace(/[. ]+$/g,'');if(words==='hyphen')s=s.replace(/ /g,'-');if(words==='underscore')s=s.replace(/ /g,'_');return s;}
+  function day(timeZone='Asia/Bangkok',now=new Date()){try{return new Intl.DateTimeFormat('en-CA',{timeZone,year:'numeric',month:'2-digit',day:'2-digit'}).format(now);}catch{return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);}}
+  function validDate(v){const n=Date.parse(v+'T00:00:00Z');return /^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(n)&&new Date(n).toISOString().slice(0,10)===v;}
+  function validateTemplate(t){
+    if(!t||!t.id||!t.name||!Array.isArray(t.fields)||!t.fields.length||t.fields.length>30)throw Error('Template perlu nama dan 1–30 komponen.');
+    if(!['_', '-', ' ', '.',''].includes(t.separator??'_'))throw Error('Pemisah template tidak valid.');
+    const seen=new Set();for(const f of t.fields){if(typeof f.id!=='string'||!/^[-\w]{1,100}$/.test(f.id)||seen.has(f.id))throw Error('ID komponen harus unik dan stabil.');seen.add(f.id);if(!['fixed','date','select','dimensions','title','number','task','client','language','variant','version','text'].includes(f.type))throw Error('Tipe komponen tidak valid.');if((f.options||[]).some((o,i,a)=>!o.id||a.some((p,j)=>j!==i&&(p.id===o.id||String(p.code).toLowerCase()===String(o.code).toLowerCase()))))throw Error('ID atau kode pilihan duplikat.');}
+    if(t.maxLength!=null&&(!Number.isInteger(+t.maxLength)||+t.maxLength<32||+t.maxLength>255))throw Error('Batas nama harus 32–255 karakter.');return t;
+  }
+  function dimensionOptions(t,f,values={},context={}){const pf=(t.fields||[]).find(x=>x.id==='platform'||x.role==='platform'),raw=pf?(values[pf.id]??pf.default??pf.value):'',opts=pf?.listId?context.lists?.[pf.listId]||[]:pf?.options||[],platform=opts.find(o=>o.id===raw||o.code===raw)?.code||raw;return (f.options||[]).filter(o=>o.active!==false&&(!o.platform||o.platform===platform));}
+  function render(t,values={},context={}){
+    const errors=[],parts=[],used={},changes=[];if(!t)return {name:'',errors:['Pilih kategori'],valid:false,values:{}};
+    for(const f of t.fields||[]){let raw=f.editable===false?(f.value??f.default??''):(values[f.id]??f.default??f.value??'');if(f.type==='date'&&!raw)raw=context.date||day(context.timeZone);if(['title','task'].includes(f.type)&&!raw)raw=context.title||'';if(f.type==='client'&&!raw)raw=context.clientCode||'';
+      let value=raw;
+      if(f.type==='date'){if(!validDate(String(raw)))errors.push((f.label||'Tanggal')+' tidak valid');else value=String(raw).replace(/-/g,'');}
+      if(f.type==='select'||f.type==='language'){const options=context.lists&&f.listId?context.lists[f.listId]||[]:f.options||[];const option=options.find(o=>(o.id===raw||o.code===raw)&&o.active!==false);if(!option&&raw)errors.push((f.label||'Pilihan')+' sudah tidak tersedia');value=option?option.code:'';}
+      if(f.type==='dimensions'){const options=dimensionOptions(t,f,values,context);let selected=options.find(o=>o.id===raw&&o.active!==false);value=selected?selected.code:raw;if(value&&!/^([1-9]\d{0,4})x([1-9]\d{0,4})px$/.test(String(value)))errors.push('Ukuran harus berupa lebar x tinggi bilangan bulat positif, misalnya 1080x1440px');if(value&&(f.options||[]).length&&!selected&&!options.some(o=>o.code===value&&o.active!==false)&&f.allowCustom===false)errors.push('Ukuran tidak tersedia untuk kategori ini');}
+      if(['number','version'].includes(f.type)&&raw!==''){if(!/^\d+$/.test(String(raw)))errors.push((f.label||'Angka')+' harus bilangan bulat');else value=(f.prefix||'')+String(raw).padStart(Math.min(8,+f.padding||0),'0')+(f.suffix||'');}
+      if(f.type==='title'||f.type==='task'){value=clean(value,values._wordSeparator||t.wordSeparator);if(reserved(value))errors.push('Nama project menggunakan nama perangkat Windows yang dilarang');}
+      const sanitized=clean(value);if(String(value)!==sanitized||(['title','task'].includes(f.type)&&String(raw)!==value))changes.push(f.label||f.id);value=sanitized;if(f.transform==='upper')value=value.toLocaleUpperCase();if(f.transform==='lower')value=value.toLocaleLowerCase();if(f.required&&!value)errors.push('Isi '+(f.label||f.id));if(value)parts.push({value,separator:f.separator});used[f.id]=raw;
+    }
+    const name=parts.map((p,i)=>(i?(p.separator??t.separator??'_'):'')+p.value).join('').replace(/[. ]+$/g,'');if(!name)errors.push('Nama file kosong');if(reserved(name))errors.push('Nama perangkat tidak diperbolehkan');if([...name].length>(+t.maxLength||240))errors.push('Nama file melebihi '+(+t.maxLength||240)+' karakter');return {name,errors:[...new Set(errors)],valid:errors.length===0,changes:[...new Set(changes)],values:used};
+  }
+  function persistentValues(t,v){const out={};for(const f of t.fields||[])if(!['date','title','task','version','variant'].includes(f.type)&&v[f.id]!==undefined)out[f.id]=v[f.id];if(v._wordSeparator)out._wordSeparator=v._wordSeparator;return out;}
+  function options(code,label){return {id:code.toLowerCase().replace(/[^\w-]/g,'-'),code,label:label||code,active:true};}
+  function starters(){const platform=[options('IG','Instagram'),options('TT','TikTok'),options('YT','YouTube'),options('FB','Facebook')];const base=(name,slug,category,code,sizes,terms)=>({id:slug,name,separator:'_',wordSeparator:'space',maxLength:240,rules:{terms,platform:code},fields:[{id:'date',label:'Tanggal',type:'date',required:true},{id:'category',label:'Kategori',type:'fixed',value:category,editable:false,required:true},{id:'platform',label:'Platform',type:'select',options:platform,default:code,required:true},{id:'size',label:'Ukuran',type:'dimensions',options:sizes.map(s=>options(s)),default:sizes[0],allowCustom:true,required:true},{id:'title',label:'Nama project',type:'title',required:true},{id:'variant',label:'Varian (opsional)',type:'variant',required:false}]});return [base('Instagram Feed','ig-feed','SM','IG',['1080x1440px','1080x1350px','1080x1080px'],['instagram feed','ig feed','feed']),base('Instagram Story','ig-story','SM','IG',['1080x1920px'],['instagram story','ig story','story']),base('YouTube Thumbnail','yt-thumbnail','SM','YT',['1280x720px','1920x1080px'],['youtube thumbnail','thumbnail']),{...base('Video YouTube','yt-video','VID','YT',['1920x1080px'],['youtube video','video youtube']),fields:[{id:'date',label:'Tanggal',type:'date',required:true},{id:'category',label:'Kategori',type:'fixed',value:'VID',editable:false},{id:'platform',label:'Platform',type:'select',options:platform,default:'YT',required:true},{id:'duration',label:'Durasi (detik)',type:'number',suffix:'s',default:'30',required:true},{id:'title',label:'Nama project',type:'title',required:true},{id:'version',label:'Versi',type:'version',prefix:'v',padding:2,default:'2',required:true}]}];}
+  function recommend(task,templates){
+    templates=templates.filter(t=>t.active!==false&&(!t.rules?.teamId||t.rules.teamId===task.team));
+    const raw=task.brief&&task.brief.deliverables,source=Array.isArray(raw)?raw:raw&&typeof raw==='object'?Object.values(raw):String(raw||[task.title,task.description].filter(Boolean).join(' ')).split(/\n|;/).filter(Boolean),units=[];
+    for(const value of source){const unit=typeof value==='string'?{text:value}:value||{},text=[unit.text,unit.type,unit.deliverable,unit.platform,unit.category].filter(Boolean).join(' ').toLowerCase(),hits=[];
+      for(const t of templates)for(const alias of t.rules?.terms||[t.name]){const term=String(alias).toLowerCase();if(!term)continue;let pos=text.indexOf(term);while(pos>=0){if((pos===0||!/[a-z]/.test(text[pos-1]))&&!/[a-z]/.test(text[pos+term.length]||''))hits.push({pos,end:pos+term.length});pos=text.indexOf(term,pos+term.length);}}
+      const chosen=[];for(const h of hits.sort((a,b)=>(b.end-b.pos)-(a.end-a.pos)||a.pos-b.pos))if(!chosen.some(c=>h.pos<c.end&&c.pos<h.end))chosen.push(h);chosen.sort((a,b)=>a.pos-b.pos);
+      if(chosen.length>1)chosen.forEach((h,i)=>units.push({...unit,text:text.slice(i?h.pos:0,chosen[i+1]?.pos),platform:unit.platform}));else units.push({...unit,text});
+    }
+    const out=[];for(let i=0;i<units.length;i++){const unit=units[i],text=String(unit.text||'').toLowerCase();if(!text.trim())continue;
+      let scored=templates.map(t=>({t,score:Math.max(0,...(t.rules?.terms||[t.name]).filter(term=>term&&text.includes(term.toLowerCase())).map(term=>term.length))})),top=Math.max(0,...scored.map(x=>x.score)),candidates=scored.filter(x=>top?x.score===top:/(?:banner|ads|carousel)/.test(text)&&text.split(/\s+/).some(w=>w.length>3&&x.t.name.toLowerCase().includes(w))).map(x=>x.t);
+      if(unit.templateId)candidates=templates.filter(t=>t.id===unit.templateId||t.catalogKey===unit.templateId);
+      const explicit=text.match(/\b(instagram|ig|youtube|yt|tiktok|tt|facebook|fb|linkedin|li)\b/);if(explicit){const platform={instagram:'IG',ig:'IG',youtube:'YT',yt:'YT',tiktok:'TT',tt:'TT',facebook:'FB',fb:'FB',linkedin:'LI',li:'LI'}[explicit[1]];candidates=candidates.filter(t=>!t.rules?.platform||t.rules.platform===platform);}if(!candidates.length)continue;
+      const matches=[...text.matchAll(/\b([1-9]\d{1,4})\s*[x\u00d7]\s*([1-9]\d{1,4})(?:\s*px)?\b/g)].map(m=>m[1]+'x'+m[2]+'px'),explicitSizes=unit.sizes??unit.size??(unit.width&&unit.height?unit.width+'x'+unit.height+'px':null),sizes=explicitSizes?(Array.isArray(explicitSizes)?explicitSizes:[explicitSizes]):matches,unique=[...new Set(sizes.length?sizes:[''])],count=Math.min(100,Math.max(1,+unit.count||+unit.quantity||+(text.match(/(\d+)\s*(?:slides?|outputs?|assets?|slide|aset)\b/)||[])[1]||1));
+      for(const size of unique)for(let j=0;j<count;j++){const t=candidates.length===1?candidates[0]:null,values={};if(t)for(const f of t.fields){if(f.type==='dimensions'&&size)values[f.id]=size;if(f.type==='select'&&(f.id==='platform'||f.role==='platform')&&unit.platform){const opt=(f.options||[]).find(o=>[o.code,o.label].some(v=>String(v).toLowerCase()===String(unit.platform).toLowerCase()));if(opt)values[f.id]=opt.id;}}
+        out.push({deliverableId:'delivery-'+i+'-'+size+'-'+j,templateRef:t&&t.ref||'',candidates:candidates.map(c=>c.ref),values,source:'recommendation',reason:t?'Brief meminta '+t.name+(count>1?'; output '+(j+1)+' dari '+count:''):'Beberapa kategori cocok; pilih kategori yang dimaksud.'});}
+    }return out.slice(0,100);
+  }
+  return {clean,reserved,day,validDate,dimensionOptions,render,validateTemplate,persistentValues,starters,recommend,clone};
+});
+
 ;/* shared/asset-distribution.js */
 (function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.AssetDistribution=factory();})(typeof globalThis!=='undefined'?globalThis:this,function(){
   const whole=n=>Number.isFinite(+n)?Math.max(0,Math.round(+n)):0;
@@ -1756,7 +2343,7 @@ function taskAssetLinks(t){ var out=[], seen={}; if (!t) return out;
   out.sort(function(a,b){ return (a.ago||0)-(b.ago||0); }); return out; }
 function assetLinks(list){ var out=[]; (list||[]).forEach(function(t){ out=out.concat(taskAssetLinks(t)); }); return out; }
 function finalAssetLink(t){ var ls=taskAssetLinks(t); if (!ls.length) return null; var ap=ls.filter(function(l){ return l.kind==="version"&&l.state==="approved"; }); if (ap.length) return ap.sort(function(a,b){ return b.v-a.v; })[0]; var vs=ls.filter(function(l){ return l.kind==="version"; }); if (vs.length) return vs.sort(function(a,b){ return b.v-a.v; })[0]; return ls[0]; }
-function assetBadge(t){ var n=assetCount(t); return '<span class="acount'+(n?"":" zero")+'" title="Assets produced for this task">'+I.assets.replace('class="i"','style="width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2"')+n+(typeof driveCountBadge==="function"?driveCountBadge(t):"")+'</span>'; }
+function assetBadge(t){ if(!taskFeatureVisible(t,"assetCount"))return ""; var n=assetCount(t); return '<span class="acount'+(n?"":" zero")+'" title="Assets produced for this task">'+I.assets.replace('class="i"','style="width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2"')+n+(typeof driveCountBadge==="function"?driveCountBadge(t):"")+'</span>'; }
 
 var AUTOHIDE_DEFAULT={tasks:"month",taskDays:30,projects:"month",projectDays:30};
 function autoHideCfg(){ var a=(WS&&WS.autoHide)||{}; return {tasks:a.tasks||AUTOHIDE_DEFAULT.tasks,taskDays:+a.taskDays||AUTOHIDE_DEFAULT.taskDays,projects:a.projects||AUTOHIDE_DEFAULT.projects,projectDays:+a.projectDays||AUTOHIDE_DEFAULT.projectDays}; }
@@ -2181,7 +2768,7 @@ function renderScreen(withLoading){ var c=document.getElementById("content"); RE
   if(!signedIn()){ if(typeof showLogin==="function") showLogin(); return; } c.className="content"+(S.screen==="tasks"||S.screen==="calendar"||S.screen==="projects"||S.screen==="messages"?" wide":"");
   if (withLoading){ c.innerHTML=skeleton(); return; }
   if (S.search){ SEARCH_FROM_SCREEN=true; try { return renderSearch(); } finally { SEARCH_FROM_SCREEN=false; } }
-  var map={inventory:renderInventory,borrowing:renderBorrowing,home:renderDashboard,tasks:renderTasks,projects:renderProjects,calendar:renderCalendarScreen,teams:renderTeams,team:renderMember,assets:renderAssets,knowledge:renderKnowledge,aihub:renderAIHub,aigallery:renderAIGallery,messages:renderMessages,analytics:renderAnalytics,notifications:renderNotifScreen,settings:renderSettings};
+  var map={sop:renderSop,naming:renderNamingPage,inventory:renderInventory,borrowing:renderBorrowing,home:renderDashboard,tasks:renderTasks,projects:renderProjects,calendar:renderCalendarScreen,teams:renderTeams,team:renderMember,assets:renderAssets,knowledge:renderKnowledge,aihub:renderAIHub,aigallery:renderAIGallery,messages:renderMessages,analytics:renderAnalytics,notifications:renderNotifScreen,settings:renderSettings};
   try { (map[S.screen]||renderDashboard)(); localizeVisibleText(c); RENDER_LOCALIZED=true; } catch(e){ RENDER_LOCALIZED=false; console.error(e); c.innerHTML='<div class="errbox">Something went wrong rendering this screen: '+esc(e.message)+' <button class="btn sm" onclick="go(\'home\')">Go home</button></div>'; } }
 function refresh(){ refreshTaken(); AN=null; renderNav(); renderScreen(false); if (S.drawerTask) renderDrawer(); }
 function skeleton(){ var p='<div class="panel loading"><div class="panel-head"><div class="skel" style="width:140px"></div></div><div class="panel-body"><div class="skel"></div><div class="skel" style="width:70%"></div><div class="skel" style="width:85%"></div></div></div>'; return '<div class="pagehead"><div><div class="skel" style="width:120px;margin-bottom:8px"></div><div class="skel" style="width:260px;height:22px"></div></div></div><div class="grid g-2-1">'+p+p+'</div>'; }
@@ -2868,9 +3455,9 @@ function rail(){ var st=localStages(); var counts={}; var max=1; st.forEach(func
   st.forEach(function(sg){ var n=counts[sg.id]||0; var over=railTasks().filter(function(x){ return x.status===sg.id&&x.due<0&&sg.kind!=="closed"; }).length; var cls=sg.kind==="closed"?"good":sg.kind==="review"?"warn":sg.kind==="revision"?"bad":"";
     h+='<div class="stage '+cls+(S.railFilter===sg.id?" on":"")+(n===0?" empty":"")+'" onclick="S.railFilter=(S.railFilter===\''+sg.id+'\')?null:\''+sg.id+'\';renderScreen(false)" title="'+attr(sg.name)+'">'+(over?'<span class="flag"></span>':'')+'<div class="n">'+n+'</div><div class="l">'+esc(sg.name)+'</div><div class="bar"><i style="width:'+Math.round(n/max*100)+'%"></i></div></div>'; });
   return h+'</div></div>'; }
-var DASH_DEFAULT=["myspace","kpis","rail","priorities","review","workload","projects","deadlines","requests","activity"];
+var DASH_DEFAULT=["shortcuts","myspace","kpis","rail","priorities","review","workload","projects","deadlines","requests","activity"];
 function dashOrder(){ var p=myPrefs(); var saved=p.dashboard; var o=(saved||[]).filter(function(k){ return DASH_DEFAULT.indexOf(k)>=0; }); DASH_DEFAULT.forEach(function(k){ if (o.indexOf(k)<0) o.push(k); }); return o; }
-function dashWide(k){ var p=myPrefs(); var w=p.dashWide||{}; return w[k]!=null?!!w[k]:(k==="myspace"||k==="kpis"||k==="rail"||k==="activity"); }
+function dashWide(k){ var p=myPrefs(); var w=p.dashWide||{}; return w[k]!=null?!!w[k]:(k==="shortcuts"||k==="myspace"||k==="kpis"||k==="rail"||k==="activity"); }
 function toggleDashWide(k){ var pf=myPrefs(); pf.dashWide=pf.dashWide||{}; pf.dashWide[k]=!dashWide(k); saveMyPrefs(); renderScreen(false); }
 function dashPrefs(){ return myPrefs(); }
 function saveDashPrefs(){ saveMyPrefs(); }
@@ -2881,7 +3468,7 @@ function toggleDashCollapse(k){ var pf=dashPrefs(); var c=dashCollapsed().slice(
 var KPI_ALL=[["mytasks","My tasks"],["duetoday","Due today"],["inreview","In review"],["overdue","Overdue"],["assetsdone","Assets delivered"],["assetsopen","Assets in production"],["assetlinks","Asset links"],["autohidden","Auto-hidden"]];
 function kpiHidden(){ return myPrefs().kpiHidden||[]; }
 void 0;
-var DASH_NAMES={myspace:"My space",kpis:"KPI cards",rail:"Workflow pipeline",priorities:"My priorities",review:"Needs your review",workload:"Team workload",projects:"Active projects",deadlines:"Upcoming deadlines",requests:"Inbox \u2014 new requests",activity:"Recent activity"};
+var DASH_NAMES={shortcuts:"Shortcut saya",myspace:"My space",kpis:"KPI cards",rail:"Workflow pipeline",priorities:"My priorities",review:"Needs your review",workload:"Team workload",projects:"Active projects",deadlines:"Upcoming deadlines",requests:"Inbox \u2014 new requests",activity:"Recent activity"};
 var CUST=null;
 function dashMenu(){ customizeModal(); }
 function customizeModal(){
@@ -2987,6 +3574,7 @@ function loadPreset(id){
   custCounts(); toast('Loaded "'+p.name+'" \u2014 press Apply to use it');
 }
 function resetDashboard(){ var pf=myPrefs(); pf.dashHidden=[]; pf.dashCollapsed=[]; pf.dashboard=null; pf.dashWide=null; saveMyPrefs(); renderScreen(false); toast("Home layout restored to default"); }
+function moveDashCard(key,dir){var order=dashOrder(),i=order.indexOf(key),j=i+dir;if(i<0||j<0||j>=order.length)return;order.splice(j,0,order.splice(i,1)[0]);saveDashOrder(order);renderScreen(false);}
 function saveDashOrder(order){ myPrefs().dashboard=order; saveMyPrefs(); }
 var DDRAG=null;
 function dStart(e,k){ DDRAG=k; e.dataTransfer.effectAllowed="move"; setTimeout(function(){ var el=document.querySelector('[data-sec="'+k+'"]'); if (el) el.classList.add("drag"); },0); }
@@ -3011,6 +3599,7 @@ function renderDashboard(){ var dc=dashCounts(), ot=dc.ot; var hr=new Date().get
   var projList=sc("projects",liveProjects().filter(function(p){return p.status!=="done";}),projMine), wlTeams=sc("workload",workloadTeams(),function(t){ return myTeam(t.id); });
   var none=function(k,all,mineText){ return dashScope(k)==="all"?emptyBox(all,""):emptyBox(mineText,tr("Only what you are on is shown."),null,dashShowAll(k)); };
   var sec={
+    shortcuts:{full:true,html:typeof homeShortcutsHtml==="function"?homeShortcutsHtml():""},
     myspace:{full:true,html:typeof workbenchHtml==="function"?workbenchHtml():""},
     kpis:{full:true,html:(function(){ var kh=kpiHidden(); var cards={
       mytasks:function(){ return kpi("accent",mine.length,tr("My tasks"),"","go(\'tasks\')",I.tasks,"blue"); },
@@ -3056,7 +3645,7 @@ function renderDashboard(){ var dc=dashCounts(), ot=dc.ot; var hr=new Date().get
       + '<button class="btn xs ghost" onclick="S.railFilter=null;renderScreen(false)">'+I.x+'Clear</button></div>';
   }
   var questDash=typeof wqRequiredDashboard==="function"?wqRequiredDashboard():null;
-  h+='<div class="dash">'+dashOrder().filter(function(k){ return hidden.indexOf(k)<0||questDash===k||(rf&&(k==="priorities"||k==="rail")); }).map(function(k){ var s=sec[k]; var col=collapsed.indexOf(k)>=0; var wide=dashWide(k); var ctl='<div class="dctl"><button title="'+(wide?"Half width":"Full width")+'" onclick="event.stopPropagation();toggleDashWide(\''+k+'\')">'+(wide?'<svg viewBox="0 0 24 24"><path d="M9 5l-6 7 6 7M15 5l6 7-6 7"/></svg>':'<svg viewBox="0 0 24 24"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>')+'</button><button title="'+(col?"Expand":"Minimize")+'" aria-label="'+(col?"Expand":"Minimize")+'" aria-expanded="'+(col?"false":"true")+'" onclick="event.stopPropagation();toggleDashCollapse(\''+k+'\')">'+(col?I.chevd:I.chevu)+'</button><button title="Hide from my dashboard" onclick="event.stopPropagation();toggleDashHide(\''+k+'\')">'+I.x+'</button></div>';
+  h+='<div class="dash">'+dashOrder().filter(function(k){ return hidden.indexOf(k)<0||questDash===k||(rf&&(k==="priorities"||k==="rail")); }).map(function(k){ var s=sec[k]; var col=collapsed.indexOf(k)>=0; var wide=dashWide(k); var ctl='<div class="dctl">'+(k==='shortcuts'?'<button type="button" aria-label="Pindahkan Shortcut saya ke atas" title="Pindahkan ke atas" onclick="event.stopPropagation();moveDashCard(\'shortcuts\',-1)">'+I.chevu+'</button><button type="button" aria-label="Pindahkan Shortcut saya ke bawah" title="Pindahkan ke bawah" onclick="event.stopPropagation();moveDashCard(\'shortcuts\',1)">'+I.chevd+'</button>':'')+'<button title="'+(wide?"Half width":"Full width")+'" onclick="event.stopPropagation();toggleDashWide(\''+k+'\')">'+(wide?'<svg viewBox="0 0 24 24"><path d="M9 5l-6 7 6 7M15 5l6 7-6 7"/></svg>':'<svg viewBox="0 0 24 24"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>')+'</button><button title="'+(col?"Expand":"Minimize")+'" aria-label="'+(col?"Expand":"Minimize")+'" aria-expanded="'+(col?"false":"true")+'" onclick="event.stopPropagation();toggleDashCollapse(\''+k+'\')">'+(col?I.chevd:I.chevu)+'</button><button title="Hide from my dashboard" onclick="event.stopPropagation();toggleDashHide(\''+k+'\')">'+I.x+'</button></div>';
     return '<div data-sec="'+k+'" data-tour="home-'+k+'" class="'+(wide?"full":"")+(col?" collapsed":"")+'" draggable="true" ondragstart="dStart(event,\''+k+'\')" ondragend="this.classList.remove(\'drag\')" ondragover="dOver(event,this)" ondragleave="this.classList.remove(\'over\')" ondrop="dDrop(event,\''+k+'\')">'+(k==="myspace"?s.html.replace(/<\/div>(<div class="wb-body">|<\/section>)/,ctl+'</div>$1'):card(ctl,s.html))+'</div>'; }).join("")+'</div><div class="hint" style="text-align:center">'+(hidden.length?'<a href="#" onclick="customizeModal();return false" style="color:var(--color-primary);font-weight:600">'+hidden.length+' hidden — restore</a>':'')+'</div>';
   document.getElementById("content").innerHTML=h; }
 function dashboardCreateAction(){var taskAllowed=canI.createTask(),requestAllowed=canI.submitRequest();if(taskAllowed&&requestAllowed)return '<button class="btn primary m-primary" aria-label="'+attr(tr("Create"))+'" data-menu aria-haspopup="menu" title="'+tr("Create a task or submit a work request")+'" onclick="openMenu(\'createMenu\',this,dashboardCreateMenu())">'+I.plus+tr("Create")+I.chevd+'</button>';if(taskAllowed)return '<button class="btn primary m-primary" aria-label="'+attr(tr("New task"))+'" onclick="newTaskModal()">'+I.plus+tr("New task")+'</button>';if(requestAllowed)return '<button class="btn primary m-primary" aria-label="'+attr(tr("Request work"))+'" onclick="newRequestModal()">'+I.inbox+tr("Request work")+'</button>';return '';}
@@ -3672,7 +4261,7 @@ function renderDrawer(){ if(typeof signedIn==="function"&&!signedIn()) return; v
     tags:function(){ return tagPicker("tp_task_"+tk.id,tk.tags||[],function(value){ editTaskTags(value); },{readonly:!ed}); }
   };
   var primary=[], secondary=[], tagsField=null;
-  taskFields().forEach(function(f){ if(f.displayMode==="hidden"||!cell[f.id])return; if(f.id==="tags"){tagsField=f;return;} (f.displayMode==="secondary"?secondary:primary).push(metaCell(esc(locName(f)),cell[f.id](),f.id)); });
+  taskFields().forEach(function(f){ if(f.displayMode==="hidden"||!cell[f.id]||(f.id==="assetCount"&&!taskFeatureVisible(tk,"assetCount")))return; if(f.id==="tags"){tagsField=f;return;} (f.displayMode==="secondary"?secondary:primary).push(metaCell(esc(locName(f)),cell[f.id](),f.id)); });
   (WS.customFields||[]).forEach(function(cf){ var mode=["primary","secondary","hidden"].indexOf(cf.displayMode)>=0?cf.displayMode:"secondary"; if(mode==="hidden")return; (mode==="primary"?primary:secondary).push(metaCell(esc(locName(cf)),taskCustomCell(cf,tk,ed,ro),"custom-"+cf.id)); });
   var mToggle=draft?'':'<div class="m-details-cell"><button type="button" class="m-details-toggle mobile-only" aria-expanded="'+(S.mDetails?"true":"false")+'" onclick="S.mDetails=!S.mDetails;renderDrawer()">'+tr(S.mDetails?"Fewer details":"All details")+' '+(S.mDetails?I.chevu:I.chevd)+'</button></div>';
   head+='<div class="meta task-meta-primary">'+primary.join("")+mToggle+'</div>';
@@ -3873,7 +4462,7 @@ function sendRevision(){ var tk=task(S.drawerTask); if (!require(["revReason","r
 function fileIcon(f){ var c={image:"#8E24AA",video:"#0F766E",pdf:"#D63B3B",psd:"#1E5BB8",ai:"#E65100",figma:"#A259FF",other:"#546E7A",document:"#475569"}; return '<span class="ficon" style="background:'+(c[f.type]||"#546E7A")+'">'+(f.name.match(/\.(\w+)$/)?f.name.match(/\.(\w+)$/)[1].slice(0,4):f.type)+'</span>'; }
 function assetPanel(tk,ed){ var links=taskAssetLinks(tk); var fin=finalAssetLink(tk); var n=assetCount(tk);
   var h='<div class="panel" style="margin-bottom:14px"><div class="panel-head"><span class="sq blue">'+I.assets+'</span><h2>Assets</h2><span class="cnt">'+n+' '+tr("produced")+' \u00b7 '+links.length+' '+tr(links.length===1?"link":"links")+'</span><span class="spacer"></span>';
-  h+=(ed?'<label class="pillsel"><span>Assets produced</span>'+countInputHtml(n,"Assets produced","assetCount","pill")+'</label>':'<span class="badge">'+n+' '+tr("assets")+'</span>');
+  if(taskFeatureVisible(tk,'assetCount'))h+=(ed?'<label class="pillsel"><span>Assets produced</span>'+countInputHtml(n,"Assets produced","assetCount","pill")+'</label>':'<span class="badge">'+n+' '+tr("assets")+'</span>');
   h+=(fin?'<button class="btn sm primary" onclick="openExternal('+jsq(fin.url)+')">'+I.ext+'Open final asset</button>':'')+'</div>';
   h+=links.length?'<div class="panel-body">'+links.map(function(l){ var isFinal=fin&&l.url===fin.url; return '<div class="alink">'+(l.kind==="version"?'<span class="ficon" style="background:var(--color-ink)">V'+l.v+'</span>':'<span class="ficon" style="background:#475569">'+esc((String(l.name).match(/\.(\w+)$/)||["","link"])[1].slice(0,4))+'</span>')+'<div style="min-width:0;flex:1"><div class="t">'+esc(l.name)+(isFinal?' <span class="badge approved">final</span>':'')+'</div><div class="u">'+esc(l.url)+'</div></div><button class="btn xs" onclick="openExternal('+jsq(l.url)+')">'+I.ext+'Open</button></div>'; }).join("")+'</div>':'<div class="panel-body pad"><p class="hint">No asset link yet. Upload a version or attach a cloud link below \u2014 links show up here, on the project Assets tab and in the Excel export.</p></div>';
   return h+'</div>'; }
@@ -7980,11 +8569,11 @@ function renderSettings(){ var tabs=[
   ["profile","My profile"],["layout","Menu & home layout"],
   ["workspace","Workspace"],["theme","Theme & appearance"],
   ["workflow","Workflow stages"],["automation","Automation"],["scoring","Smart Scoring"],["briefs","Brief templates"],
-  ["fields","Custom fields"],["labels","Labels"],["tags","Tags"],
+  ["taskFeatures","Task features"],["fields","Custom fields"],["labels","Labels"],["tags","Tags"],
   ["members","Members"],["roles","Roles & permissions"],["teams","Teams"],
   ["ai","AI & integrations"],["notifications","Notifications & email"],["integrations","Cloud storage"],["backup","Backup & data"]];
   if(typeof settingsTabAllowed==="function"){ tabs=tabs.filter(function(t){ return settingsTabAllowed(t[0]); }); if(!tabs.some(function(t){ return t[0]===S.settingsTab; })) S.settingsTab=tabs[0][0]; }
-  var h='<div class="pagehead"><div><h1>'+tr("Settings")+'</h1></div></div><div class="settings"><select class="settings-mobile-select mobile-only" aria-label="'+attr(tr("Settings"))+'" onchange="S.settingsTab=this.value;renderScreen(false)">'+tabs.map(function(t){ return '<option value="'+t[0]+'"'+(S.settingsTab===t[0]?" selected":"")+'>'+esc(tr(t[1]))+'</option>'; }).join("")+'</select><div class="snav">'+tabs.map(function(t){ return '<button class="'+(S.settingsTab===t[0]?"on":"")+'" onclick="S.settingsTab=\''+t[0]+'\';renderScreen(false)">'+tr(t[1])+'</button>'; }).join("")+'</div><div style="display:flex;flex-direction:column;gap:var(--sp-4)">'+({profile:setProfile,workspace:setWorkspace,theme:setThemeTab,workflow:setWorkflow,briefs:setBriefs,fields:setFields,labels:setLabels,tags:setTags,ai:setAI,automation:setAutomation,scoring:setScoring,layout:setLayout,members:setMembers,roles:setRoles,teams:setTeamsTab,notifications:setNotifications,integrations:setIntegrations,backup:setBackup})[S.settingsTab]()+'</div></div>';
+  var h='<div class="pagehead"><div><h1>'+tr("Settings")+'</h1></div></div><div class="settings"><select class="settings-mobile-select mobile-only" aria-label="'+attr(tr("Settings"))+'" onchange="S.settingsTab=this.value;renderScreen(false)">'+tabs.map(function(t){ return '<option value="'+t[0]+'"'+(S.settingsTab===t[0]?" selected":"")+'>'+esc(tr(t[1]))+'</option>'; }).join("")+'</select><div class="snav">'+tabs.map(function(t){ return '<button class="'+(S.settingsTab===t[0]?"on":"")+'" onclick="S.settingsTab=\''+t[0]+'\';renderScreen(false)">'+tr(t[1])+'</button>'; }).join("")+'</div><div style="display:flex;flex-direction:column;gap:var(--sp-4)">'+({taskFeatures:setTaskFeatures,profile:setProfile,workspace:setWorkspace,theme:setThemeTab,workflow:setWorkflow,briefs:setBriefs,fields:setFields,labels:setLabels,tags:setTags,ai:setAI,automation:setAutomation,scoring:setScoring,layout:setLayout,members:setMembers,roles:setRoles,teams:setTeamsTab,notifications:setNotifications,integrations:setIntegrations,backup:setBackup})[S.settingsTab]()+'</div></div>';
   document.getElementById("content").innerHTML=h; setTimeout(function(){enableHorizontalDrag(document.querySelector(".settings .snav"));},0); }
 function sp(title,body,foot,icon,cls){ return '<section class="panel'+(cls?' '+cls:'')+'"><div class="panel-head">'+(icon?'<span class="sq">'+icon+'</span>':'')+'<h2>'+tr(title)+'</h2></div><div class="panel-body pad">'+body+'</div>'+(foot?'<div class="panel-foot">'+foot+'</div>':'')+'</section>'; }
 function saveWS(msg){ persistWS().then(function(saved){ if(saved===false)return false; toast(msg||"Saved"); }); }
@@ -12421,7 +13010,7 @@ var LIVE_PREFS={n:0,busy:0};
     else if(kind==="people") return peopleFrom(d.people,take);
     else if(kind==="assets"){ ASSETS=d.assets.map(hAsset); ASSET_FOLDERS=d.folders; }
     else if(kind==="knowledge"){ KNOWLEDGE=d.knowledge.map(hPage); KNOWLEDGE_FOLDERS=(d.knowledgeFolders||[]).slice(); }
-    else if(kind==="workspace"){ var ws=clone(d.ws); ws.cloud=(ws.cloud||[]).map(hCloud); ws.people=PEOPLE; WS=ws; applyTheme(); applyShell(); }
+    else if(kind==="workspace"){ var ws=clone(d.ws); ws.cloud=(ws.cloud||[]).map(hCloud); ws.people=PEOPLE; if(typeof taskFeaturesSync==="function")taskFeaturesSync(WS.taskFeatures,ws.taskFeatures); WS=ws; applyTheme(); applyShell(); }
     else if(kind==="roles") ROLES=d.roles;
     else if(kind==="outcomes"){ if(typeof SCO==="undefined"||!d||!Array.isArray(d.metrics)) return false; SCO.data={on:d.on,objectives:d.objectives,metrics:d.metrics,can:d.can}; SCO.loadedAt=Date.now(); SCO.err=false; SCO.taskAt={};
       if(typeof scoPaint==="function") scoPaint(); if(typeof scoTaskRefreshAll==="function") scoTaskRefreshAll(); return false; }
@@ -14150,7 +14739,7 @@ function assetsTabSimple(tk){
   if(tk._draft) return '<div class="av-sec">'+filesView(tk,true)+'</div>';
   setTimeout(function(){ avHealDriveNames(tk); },0);
   if(typeof figmaTipReset==="function") figmaTipReset();
-  return avVersionSection(tk,ed)+avFinalFiles(tk,ed)+avCommentFiles(tk,ed)+avCountRow(tk,ed);
+  var versionHtml=avVersionSection(tk,ed);return taskAssetLayout({versions:versionHtml,fileNaming:namingTaskHtml(tk),finalFiles:avFinalFiles(tk,ed),assetCount:avCountRow(tk,ed),commentFiles:avCommentFiles(tk,ed)});
 }
 
 function lastVer(tk){ return tk&&tk.versions&&tk.versions.length?tk.versions[tk.versions.length-1]:null; }
@@ -14693,6 +15282,7 @@ function assetSplitCommit(id,v){
   editTaskWith(tk,function(t){ t.meta=t.meta||{}; t.meta.assetSplit=split; t.assetCount=Object.keys(split).reduce(function(a,k){ return a+split[k]; },0); log(t,"edited",{what:"assetCount"}); });
 }
 function avCountRow(tk,ed){
+  if(!taskFeatureVisible(tk,"assetCount"))return "";
   if(typeof AssetDistribution!=="undefined"&&AssetDistribution.isAuto(tk))return assetDistributionHtml(tk,ed);
   var n=assetCount(tk);
   if(!assetSplitOn(tk)){ var one=assetSplitCanValidate(tk)&&n>0?assetSplitOkState(tk):null;
@@ -19441,6 +20031,7 @@ void 0;
 function driveCountDescription(a){return a.provider==='figma'?(a.total||0)+' frame/component · '+(a.pageCount||0)+' page':(a.total||0)+' output: '+(a.images||0)+' image/SVG · '+(a.videos||0)+' video · '+(a.documents||0)+' PDF/dokumen · '+(a.others||0)+' file lain'+(a.frames?' · '+a.frames+' frame/component Figma ('+(a.pageCount||0)+' page)':'');}
 function driveCountActive(tk){ return !!(gdCfg().assetCountAuto&&tk&&tk.meta&&tk.meta.assetCountAuto&&tk.meta.assetCountAuto.at); }
 function driveCountBadge(tk){
+  if(!taskFeatureVisible(tk,"assetCount"))return "";
   var a=tk&&tk.meta&&tk.meta.assetCountAuto;
   if(!a||!a.at) return '';
   return '<small class="badge" style="margin-left:4px" title="'+attr(driveCountDescription(a)+' · '+a.at+(a.error?' · '+a.error:''))+'">Auto</small>';
@@ -19635,6 +20226,220 @@ function inventoryPaid(id){var item=INV.data.items.find(function(x){return x.id=
   var baseMenu=userMenuHtml;userMenuHtml=function(){var entries=(inventoryCanView()?'<button onclick="closePops();go(\'inventory\')">'+I.assets+'Inventaris</button>':'')+(API.on?'<button onclick="closePops();go(\'borrowing\')">'+I.calendar+'Peminjaman peralatan</button>':'');return baseMenu.apply(this,arguments).replace('<div class="mh">AI</div>','<div class="mh">Inventaris</div>'+entries+'<div class="mh">AI</div>');};
   var baseNav=renderNav;renderNav=function(){var out=baseNav.apply(this,arguments),sheet=document.getElementById('sheet');if(sheet&&API.on){var entries=(inventoryCanView()?'<button onclick="toggleSheet(false);go(\'inventory\')">'+I.assets+'<span>Inventaris</span></button>':'')+'<button onclick="toggleSheet(false);go(\'borrowing\')">'+I.calendar+'<span>Peminjaman peralatan</span></button>';sheet.insertAdjacentHTML('beforeend',entries);if(['inventory','borrowing'].includes(S.screen)){var more=document.querySelector('#tabbar button:last-child');if(more)more.classList.add('active');}}return out;};
 })();
+
+;/* src/sop.js */
+
+I.folder=I.folder||'<svg class="i" viewBox="0 0 24 24"><path d="M3 7V5a1 1 0 0 1 1-1h6l2 3h8a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg>';
+var SOP={key:null,data:null,doc:null,editor:null,loading:false,error:'',team:'',client:'',category:'',query:'',folder:'all',archived:false,favorites:false};
+var SOP_SAVE_TIMER=null;
+function sopKey(){return String(WS.id)+'/'+ME;}
+function sopReset(){if(SOP.key!==sopKey()){clearTimeout(SOP_SAVE_TIMER);if(typeof namingClose==='function')namingClose();var privateModal=document.querySelector('#modal .sop-template-editor,#modal #sop-access,#modal #sop-list-form');if(privateModal){document.getElementById('modal').innerHTML='';closeModal();}SOP={key:sopKey(),data:null,doc:null,editor:null,loading:false,error:'',team:'',client:'',category:'',query:'',folder:'all',archived:false,favorites:false};if(typeof FILE_TASKS!=='undefined')FILE_TASKS={};}}
+function sopLoad(quiet){sopReset();if(!API.on)return Promise.resolve();if(SOP.loading)return SOP.promise||Promise.resolve();var key=SOP.key;SOP.loading=true;SOP.promise=apiFetch('GET','/api/sop').then(function(data){if(key!==SOP.key)return;SOP.data=data;SOP.error='';if(!SOP.team&&data.teams.length)SOP.team=(data.teams.find(function(t){return t.canEdit;})||data.teams[0]).id;}).catch(function(e){if(key===SOP.key)SOP.error=e.message;}).finally(function(){if(key!==SOP.key)return;SOP.loading=false;if(!quiet&&['home','sop','naming'].includes(S.screen)&&!document.querySelector('#modalWrap.open'))renderScreen(false);});return SOP.promise;}
+function sopApi(method,path,body){return apiFetch(method,path,body).catch(function(e){toast(e.message,'bad');throw e;});}
+function sopTeam(id){var t=byId(TEAMS,id);return t?t.name:'Team';}
+function sopBtn(label,code,primary){return '<button type="button" class="btn sm'+(primary?' primary':'')+'" onclick="'+code+'">'+esc(label)+'</button>';}
+function sopInput(name,value,type,extra){return '<input name="'+name+'" type="'+(type||'text')+'" value="'+attr(value==null?'':value)+'" '+(extra||'')+'>';}
+function sopField(label,html,wide){return '<label class="field'+(wide?' sop-wide':'')+'"><span>'+esc(label)+'</span>'+html+'</label>';}
+function sopSelect(name,value,rows,extra){return '<select name="'+name+'" '+(extra||'')+'>'+rows.map(function(r){return '<option value="'+attr(r[0])+'"'+(String(value||'')===String(r[0])?' selected':'')+'>'+esc(r[1])+'</option>';}).join('')+'</select>';}
+function sopPeople(name,ids){return '<select multiple size="4" name="'+name+'">'+Object.keys(PEOPLE).filter(function(id){return PEOPLE[id].active!==false;}).map(function(id){return '<option value="'+attr(id)+'"'+((ids||[]).includes(id)?' selected':'')+'>'+esc(PEOPLE[id].name)+'</option>';}).join('')+'</select>';}
+function sopFilter(k,v){SOP[k]=v;renderScreen(false);}
+function renderSop(){sopReset();var c=document.getElementById('content');c.classList.add('sop-page');if(!API.on){c.innerHTML=emptyBox('SOP team','Hubungkan aplikasi ke server untuk menggunakan SOP dan preset pribadi.',I.knowledge);return;}if(!SOP.data){c.innerHTML=SOP.error?emptyBox('SOP belum dapat dimuat',esc(SOP.error),I.knowledge,sopBtn('Coba lagi','sopLoad()')):skeleton();if(!SOP.loading&&!SOP.error)sopLoad();return;}
+  var data=SOP.data,team=data.teams.find(function(t){return t.id===SOP.team;}),editable=team&&team.canEdit,filtered=data.documents.filter(function(r){return (!SOP.team||r.teamId===SOP.team)&&(!SOP.client||r.clientId===SOP.client)&&(!SOP.category||r.category===SOP.category)&&r.archived===SOP.archived&&(!SOP.status||(SOP.status==='published'?!!r.publishedRevisionId:SOP.status==='draft'?r.hasDraft:r.reviewRequested))&&(!SOP.favorites||data.personal.favorites.includes(r.id))&&(SOP.folder==='all'||r.folderId===SOP.folder)&&(!SOP.query||(r._searchMatch===SOP.query||[r.title,...r.tags].join(' ').toLowerCase().includes(SOP.query.toLowerCase())));});
+  c.innerHTML='<div class="pagehead"><div><h1>SOP</h1><p class="muted">Prosedur team, alat kerja, dan template penamaan file.</p></div><div class="actions">'+sopBtn('Knowledge',"go('knowledge')")+sopBtn('File Naming',"openNaming()")+(editable?sopBtn('Buat SOP','sopCreateModal()',true):'')+(team&&(team.canManage||team.canEdit)?sopBtn('Pengaturan','sopSettings()'):'')+'</div></div><div class="sop-filters">'+sopSelect('sop-team',SOP.team,[['','Semua team']].concat(data.teams.map(function(t){return [t.id,t.name];})),'aria-label="Team SOP" onchange="sopFilter(\'team\',this.value)"')+'<input type="search" aria-label="Cari SOP" placeholder="Cari judul, tag, atau isi SOP…" value="'+attr(SOP.query)+'" onchange="sopSearch(this.value)">'+sopSelect('sop-client',SOP.client,[['','Semua klien']].concat(data.clients.map(function(t){return [t.id,t.name];})),'aria-label="Filter klien SOP" onchange="sopFilter(\'client\',this.value)"')+sopSelect('sop-category',SOP.category,[['','Semua kategori']].concat(Array.from(new Set(data.documents.map(function(r){return r.category;}).filter(Boolean))).map(function(v){return [v,v];})),'aria-label="Kategori SOP" onchange="sopFilter(\'category\',this.value)"')+sopSelect('sop-status',SOP.status||'',[['','Semua status'],['published','Terbit'],['draft','Draf / revisi'],['review','Menunggu review']],'aria-label="Status SOP" onchange="sopFilter(\'status\',this.value)"')+'</div><div class="sop-layout"><aside class="panel sop-nav">'+sopBtn('Semua SOP',"SOP.favorites=false;SOP.archived=false;sopFilter('folder','all')")+sopBtn('Favorit saya',"SOP.favorites=true;sopFilter('folder','all')")+sopBtn('Arsip',"SOP.archived=true;SOP.favorites=false;sopFilter('folder','all')")+'<h4>Folder team</h4>'+sopFolderTree(null,0)+(editable?sopBtn('+ Folder','sopFolderForm()'):'')+'</aside><section class="panel sop-list">'+(filtered.length?filtered.map(function(r){return '<article class="sop-list-row'+(SOP.doc&&SOP.doc.id===r.id?' active':'')+'"><button class="sop-doc-open" onclick="sopOpen('+jsq(r.id)+')"><span class="sop-doc-icon" style="background:'+attr(r.color)+';color:'+inkFor(r.color)+'">'+(I[r.icon]||esc(r.icon))+'</span><span><b>'+esc(r.title)+'</b><small>'+esc(sopTeam(r.teamId))+' · '+(r.publishedVersion?'v'+r.publishedVersion:'Draf')+' · '+new Date(r.updatedAt).toLocaleDateString()+'</small></span></button><button class="iconbtn flat sm" aria-label="Favorit '+attr(r.title)+'" onclick="sopFavorite('+jsq(r.id)+')">'+I.star+'</button></article>';}).join(''):emptyBox('Belum ada SOP',editable?'Mulai dari halaman kosong, gunakan template, atau salin Knowledge.':'Hubungi '+esc(team&&PEOPLE[team.lead]?PEOPLE[team.lead].name:'pengelola team')+' untuk SOP dan akses.',I.knowledge,editable?sopBtn('Buat SOP','sopCreateModal()',true):''))+'</section><section id="sop-detail" class="sop-detail">'+(SOP.doc?sopDetail():emptyBox('Ruang kerja SOP','Pilih SOP untuk membaca prosedur atau membuka alatnya.',I.knowledge))+'</section></div>';
+}
+function sopSearch(q){SOP.query=q;var key=SOP.key;return sopApi('GET','/api/sop/search?q='+encodeURIComponent(q)).then(function(rows){if(key!==SOP.key||SOP.query!==q)return;SOP.searchIds=rows.map(function(r){return r.id;});var ids=new Set(SOP.searchIds);SOP.data.documents.forEach(function(r){if(ids.has(r.id)&&!r.title.toLowerCase().includes(q.toLowerCase()))r._searchMatch=q;});renderScreen(false);});}
+function sopFolderTree(parent,level){if(level>10)return '';return SOP.data.folders.filter(function(f){return (f.parent_id||null)===parent&&(!SOP.team||f.team_id===SOP.team);}).map(function(f){var t=SOP.data.teams.find(function(t){return t.id===f.team_id;}),ed=t&&t.canEdit;return '<div class="sop-folder" style="padding-left:'+Math.min(50,level*12)+'px"'+(ed?' draggable="true" ondragstart="event.dataTransfer.setData(\'text/sop-folder\','+jsq(f.id)+')" ondragover="event.preventDefault()" ondrop="event.preventDefault();sopFolderDrop(event,'+jsq(f.id)+')"':'')+'>'+'<span class="sop-folder-icon" style="background:'+attr(f.color||'#2f5bff')+';color:'+inkFor(f.color||'#2f5bff')+'">'+(I[f.icon]||esc(f.icon||'F'))+'</span>'+sopBtn(f.name,'sopFilter(\'folder\','+jsq(f.id)+')')+(ed?'<button class="iconbtn flat xs" aria-label="Edit folder '+attr(f.name)+'" onclick="sopFolderForm('+jsq(f.id)+')">'+I.edit+'</button><button class="iconbtn flat xs" aria-label="Geser naik '+attr(f.name)+'" onclick="sopFolderMove('+jsq(f.id)+',-1)">↑</button><button class="iconbtn flat xs" aria-label="Geser turun '+attr(f.name)+'" onclick="sopFolderMove('+jsq(f.id)+',1)">↓</button>':'')+'</div>'+sopFolderTree(f.id,level+1);}).join('');}
+function sopDetail(){var r=SOP.doc,e=SOP.editor&&SOP.editor.id===r.id?SOP.editor:null;return '<div class="panel"><div class="panel-head"><span class="hint">SOP / '+esc(sopTeam(r.teamId))+' / '+esc(r.title)+'</span><span class="spacer"></span>'+sopBtn('Salin tautan','sopCopyLink()')+(r.publishedRevisionId?sopBtn('Tambah ke Home','shortcutForm(null,\'sop\','+jsq(r.id)+','+jsq(r.title)+')'):'')+(r.permissions.edit?sopBtn(e?'Baca':'Edit',e?'sopStopEdit()':'sopStartEdit()',!e):'')+'</div>'+(e?sopEditorHtml(e):'<div class="panel-body sop-reading"><h2>'+esc(r.title)+'</h2><p class="hint">'+esc(sopTeam(r.teamId))+' · '+(r.publishedVersion?'Versi '+r.publishedVersion:'Draf belum diterbitkan')+'</p>'+sopMetadataDisplay(r)+'<nav class="sop-toc">'+(r.blocks||[]).filter(function(b){return !b.hidden&&b.title;}).map(function(b){return '<a href="#sop-block-'+attr(b.id)+'">'+esc(b.title)+'</a>';}).join('')+'</nav>'+sopReadBlocks(r.blocks||[],r)+'</div>')+'<div class="sop-doc-footer">'+(r.permissions.edit?sopBtn('Versi & perubahan','sopVersions()'):'')+(r.permissions.publish&&!e?sopBtn('Tinjau & terbitkan','sopPublish()',true):'')+(r.permissions.publish?sopBtn(r.archived?'Pulihkan arsip':'Arsipkan','sopArchive()'):'')+((SOP.data.teams.find(function(t){return t.id===r.teamId;})||{}).canManage?sopBtn('Akses SOP','sopAccess()'):'')+'</div></div>';}
+function sopMetadataDisplay(r){return '<dl class="sop-metadata">'+(r.metadataFields||[]).filter(function(f){return r.metadata&&r.metadata[f.id];}).map(function(f){return '<div><dt>'+esc(f.label)+'</dt><dd>'+esc(r.metadata[f.id])+'</dd></div>';}).join('')+'</dl>';}
+function sopReadBlocks(blocks,doc){return blocks.filter(function(b){return !b.hidden;}).map(function(b){var body='',heading=b.title?'<h3>'+esc(b.title)+'</h3>':'';if(b.type==='text')body='<div class="md">'+mdToHtml(b.text||'')+'</div>';else if(b.type==='steps')body='<ol>'+b.items.map(function(i){return '<li>'+esc(i.text)+'</li>';}).join('')+'</ol>';else if(b.type==='checklist'){var key=doc.publishedRevisionId+':'+b.id,checked=SOP.data.personal.checks[key]||[];body=b.items.map(function(i){return '<label class="sop-check"><input type="checkbox"'+(checked.includes(i.id)?' checked':'')+(doc._preview?' disabled':'')+' onchange="sopChecklist('+jsq(doc.id)+','+jsq(b.id)+',this)">'+esc(i.text)+'</label>';}).join('')+sopBtn('Reset checklist','sopChecklistReset('+jsq(doc.id)+','+jsq(b.id)+')');}else if(b.type==='table')body='<div class="sop-table-wrap"><table class="tbl">'+b.rows.map(function(row,i){return '<tr>'+row.map(function(c){return '<'+(i?'td':'th')+'>'+esc(c)+'</'+(i?'td':'th')+'>';}).join('')+'</tr>';}).join('')+'</table></div>';else if(b.type==='warning')body='<div class="sop-warning">'+esc(b.text)+'</div>';else if(b.type==='example')body='<div class="sop-examples"><div><b>Benar</b><p>'+esc(b.good)+'</p></div><div><b>Salah</b><p>'+esc(b.bad)+'</p></div></div>';else if(b.type==='image')body=b.url?'<img class="sop-media" src="'+attr(b.url)+'" alt="'+attr(b.title)+'" loading="lazy" referrerpolicy="no-referrer">':'';else if(b.type==='video')body=/\.(mp4|webm|ogg)(\?|$)/i.test(b.url)?'<video class="sop-media" src="'+attr(b.url)+'" controls preload="metadata"></video>':'<a href="'+attr(b.url)+'" target="_blank" rel="noopener noreferrer">Buka video ↗</a>';else if(['link','attachment'].includes(b.type))body='<a href="'+attr(b.url)+'" target="_blank" rel="noopener noreferrer">'+esc(b.text||b.title||'Buka tautan')+' ↗</a>';else if(b.type==='naming'){var t=b.template?SOP.data.templates.find(function(t){return t.id===b.template.id;}):SOP.data.templates.find(function(t){return t.ref===b.templateRef;});body=t?'<p class="hint">'+esc(t.name)+'</p>'+sopBtn('Buka generator','openNaming('+jsq(t.id)+')',true):'<p class="hint">Generator tersedia setelah SOP dan template diterbitkan serta akses diberikan.</p>';}return '<section id="sop-block-'+attr(b.id)+'" class="sop-read-block">'+heading+body+'</section>';}).join('');}
+function sopOpen(id){return sopFlush().then(function(){var key=SOP.key;return sopApi('GET','/api/sop/documents/'+encodeURIComponent(id)).then(function(r){if(key!==SOP.key)return;SOP.doc=r;SOP.editor=null;if(S.drawerTask)closeDrawer();go('sop');});}).catch(function(){});}
+function sopStartEdit(){var r=SOP.doc;SOP.editor={id:r.id,data:FileNaming.clone(r),version:r.draftVersion,seq:0,saving:false,dirty:false,error:'',selectedBlock:null,selectedField:null};renderScreen(false);}
+function sopStopEdit(){sopFlush().then(function(){SOP.editor=null;renderScreen(false);}).catch(function(){});}
+function sopChange(key,value){var e=SOP.editor;if(!e)return;e.data[key]=value;sopDirty();}
+function sopDirty(){var e=SOP.editor;if(!e)return;e.seq++;e.dirty=true;clearTimeout(SOP_SAVE_TIMER);SOP_SAVE_TIMER=setTimeout(function(){sopFlush().catch(function(){});},650);sopSaveStatus();}
+function sopSaveStatus(){var el=document.getElementById('sop-save-status'),e=SOP.editor;if(el&&e)el.textContent='';if(el&&e)el.textContent=e.error||(e.saving?'Menyimpan…':e.dirty?'Perubahan belum tersimpan':'Draf tersimpan');}
+function sopFlush(){clearTimeout(SOP_SAVE_TIMER);var e=SOP.editor;if(!e||!e.dirty)return Promise.resolve();if(e.saving)return e.promise.then(sopFlush);if(e.error&&e.conflict)return Promise.reject(new Error(e.error));var seq=e.seq,key=SOP.key;e.saving=true;sopSaveStatus();e.promise=sopApi('PUT','/api/sop/documents/'+encodeURIComponent(e.id)+'/draft',{version:e.version,data:e.data}).then(function(r){if(key!==SOP.key||SOP.editor!==e)return;e.version=r.draftVersion;SOP.doc=r;e.error='';if(seq===e.seq)e.dirty=false;}).catch(function(err){e.error=err.message;e.conflict=/berubah|perangkat lain/i.test(err.message);throw err;}).finally(function(){e.saving=false;sopSaveStatus();if(e.dirty&&!e.error)SOP_SAVE_TIMER=setTimeout(function(){sopFlush().catch(function(){});},300);});return e.promise;}
+function sopEditorHtml(e){var r=SOP.doc;return '<div class="sop-editor"><div class="sop-canvas"><div class="sop-editor-tools"><span id="sop-save-status" role="status">'+esc(e.error||'Draf tersimpan')+'</span>'+sopBtn('Pratinjau','sopPreview()')+sopBtn('Simpan draf','sopFlush().catch(function(){})')+(r.permissions.edit?sopBtn('Minta review','sopReview()'):'')+(r.permissions.publish?sopBtn('Terbitkan','sopPublish()',true):'')+'</div>'+e.data.blocks.map(function(b,i){return sopBlockEditor(b,i);}).join('')+'<div class="sop-add-block">'+sopSelect('sop-new-block','text',['text','steps','checklist','table','image','video','attachment','link','example','warning','naming'].map(function(t){return [t,t];}))+'<button class="btn" onclick="sopAddBlock(document.querySelector(\'[name=sop-new-block]\').value)">+ Tambah blok</button></div></div><aside class="sop-properties"><h3>Properti halaman</h3>'+sopField('Judul',sopInput('sop-title',e.data.title,'text','oninput="sopChange(\'title\',this.value)"'))+sopField('Folder',sopSelect('sop-folder',e.data.folderId,[['','Tanpa folder']].concat(SOP.data.folders.filter(function(f){return f.team_id===r.teamId;}).map(function(f){return [f.id,f.name];})),'onchange="sopChange(\'folderId\',this.value)"'))+sopField('Kategori',sopInput('sop-category-edit',e.data.category,'text','oninput="sopChange(\'category\',this.value)"'))+sopField('Tag (pisahkan koma)',sopInput('sop-tags',(e.data.tags||[]).join(', '),'text','onchange="sopChange(\'tags\',this.value.split(\',\').map(function(s){return s.trim()}).filter(Boolean))"'))+(SOP.doc.metadataFields||[]).map(function(f){return sopField(f.label,sopInput('meta-'+f.id,e.data.metadata?.[f.id]||'','text','oninput="sopMetadata('+jsq(f.id)+',this.value)"'));}).join('')+sopField('Ikon / emoji',sopInput('sop-icon',e.data.icon,'text','onchange="sopChange(\'icon\',this.value)"'))+sopField('Warna',sopInput('sop-color',e.data.color,'color','oninput="sopChange(\'color\',this.value)"'))+'<label class="sop-check"><input type="checkbox"'+(e.data.pageTemplate?' checked':'')+' onchange="sopChange(\'pageTemplate\',this.checked)"> Simpan sebagai template halaman</label><p class="hint">Perubahan tersimpan sebagai draf. Pembaca tetap melihat versi terbit.</p></aside></div>';}
+function sopBlockEditor(b,i){var isList=['steps','checklist'].includes(b.type),body=sopField('Judul blok',sopInput('block-title-'+b.id,b.title,'text','oninput="sopBlockSet('+jsq(b.id)+',\'title\',this.value)"'));if(['text','warning'].includes(b.type))body+=sopField('Isi (Markdown)','<textarea rows="6" oninput="sopBlockSet('+jsq(b.id)+',\'text\',this.value)">'+esc(b.text)+'</textarea>');if(isList)body+=sopField('Satu langkah per baris','<textarea rows="5" onchange="sopBlockItems('+jsq(b.id)+',this.value)">'+esc((b.items||[]).map(function(x){return x.text;}).join('\n'))+'</textarea>');if(b.type==='table')body+=sopField('Tabel · pisahkan kolom dengan Tab','<textarea rows="5" onchange="sopBlockSet('+jsq(b.id)+',\'rows\',this.value.split(\'\\n\').map(function(r){return r.split(\'\\t\')}))">'+esc((b.rows||[]).map(function(r){return r.join('\t');}).join('\n'))+'</textarea>');if(['image','video','attachment','link'].includes(b.type))body+=sopField('URL',sopInput('url-'+b.id,b.url,'url','onchange="sopBlockSet('+jsq(b.id)+',\'url\',this.value)"'));if(b.type==='example')body+=sopField('Contoh benar','<textarea oninput="sopBlockSet('+jsq(b.id)+',\'good\',this.value)">'+esc(b.good)+'</textarea>')+sopField('Contoh salah','<textarea oninput="sopBlockSet('+jsq(b.id)+',\'bad\',this.value)">'+esc(b.bad)+'</textarea>');if(b.type==='naming')body+=b.template?'<p>'+esc(b.template.name)+'</p>'+sopBtn('Editor template naming','sopTemplateEditor('+jsq(b.id)+')'):'<p>'+esc(b.templateRef||'Pilih template')+'</p>'+sopBtn('Pilih template yang sudah ada','sopTemplatePick('+jsq(b.id)+')');return '<article class="sop-edit-block" data-block="'+attr(b.id)+'" draggable="true" ondragstart="event.dataTransfer.setData(\'text/sop-block\','+jsq(b.id)+')" ondragover="event.preventDefault()" ondrop="event.preventDefault();sopBlockDrop(event,'+jsq(b.id)+')"><header><b>'+esc(b.type)+'</b><span class="spacer"></span><label><input type="checkbox"'+(b.hidden?' checked':'')+' onchange="sopBlockSet('+jsq(b.id)+',\'hidden\',this.checked)"> Sembunyikan</label>'+sopBtn('↑','sopMoveBlock('+i+',-1)')+sopBtn('↓','sopMoveBlock('+i+',1)')+sopBtn('Duplikat','sopDuplicateBlock('+i+')')+sopBtn('Hapus','sopRemoveBlock('+i+')')+'</header>'+body+'</article>';}
+function sopMetadata(id,value){SOP.editor.data.metadata=SOP.editor.data.metadata||{};SOP.editor.data.metadata[id]=value;sopDirty();}
+function sopBlockSet(id,k,v){var b=SOP.editor.data.blocks.find(function(b){return b.id===id;});if(b){b[k]=v;sopDirty();}}
+function sopBlockItems(id,value){var b=SOP.editor.data.blocks.find(function(b){return b.id===id;});b.items=value.split('\n').filter(Boolean).map(function(t,i){return {id:b.items&&b.items[i]?b.items[i].id:uid('step'),text:t};});sopDirty();}
+function sopAddBlock(type){var b={id:uid('block'),type:type,title:'',text:'',items:[],rows:[],url:''};if(type==='naming'){b.template=FileNaming.starters()[0];b.template.id=uid('template');}SOP.editor.data.blocks.push(b);sopDirty();renderScreen(false);}
+function sopMoveBlock(i,dir){var a=SOP.editor.data.blocks,j=i+dir;if(j<0||j>=a.length)return;a.splice(j,0,a.splice(i,1)[0]);sopDirty();renderScreen(false);}
+function sopBlockDrop(event,id){var from=event.dataTransfer.getData('text/sop-block'),a=SOP.editor.data.blocks,i=a.findIndex(function(b){return b.id===from;}),j=a.findIndex(function(b){return b.id===id;});if(i<0||j<0)return;a.splice(j,0,a.splice(i,1)[0]);sopDirty();renderScreen(false);}
+function sopDuplicateBlock(i){var b=FileNaming.clone(SOP.editor.data.blocks[i]);b.id=uid('block');if(b.template)b.template.id=uid('template');SOP.editor.data.blocks.splice(i+1,0,b);sopDirty();renderScreen(false);}
+function sopRemoveBlock(i){SOP.editor.data.blocks.splice(i,1);sopDirty();renderScreen(false);}
+function sopPreview(){openModal('Pratinjau SOP','<div class="sop-reading">'+sopReadBlocks(SOP.editor.data.blocks,{...SOP.doc,_preview:true})+'</div>');}
+function sopReview(){sopFlush().then(function(){return sopApi('POST','/api/sop/documents/'+SOP.doc.id+'/review',{version:SOP.doc.draftVersion});}).then(function(r){SOP.doc=r;toast('Draf siap ditinjau penerbit.');}).catch(function(){});}
+function sopPublish(){sopFlush().then(function(){var r=SOP.doc,blocks=r.blocks||[],examples=blocks.filter(function(b){return b.template&&!b.hidden;}).map(function(b){var result=FileNaming.render(b.template,{}, {title:'Promo Akhir Tahun',lists:Object.fromEntries(SOP.data.lists.map(function(l){return [l.id,l.options];}))});return '<code>'+esc(result.name)+'</code>';}).join('<br>');openModal('Tinjau & terbitkan','<p>Versi terbit saat ini: '+(r.publishedVersion||'belum ada')+'. Draf berisi '+blocks.length+' blok.</p><div id="sop-change-summary" class="hint"></div><div class="sop-examples">'+examples+'</div>'+sopField('Ringkasan perubahan','<textarea id="sop-publish-summary" rows="3" required></textarea>'),'<button class="btn" onclick="closeModal()">Batal</button><button class="btn primary" onclick="sopPublishConfirm()">Terbitkan versi</button>');sopApi('GET','/api/sop/documents/'+r.id+'/changes').then(function(c){var el=document.getElementById('sop-change-summary');if(el)el.textContent='Ditambah: '+(c.added.join(', ')||'—')+' · Diubah: '+(c.changed.join(', ')||'—')+' · Dihapus: '+(c.removed.join(', ')||'—');}).catch(function(){});}).catch(function(){});}
+function sopPublishConfirm(){var summary=document.getElementById('sop-publish-summary').value;return sopApi('POST','/api/sop/documents/'+SOP.doc.id+'/publish',{version:SOP.doc.draftVersion,summary:summary}).then(function(r){SOP.doc=r;SOP.editor=null;closeModal();return sopLoad(true);}).then(function(){renderScreen(false);toast('SOP diterbitkan.');}).catch(function(){});}
+function sopVersions(){var r=SOP.doc;return sopApi('GET','/api/sop/documents/'+r.id).then(function(fresh){SOP.doc=fresh;sopVersionsShow();}).catch(function(){});}
+function sopVersionsShow(){var r=SOP.doc;openModal('Versi & perubahan','<div>'+((r.revisions||[]).length?(r.revisions||[]).map(function(v){return '<article class="sop-version"><b>v'+v.number+'</b><p>'+esc(v.summary)+'</p><small>'+new Date(v.published_at).toLocaleString()+'</small>'+sopBtn('Lihat versi','sopViewRevision('+jsq(v.id)+')')+sopBtn('Pulihkan sebagai draf','sopRestore('+jsq(v.id)+')')+'</article>';}).join(''):'Belum ada versi terbit.')+'</div>');}
+function sopViewRevision(id){sopApi('GET','/api/sop/documents/'+SOP.doc.id+'/revisions/'+id).then(function(v){openModal('Versi '+v.number+' ? '+esc(v.title),'<div class="sop-reading"><p>'+esc(v.summary)+'</p>'+sopReadBlocks(v.blocks,v)+'</div>');}).catch(function(){});}
+function sopRestore(id){sopFlush().then(function(){return sopApi('POST','/api/sop/documents/'+SOP.doc.id+'/restore',{version:SOP.doc.draftVersion,revisionId:id});}).then(function(r){SOP.doc=r;closeModal();sopStartEdit();toast('Versi dipulihkan sebagai draf, belum diterbitkan.');}).catch(function(){});}
+function sopArchive(){sopFlush().then(function(){return sopApi('POST','/api/sop/documents/'+SOP.doc.id+'/archive',{archived:!SOP.doc.archived});}).then(function(){SOP.doc=null;SOP.editor=null;return sopLoad();}).catch(function(){});}
+function sopCreateModal(){var ts=SOP.data.teams.filter(function(t){return t.canEdit;}),pages=SOP.data.documents.filter(function(r){return r.pageTemplate;});openModal('Buat SOP','<form id="sop-create" class="sop-form" onsubmit="event.preventDefault();sopCreate()">'+sopField('Team',sopSelect('teamId',SOP.team,ts.map(function(t){return [t.id,t.name];}),'required'))+sopField('Judul',sopInput('title','SOP Ekspor Creative','text','required'))+sopField('Mulai dari',sopSelect('source','creative',[['blank','Halaman kosong'],['creative','Template SOP Creative'],['video','Template SOP Video'],['knowledge','Salin dari Knowledge']].concat(pages.map(function(r){return ['page:'+r.id,r.title];}))))+sopField('Knowledge',sopSelect('knowledgeId','',KNOWLEDGE.map(function(p){return [p.id,p.title];})))+'</form>','<button class="btn" onclick="closeModal()">Batal</button><button class="btn primary" type="submit" form="sop-create">Buat draf</button>');}
+function sopCreate(){var f=Object.fromEntries(new FormData(document.getElementById('sop-create'))),data={title:f.title,blocks:[]};if(f.source==='creative'||f.source==='video'){data.blocks=[{id:uid('b'),type:'text',title:'Tujuan',text:'Panduan produksi dan penyerahan hasil akhir team.'},{id:uid('b'),type:'steps',title:'Aturan ekspor',items:[{id:uid('i'),text:'Periksa brief, ukuran, dan platform tujuan.'},{id:uid('i'),text:'Ekspor hasil sesuai SOP lalu unggah ke folder final.'}]},...(f.source==='creative'?CreativeNaming.templates():FileNaming.starters().filter(function(t){return t.id==='yt-video';})).map(function(t){t.id=uid('template');return {id:uid('b'),type:'naming',title:t.name,template:t};}),{id:uid('b'),type:'checklist',title:'QA sebelum pengiriman',items:[{id:uid('i'),text:'Ukuran, ejaan, dan nama file sudah benar.'},{id:uid('i'),text:'Final asset sudah mendapat approval.'}]},{id:uid('b'),type:'link',title:'Folder final',url:'https://drive.google.com',text:'Atur tautan folder final team.'}];}var load=f.source.startsWith('page:')?sopApi('GET','/api/sop/documents/'+f.source.slice(5)).then(function(r){data={...r,title:f.title};data.blocks=FileNaming.clone(r.blocks);data.blocks.forEach(function(b){b.id=uid('b');if(b.template)b.template.id=uid('template');});}):Promise.resolve();return load.then(function(){return sopApi('POST','/api/sop/documents',{teamId:f.teamId,data:data,knowledgeId:f.source==='knowledge'?f.knowledgeId:null});}).then(function(r){SOP.doc=r;closeModal();return sopLoad(true);}).then(function(){sopStartEdit();}).catch(function(){});}
+function sopCopyLink(){var url=new URL(location.href);url.searchParams.set('sop',SOP.doc.id);navigator.clipboard.writeText(url.toString()).then(function(){toast('Tautan SOP disalin.');}).catch(function(){openModal('Tautan SOP','<input readonly value="'+attr(url.toString())+'" onfocus="this.select()">');});}
+function sopFavorite(id){sopPersonalAction({action:'favorite',id:id,on:!SOP.data.personal.favorites.includes(id)});}
+function sopPersonalAction(body){return sopApi('POST','/api/sop/personal/action',body).then(function(p){SOP.data.personal=p;if(S.screen==='sop')renderScreen(false);else if(S.screen==='home')renderScreen(false);return p;}).catch(function(){});}
+function sopChecklist(id,blockId,el){var block=SOP.doc.blocks.find(function(b){return b.id===blockId;}),boxes=el.closest('.sop-read-block').querySelectorAll('input[type=checkbox]'),checked=Array.from(boxes).flatMap(function(e,i){return e.checked?[block.items[i].id]:[];});sopPersonalAction({action:'check',documentId:id,blockId:blockId,checked:checked});}
+function sopChecklistReset(id,blockId){sopPersonalAction({action:'check',documentId:id,blockId:blockId,checked:[]});}
+function sopFolderForm(id){var f=id&&SOP.data.folders.find(function(f){return f.id===id;})||{team_id:SOP.team,parent_id:SOP.folder==='all'?'':SOP.folder};openModal('Folder SOP','<form id="sop-folder-form" class="sop-form" onsubmit="event.preventDefault();sopFolderSave('+jsq(id||'')+')">'+sopField('Nama folder',sopInput('name',f.name,'text','required'))+sopField('Folder induk',sopSelect('parentId',f.parent_id,[['','Folder utama']].concat(SOP.data.folders.filter(function(r){return r.team_id===f.team_id&&r.id!==id;}).map(function(r){return [r.id,r.name];}))))+sopField('Ikon',sopInput('icon',f.icon||'folder'))+sopField('Warna',sopInput('color',f.color||'#2f5bff','color'))+'</form>','<button class="btn primary" type="submit" form="sop-folder-form">Simpan folder</button>');}
+function sopFolderSave(id){var b=Object.fromEntries(new FormData(document.getElementById('sop-folder-form'))),f=id&&SOP.data.folders.find(function(f){return f.id===id;});b.teamId=f?f.team_id:SOP.team;if(f){b.revision=f.revision;b.position=f.position;}sopApi(id?'PUT':'POST','/api/sop/folders'+(id?'/'+id:''),b).then(function(){closeModal();sopLoad();}).catch(function(){});}
+function sopFolderMove(id,dir){var f=SOP.data.folders.find(function(f){return f.id===id;}),siblings=SOP.data.folders.filter(function(x){return x.parent_id===f.parent_id&&x.team_id===f.team_id;}),i=siblings.indexOf(f),other=siblings[i+dir];if(!other)return;var before=dir<0?siblings[i-2]:other,after=dir<0?other:siblings[i+2],position=dir<0?(before?(before.position+other.position)/2:other.position-1000):(after?(other.position+after.position)/2:other.position+1000);sopApi('PUT','/api/sop/folders/'+id,{...f,parentId:f.parent_id,position:position}).then(function(){sopLoad();}).catch(function(){});}
+function sopFolderDrop(event,parentId){var id=event.dataTransfer.getData('text/sop-folder'),f=SOP.data.folders.find(function(f){return f.id===id;});if(f)sopApi('PUT','/api/sop/folders/'+id,{...f,parentId:parentId}).then(function(){sopLoad();}).catch(function(){});}
+
+;/* src/sop-settings.js */
+
+var SOP_TEAM_SETTINGS=null,SOP_TEMPLATE_EDIT=null,SOP_LIST_EDIT=null,SOP_IMPACT_TIMER=null;
+function sopSettings(){var tid=SOP.team;if(!tid)return toast('Pilih satu team terlebih dahulu.','bad');sopApi('GET','/api/sop/teams/'+tid+'/settings').then(function(s){SOP_TEAM_SETTINGS=s;var team=SOP.data.teams.find(function(t){return t.id===tid;}),ed=team.canManage;openModal('Pengaturan SOP · '+esc(sopTeam(tid)),'<form id="sop-team-settings" class="sop-form" onsubmit="event.preventDefault();sopSaveSettings()">'+sopField('Editor',sopPeople('editors',s.editors))+sopField('Penerbit',sopPeople('publishers',s.publishers))+sopField('Pembaca tambahan',sopPeople('readers',s.readers))+sopField('Akses anggota team',sopSelect('readMode',s.readMode,[['team','Semua anggota team'],['selected','Hanya pembaca yang dipilih']]))+sopField('Zona waktu',sopInput('timeZone',s.timeZone))+sopField('Kolom metadata · satu label per baris','<textarea name="metadataFields" rows="3">'+esc((s.metadataFields||[]).map(function(f){return f.label;}).join('\n'))+'</textarea>')+'<label class="sop-check sop-wide"><input type="checkbox" name="requireReview"'+(s.requireReview?' checked':'')+'> Wajib meminta review sebelum terbit</label><p class="hint sop-wide">Lead dan admin mengatur team. Tamu memerlukan akses eksplisit pada SOP serta klien terkait.</p></form><hr><h3>Daftar pilihan</h3>'+SOP.data.lists.filter(function(l){return l.teamId===tid;}).map(function(l){return '<p>'+esc(l.name)+' '+sopBtn('Edit daftar','sopListEditor('+jsq(l.id)+')')+'</p>';}).join('')+sopBtn('+ Daftar pilihan','sopListEditor()')+(canI.manageWorkspace()?'<hr><h3>Klien / Agency</h3><p class="hint">Atur akses klien lalu pilih klien pada Akses SOP.</p>'+sopBtn('Tambah klien','sopClientForm()'):'') ,'<button class="btn" onclick="closeModal()">Tutup</button>'+(ed?'<button class="btn primary" form="sop-team-settings" type="submit">Simpan pengaturan</button>':''));if(!ed)document.querySelectorAll('#sop-team-settings input,#sop-team-settings select,#sop-team-settings textarea').forEach(function(el){el.disabled=true;});}).catch(function(){});}
+function sopSaveSettings(){var fd=new FormData(document.getElementById('sop-team-settings')),s={readMode:fd.get('readMode'),timeZone:fd.get('timeZone'),requireReview:fd.has('requireReview'),metadataFields:String(fd.get('metadataFields')||'').split('\n').filter(Boolean).map(function(label,i){return {id:SOP_TEAM_SETTINGS.metadataFields[i]?.id||uid('meta'),label:label};})};['editors','publishers','readers'].forEach(function(k){s[k]=fd.getAll(k);});sopApi('PUT','/api/sop/teams/'+SOP.team+'/settings',s).then(function(){closeModal();sopLoad();toast('Pengaturan SOP disimpan.');}).catch(function(){});}
+function sopAccess(){var r=SOP.doc,a=r.acl||{};openModal('Akses SOP','<form id="sop-access" class="sop-form" onsubmit="event.preventDefault();sopSaveAccess()">'+sopField('Pembaca tambahan / tamu',sopPeople('readers',a.readers))+sopField('Editor tambahan',sopPeople('editors',a.editors))+sopField('Penerbit tambahan',sopPeople('publishers',a.publishers))+sopField('Klien',sopSelect('clientId',r.clientId,[['','Tidak dibatasi klien']].concat(SOP.data.clients.map(function(c){return [c.id,c.name];}))))+'<p class="hint sop-wide">Akses team dan akses klien sama-sama diperiksa. Tamu hanya mendapat SOP yang dibagikan secara eksplisit.</p></form>','<button class="btn primary" form="sop-access" type="submit">Simpan akses</button>');}
+function sopSaveAccess(){sopFlush().then(function(){var fd=new FormData(document.getElementById('sop-access'));return sopApi('PUT','/api/sop/documents/'+SOP.doc.id+'/access',{version:SOP.doc.draftVersion,clientId:fd.get('clientId'),readers:fd.getAll('readers'),editors:fd.getAll('editors'),publishers:fd.getAll('publishers')});}).then(function(r){SOP.doc=r;if(SOP.editor&&SOP.editor.id===r.id)SOP.editor.version=r.draftVersion;closeModal();sopLoad(true).then(function(){renderScreen(false);});}).catch(function(){});}
+function sopClientForm(){openModal('Klien SOP','<form id="sop-client" class="sop-form" onsubmit="event.preventDefault();sopSaveClient()">'+sopField('Nama klien',sopInput('name','','text','required'))+sopField('Orang yang boleh mengakses',sopPeople('people',[]))+sopField('Team yang boleh mengakses','<select multiple name="teams">'+SOP.data.teams.map(function(t){return '<option value="'+attr(t.id)+'">'+esc(t.name)+'</option>';}).join('')+'</select>')+'</form>','<button class="btn primary" form="sop-client" type="submit">Simpan klien</button>');}
+function sopSaveClient(){var fd=new FormData(document.getElementById('sop-client'));sopApi('PUT','/api/sop/clients/'+uid('client'),{name:fd.get('name'),people:fd.getAll('people'),teams:fd.getAll('teams')}).then(function(){closeModal();sopLoad();}).catch(function(){});}
+function sopListEditor(id){var list=id&&SOP.data.lists.find(function(l){return l.id===id;})||{id:uid('list'),teamId:SOP.team,name:'Platform',options:[]};SOP_LIST_EDIT=list;openModal('Daftar pilihan','<form id="sop-list-form" onsubmit="event.preventDefault();sopListSave()">'+sopField('Nama daftar',sopInput('name',list.name,'text','required'))+sopField('Nama tampilan, kode, aktif · tempel dari spreadsheet','<textarea name="rows" rows="9" oninput="sopListPreview()">'+esc(list.options.map(function(o){return [o.label,o.code,o.active!==false?'yes':'no'].join('\t');}).join('\n'))+'</textarea>')+'<p class="hint">Kolom dipisahkan Tab. Contoh: Instagram [Tab] IG [Tab] yes. Kode harus unik tanpa membedakan kapitalisasi.</p><div id="sop-list-preview" role="status"></div><div id="sop-list-impact" class="hint"></div></form>','<button class="btn" onclick="closeModal()">Batal</button><button class="btn primary" form="sop-list-form" type="submit">Simpan daftar</button>');sopListPreview();}
+function sopListRows(){var rows=document.querySelector('#sop-list-form [name=rows]').value.split('\n').filter(function(x){return x.trim();});return rows.map(function(line,i){var parts=line.split('\t');return {id:SOP_LIST_EDIT.options[i]?.id||uid('option'),label:parts[0]||'',code:parts[1]||parts[0]||'',active:!['no','false','0','nonaktif'].includes(String(parts[2]||'yes').trim().toLowerCase()),sortOrder:i};});}
+function sopListPreview(){var rows=sopListRows();sopListImpact(rows);var codes=new Set(),dupe=rows.some(function(r){var c=r.code.trim().toLowerCase();if(codes.has(c))return true;codes.add(c);return false;}),inactive=rows.filter(function(r){return !r.active;}),affected=(SOP.data.personal.presets||[]).filter(function(p){return Object.values(p.values||{}).some(function(v){return inactive.some(function(o){return v===o.id||v===o.code;});});});document.getElementById('sop-list-preview').innerHTML='<p class="hint">'+rows.length+' pilihan · '+inactive.length+' nonaktif</p>'+(dupe?'<p class="sop-error">Kode duplikat. Perbaiki sebelum menyimpan.</p>':'')+(affected.length?'<p class="sop-warning">Preset Anda terdampak: '+affected.map(function(p){return esc(p.label);}).join(', ')+'</p>':'');}
+function sopListImpact(rows){clearTimeout(SOP_IMPACT_TIMER);if(!SOP_LIST_EDIT.revision)return;var id=SOP_LIST_EDIT.id,inactive=rows.filter(function(r){return !r.active;}).map(function(r){return r.id;});SOP_IMPACT_TIMER=setTimeout(function(){apiFetch('POST','/api/sop/lists/'+id+'/impact',{inactiveIds:inactive}).then(function(out){var el=document.getElementById('sop-list-impact');if(el&&SOP_LIST_EDIT.id===id)el.textContent=out.presetsCount+' preset pribadi terdampak (termasuk akun lain; isinya tetap privat).';}).catch(function(){});},250);}
+function sopListSave(){var fd=new FormData(document.getElementById('sop-list-form'));sopApi('PUT','/api/sop/lists/'+SOP_LIST_EDIT.id,{teamId:SOP_LIST_EDIT.teamId,name:fd.get('name'),revision:SOP_LIST_EDIT.revision,options:sopListRows()}).then(function(){closeModal();return sopLoad(true);}).then(function(){toast('Daftar pilihan disimpan. Preset akan divalidasi ulang.');renderScreen(false);}).catch(function(){});}
+function sopTemplatePick(blockId){openModal('Gunakan template yang sudah terbit','<div>'+SOP.data.templates.map(function(t){return '<p>'+esc(t.name)+' · '+esc(sopTeam(t.teamId))+' '+sopBtn('Gunakan','sopUseTemplate('+jsq(blockId)+','+jsq(t.ref)+')')+'</p>';}).join('')+'</div>');}
+function sopUseTemplate(blockId,ref){var b=SOP.editor.data.blocks.find(function(b){return b.id===blockId;});delete b.template;b.templateRef=ref;sopDirty();closeModal();renderScreen(false);}
+function sopTemplateEditor(blockId){var b=SOP.editor.data.blocks.find(function(b){return b.id===blockId;});SOP_TEMPLATE_EDIT={blockId:blockId,template:FileNaming.clone(b.template),fieldId:b.template.fields[0]?.id};sopTemplateModal();}
+function sopTemplateModal(){var edit=SOP_TEMPLATE_EDIT,t=edit.template,f=t.fields.find(function(f){return f.id===edit.fieldId;});openModal('Editor template · '+esc(t.name),'<div class="sop-template-editor"><div class="sop-template-components">'+sopField('Nama kategori / template',sopInput('template-name',t.name,'text','oninput="sopTemplateSet(\'name\',this.value)"'))+sopField('Pemisah komponen',sopSelect('separator',t.separator,[['_','Underscore (_)'],['-','Hyphen (-)'],[' ','Spasi'],['.','Titik'],['','Tanpa pemisah']],'onchange="sopTemplateSet(\'separator\',this.value)"'))+sopField('Batas panjang',sopInput('maxLength',t.maxLength||240,'number','min="32" max="255" onchange="sopTemplateSet(\'maxLength\',+this.value)"'))+sopField('Kata kunci rekomendasi · pisahkan koma',sopInput('rules-terms',(t.rules?.terms||[]).join(', '),'text','onchange="sopTemplateRules(this.value)"'))+sopField('Kode platform rekomendasi',sopInput('rules-platform',t.rules?.platform||'','text','onchange="sopTemplatePlatform(this.value)"'))+t.fields.map(function(field,i){return '<div class="sop-component" draggable="true" ondragstart="event.dataTransfer.setData(\'text/sop-field\','+jsq(field.id)+')" ondragover="event.preventDefault()" ondrop="event.preventDefault();sopFieldDrop(event,'+jsq(field.id)+')">'+sopBtn(field.label||field.id,'sopFieldSelect('+jsq(field.id)+')',field.id===edit.fieldId)+sopBtn('←','sopFieldMove('+i+',-1)')+sopBtn('→','sopFieldMove('+i+',1)')+sopBtn('Hapus','sopFieldRemove('+i+')')+'</div>';}).join('')+sopBtn('+ Komponen','sopFieldAdd()')+sopBtn('Gunakan template referensi','sopTemplatePick('+jsq(edit.blockId)+')')+'</div><div class="sop-template-properties">'+(f?sopFieldProperties(f):'<p>Pilih komponen.</p>')+'</div></div><div class="sop-template-output"><b>Pratinjau</b><output id="sop-template-output"></output><p id="sop-template-error" class="sop-error" role="status"></p></div>','<button class="btn primary" onclick="sopTemplateDone()">Selesai</button>');sopTemplatePreview();}
+function sopFieldProperties(f){var choices=['fixed','date','select','dimensions','title','number','task','client','language','variant','version','text'];return '<h3>Properti komponen</h3><p class="hint">ID stabil: '+esc(f.id)+'</p>'+sopField('Label',sopInput('field-label',f.label,'text','oninput="sopFieldSet(\'label\',this.value)"'))+sopField('Tipe',sopSelect('field-type',f.type,choices.map(function(v){return [v,v];}),'onchange="sopFieldSet(\'type\',this.value);sopTemplateModal()"'))+sopField('Peran pilihan',sopSelect('field-role',f.role||'',[['','Umum'],['platform','Platform (untuk batas ukuran)']],'onchange="sopFieldSet(\'role\',this.value)"'))+sopField('Nilai awal / teks tetap',sopInput('field-default',f.type==='fixed'?f.value:f.default,'text','oninput="sopFieldSet('+jsq(f.type==='fixed'?'value':'default')+',this.value)"'))+'<label class="sop-check"><input type="checkbox"'+(f.required?' checked':'')+' onchange="sopFieldSet(\'required\',this.checked)"> Wajib</label><label class="sop-check"><input type="checkbox"'+(f.editable!==false?' checked':'')+' onchange="sopFieldSet(\'editable\',this.checked)"> Boleh diubah anggota</label>'+sopField('Pemisah sebelum komponen',sopSelect('field-separator',f.separator==null?'inherit':f.separator,[['inherit','Ikuti template'],['_','Underscore'],['-','Hyphen'],[' ','Spasi'],['.','Titik'],['','Tanpa pemisah']],'onchange="sopFieldSeparator(this.value)"'))+sopField('Transformasi',sopSelect('field-transform',f.transform||'none',[['none','Pertahankan kapitalisasi'],['upper','HURUF BESAR'],['lower','huruf kecil']],'onchange="sopFieldSet(\'transform\',this.value)"'))+(['number','version'].includes(f.type)?sopField('Padding angka',sopInput('field-padding',f.padding||0,'number','min="0" max="8" oninput="sopFieldSet(\'padding\',+this.value)"'))+sopField('Awalan angka',sopInput('field-prefix',f.prefix,'text','oninput="sopFieldSet(\'prefix\',this.value)"'))+sopField('Akhiran angka',sopInput('field-suffix',f.suffix,'text','oninput="sopFieldSet(\'suffix\',this.value)"')):'')+(['select','language'].includes(f.type)?sopField('Sumber daftar',sopSelect('field-list',f.listId,[['','Pilihan dalam template']].concat(SOP.data.lists.filter(function(l){return l.teamId===SOP.doc.teamId;}).map(function(l){return [l.id,l.name];})),'onchange="sopFieldSet(\'listId\',this.value)"')):'')+(['select','language','dimensions'].includes(f.type)?sopField('Pilihan · nama [Tab] kode','<textarea rows="6" onchange="sopFieldOptions(this.value)">'+esc((f.options||[]).map(function(o){return o.label+'\t'+o.code+'\t'+(o.platform||'');}).join('\n'))+'</textarea>')+(f.type==='dimensions'?'<label class="sop-check"><input type="checkbox"'+(f.allowCustom!==false?' checked':'')+' onchange="sopFieldSet(\'allowCustom\',this.checked)"> Izinkan ukuran kustom</label>':''):'');}
+function sopTemplateSync(){try{FileNaming.validateTemplate(SOP_TEMPLATE_EDIT.template);var b=SOP.editor.data.blocks.find(function(b){return b.id===SOP_TEMPLATE_EDIT.blockId;});b.template=FileNaming.clone(SOP_TEMPLATE_EDIT.template);sopDirty();}catch(e){}sopTemplatePreview();}
+function sopTemplatePreview(){var t=SOP_TEMPLATE_EDIT.template,result=FileNaming.render(t,{}, {title:'Promo Akhir Tahun',lists:Object.fromEntries(SOP.data.lists.map(function(l){return [l.id,l.options];}))}),out=document.getElementById('sop-template-output'),err=document.getElementById('sop-template-error');if(out)out.textContent=result.name;if(err)err.textContent=result.errors.join(' · ');}
+function sopTemplateSet(k,v){SOP_TEMPLATE_EDIT.template[k]=v;sopTemplateSync();}
+function sopTemplateRules(v){SOP_TEMPLATE_EDIT.template.rules={...SOP_TEMPLATE_EDIT.template.rules,terms:v.split(',').map(function(x){return x.trim();}).filter(Boolean)};sopTemplateSync();}
+function sopTemplatePlatform(v){SOP_TEMPLATE_EDIT.template.rules={...SOP_TEMPLATE_EDIT.template.rules,platform:v.trim().toUpperCase()};sopTemplateSync();}
+function sopFieldSelect(id){SOP_TEMPLATE_EDIT.fieldId=id;sopTemplateModal();}
+function sopFieldSet(k,v){var f=SOP_TEMPLATE_EDIT.template.fields.find(function(f){return f.id===SOP_TEMPLATE_EDIT.fieldId;});f[k]=v;sopTemplateSync();}
+function sopFieldSeparator(v){var f=SOP_TEMPLATE_EDIT.template.fields.find(function(f){return f.id===SOP_TEMPLATE_EDIT.fieldId;});if(v==='inherit')delete f.separator;else f.separator=v;sopTemplateSync();}
+function sopFieldOptions(v){var f=SOP_TEMPLATE_EDIT.template.fields.find(function(f){return f.id===SOP_TEMPLATE_EDIT.fieldId;}),old=f.options||[];f.options=v.split('\n').filter(Boolean).map(function(line,i){var x=line.split('\t');return {id:old[i]?.id||uid('option'),label:x[0],code:x[1]||x[0],platform:(x[2]||'').trim().toUpperCase(),active:true};});sopTemplateSync();}
+function sopFieldMove(i,dir){var fs=SOP_TEMPLATE_EDIT.template.fields,j=i+dir;if(j<0||j>=fs.length)return;fs.splice(j,0,fs.splice(i,1)[0]);sopTemplateSync();sopTemplateModal();}
+function sopFieldDrop(event,id){var fs=SOP_TEMPLATE_EDIT.template.fields,i=fs.findIndex(function(f){return f.id===event.dataTransfer.getData('text/sop-field');}),j=fs.findIndex(function(f){return f.id===id;});if(i<0||j<0)return;fs.splice(j,0,fs.splice(i,1)[0]);sopTemplateSync();sopTemplateModal();}
+function sopFieldAdd(){var f={id:uid('field'),label:'Kolom baru',type:'text',required:false,editable:true};SOP_TEMPLATE_EDIT.template.fields.push(f);SOP_TEMPLATE_EDIT.fieldId=f.id;sopTemplateSync();sopTemplateModal();}
+function sopFieldRemove(i){SOP_TEMPLATE_EDIT.template.fields.splice(i,1);SOP_TEMPLATE_EDIT.fieldId=SOP_TEMPLATE_EDIT.template.fields[0]?.id;sopTemplateSync();sopTemplateModal();}
+function sopTemplateDone(){try{FileNaming.validateTemplate(SOP_TEMPLATE_EDIT.template);sopTemplateSync();closeModal();renderScreen(false);}catch(e){toast(e.message,'bad');}}
+
+;/* src/file-naming.js */
+
+var GENERATOR=null,FILE_TASKS={};
+function renderNamingPage(){document.getElementById('content').innerHTML='<div class="pagehead"><div><h1>File Naming</h1><p class="muted">Buat nama ekspor sesuai SOP team.</p></div></div><div class="panel sop-reading">'+sopBtn('Buka generator','openNaming()',true)+sopBtn('Kelola SOP',"go('sop')")+'</div>';}
+function namingTemplateLabel(t){return t.name+' · '+sopTeam(t.teamId);}
+function namingListMap(){return Object.fromEntries((SOP.data?.lists||[]).map(function(l){return [l.id,l.options];}));}
+function namingFieldValue(t,f,values,context){return values[f.id]??f.default??f.value??(f.type==='date'?FileNaming.day(t.timeZone):['title','task'].includes(f.type)?context.title||'':'');}
+function namingFieldHtml(t,f,values,context,change){var value=namingFieldValue(t,f,values,context),disabled=f.editable===false?' disabled':'',event=' onchange="'+change+'"';if(f.type==='fixed')return '<div class="naming-fixed"><span>'+esc(f.label)+'</span><b>'+esc(f.value||f.default||'')+'</b></div>';var input;if(['select','language','dimensions'].includes(f.type)){var opts=f.listId?(context.lists[f.listId]||[]):f.type==='dimensions'?FileNaming.dimensionOptions(t,f,values,context):f.options||[],rows=[['','Pilih '+f.label]].concat(opts.filter(function(o){return o.active!==false;}).map(function(o){return [o.id,o.label+' · '+o.code];}));if(value&&!rows.some(function(r){return r[0]===value;})){var match=opts.find(function(o){return o.code===value&&o.active!==false;});if(match)value=match.id;else rows.push([value,(f.type==='dimensions'?'Ukuran dari brief: ':'Pilihan perlu diperbaiki: ')+value]);}input=sopSelect(f.id,value,rows,'aria-label="'+attr(f.label)+'"'+event+disabled);if(f.type==='dimensions'&&f.allowCustom!==false&&f.editable!==false)input+='<div class="naming-dimensions"><input type="number" min="1" max="99999" placeholder="Lebar" aria-label="Lebar kustom '+attr(f.label)+'" data-naming-width><span>×</span><input type="number" min="1" max="99999" placeholder="Tinggi" aria-label="Tinggi kustom '+attr(f.label)+'" data-naming-height><button type="button" class="btn xs" onclick="namingDimension(this)">Pakai</button></div>';}
+  else input=sopInput(f.id,value,f.type==='date'?'date':['number','version'].includes(f.type)?'number':'text','aria-label="'+attr(f.label)+'"'+event+disabled+(f.required?' required':'')+(['number','version'].includes(f.type)?' min="0" step="1"':''));return sopField(f.label,input);}
+function namingCustomSize(button){var root=button.closest('.naming-dimensions'),w=root.querySelector('[data-naming-width]').value,h=root.querySelector('[data-naming-height]').value;return w+'x'+h+'px';}
+function namingDimension(button,code){var size=namingCustomSize(button);if(!/^[1-9]\d{0,4}x[1-9]\d{0,4}px$/.test(size))return toast('Isi lebar dan tinggi bilangan bulat positif.','bad');var root=button.closest('.field'),select=root.querySelector('select'),option=document.createElement('option');option.value=size;option.textContent=size;select.append(option);select.value=size;select.dispatchEvent(new Event('change',{bubbles:true}));}
+function openNaming(templateId,presetId,title){sopReset();return sopLoad(true).then(function(){if(!SOP.data)return;var preset=presetId&&SOP.data.personal.presets.find(function(p){return p.id===presetId;})||(!templateId&&!presetId?SOP.data.personal.presets.find(function(p){return p.isDefault&&!p.unavailable;}):null);if(presetId&&(!preset||preset.unavailable))return toast('Akses preset tidak tersedia.','bad');var templates=SOP.data.templates,t=templates.find(function(t){return t.id===(preset?.templateId||templateId);})||(!templateId&&!presetId?templates[0]:null);if((templateId||presetId)&&!t)return toast('Template tidak tersedia atau akses telah dicabut.','bad');GENERATOR={key:SOP.key,templateId:t?.id||'',presetId:preset?.id||'',title:title||'',values:FileNaming.clone(preset?.values||{}),manualDate:null,status:''};namingPanel();});}
+function namingClose(){document.getElementById('naming-tool')?.remove();GENERATOR=null;}
+function namingPanel(focusTitle){var g=GENERATOR;if(!g||g.key!==SOP.key)return namingClose();var t=SOP.data.templates.find(function(t){return t.id===g.templateId;}),root=document.getElementById('naming-tool');if(!root){root=document.createElement('div');root.id='naming-tool';document.body.append(root);}root.innerHTML='<div class="naming-backdrop" onclick="namingClose()"></div><aside class="naming-panel" role="dialog" aria-modal="true" aria-label="File Naming"><header><div><h2>File Naming</h2><small>Generator sesuai SOP team</small></div><button class="iconbtn" aria-label="Tutup File Naming" onclick="namingClose()">'+I.x+'</button></header><div class="naming-panel-body">'+(!t?emptyBox('Belum ada template terbit','Editor team dapat membuat SOP dengan blok generator lalu menerbitkannya.',I.knowledge,sopBtn('Buka SOP',"namingClose();go('sop')"))+sopBtn('Kelola preset','namingManagePresets()'):'<div class="naming-tool-select"><input type="search" aria-label="Cari kategori naming" placeholder="Cari kategori / kode platform…" oninput="namingFilterCategories(this.value)">'+namingCategorySelect('naming-template',t.id,SOP.data.templates,false,'aria-label="Kategori File Naming" onchange="namingSwitch(this.value)"')+sopSelect('naming-preset',g.presetId,[['','Tanpa preset']].concat(SOP.data.personal.presets.filter(function(p){return !p.unavailable;}).map(function(p){return [p.id,p.label];})),'aria-label="Preset pribadi" onchange="namingPreset(this.value)"')+'</div><label class="field naming-project"><span>Nama project</span><input id="naming-project-title" type="text" autocomplete="off" value="'+attr(g.title)+'" placeholder="Tempel nama project…" oninput="GENERATOR.title=this.value;namingUpdate()" onkeydown="if(event.key===\'Enter\'&&!event.isComposing){event.preventDefault();namingCopy()}"></label><div class="naming-summary" id="naming-summary"></div><details class="naming-details"><summary>Ubah detail</summary><div class="sop-form">'+t.fields.filter(function(f){return !['title','task'].includes(f.type);}).map(function(f){return namingFieldHtml(t,f,g.values,{title:g.title,lists:namingListMap()},'namingValue('+jsq(f.id)+',this.value)');}).join('')+sopField('Pemisah kata judul',sopSelect('wordSeparator',g.values._wordSeparator||t.wordSeparator||'space',[['space','Spasi'],['hyphen','Hyphen (-)'],['underscore','Underscore (_)']],'onchange="namingValue(\'_wordSeparator\',this.value)"'))+'</div><button class="btn xs" onclick="namingResetDate()">Kembalikan tanggal otomatis</button></details><div class="naming-secondary">'+sopBtn('Baca SOP','namingReadSop()')+sopBtn('Bersihkan judul','GENERATOR.title=FileNaming.clean(GENERATOR.title,GENERATOR.values._wordSeparator);namingPanel()')+sopBtn('Simpan preset','namingSavePreset()')+(g.presetId?sopBtn('Perbarui preset','namingSavePreset(true)'):'')+sopBtn('Kelola preset','namingManagePresets()')+sopBtn('Tambah ke Home','shortcutForm(null,'+jsq(g.presetId?'preset':'template')+','+jsq(g.presetId||g.templateId)+','+jsq(t.name)+')')+'</div>')+'</div>'+(t?'<footer class="naming-result"><output id="naming-output" tabindex="0"></output><p id="naming-errors" class="sop-error"></p><p id="naming-cleaned" class="hint"></p><button class="btn primary" id="naming-copy" onclick="namingCopy()">Salin nama</button><p id="naming-copy-status" role="status" aria-live="polite"></p></footer>':'')+'</aside>';if(t){namingUpdate();if(focusTitle!==false)setTimeout(function(){document.getElementById('naming-project-title')?.focus();},20);}}
+function namingFilterCategories(q){var el=document.querySelector('[name=naming-template]');namingFilterOptions(el,q);}
+function namingSwitch(id,preset){var g=GENERATOR,title=g.title,manual=g.manualDate;g.templateId=id;g.presetId=preset?.id||'';g.values=FileNaming.clone(preset?.values||{});g.title=title;var t=SOP.data.templates.find(function(t){return t.id===id;});if(manual!==null)t.fields.filter(function(f){return f.type==='date';}).forEach(function(f){g.values[f.id]=manual;});namingPanel();}
+function namingPreset(id){var p=SOP.data.personal.presets.find(function(p){return p.id===id&&!p.unavailable;});if(p)namingSwitch(p.templateId,p);else namingSwitch(GENERATOR.templateId);}
+function namingValue(id,v){var g=GENERATOR,t=SOP.data.templates.find(function(t){return t.id===g.templateId;});g.values[id]=v;if(t.fields.some(function(f){return f.id===id&&f.type==='date';}))g.manualDate=v;if(t.fields.some(function(f){return f.id===id&&(f.id==='platform'||f.role==='platform');})){for(var f of t.fields.filter(function(f){return f.type==='dimensions';})){var size=g.values[f.id]??f.default;if(!FileNaming.dimensionOptions(t,f,g.values,{lists:namingListMap()}).some(function(o){return o.id===size||o.code===size;}))g.values[f.id]='';}namingPanel(false);}else namingUpdate();}
+function namingResetDate(){var t=SOP.data.templates.find(function(t){return t.id===GENERATOR.templateId;});t.fields.filter(function(f){return f.type==='date';}).forEach(function(f){delete GENERATOR.values[f.id];});GENERATOR.manualDate=null;namingPanel();}
+function namingUpdate(){var g=GENERATOR,t=g&&SOP.data.templates.find(function(t){return t.id===g.templateId;});if(!t)return;var result=FileNaming.render(t,g.values,{title:g.title,timeZone:t.timeZone,lists:namingListMap()});t.fields.filter(function(f){return f.type==='date'&&g.manualDate===null;}).forEach(function(f){var el=document.querySelector('#naming-tool input[name="'+f.id+'"]');if(el&&document.activeElement!==el)el.value=FileNaming.day(t.timeZone);});document.getElementById('naming-output').textContent=result.name;document.getElementById('naming-errors').textContent=result.errors.join(' · ');document.getElementById('naming-cleaned').textContent=result.changes.length?'Karakter/spasi dibersihkan: '+result.changes.join(', '):'';document.getElementById('naming-copy').disabled=!result.valid;document.getElementById('naming-summary').textContent=t.fields.filter(function(f){return !['title','task'].includes(f.type);}).map(function(f){return f.label+': '+namingFieldValue(t,f,g.values,{title:g.title});}).join(' · ');if(!result.valid&&result.errors.some(function(x){return !x.includes('Nama project');}))document.querySelector('.naming-details').open=true;return result;}
+function namingClipboard(text,statusId){return navigator.clipboard.writeText(text).then(function(){var el=document.getElementById(statusId);if(el)el.textContent='Nama disalin.';toast('Nama file disalin.');return true;}).catch(function(){var el=document.getElementById(statusId);if(el)el.textContent='Clipboard tidak tersedia. Pilih teks hasil lalu gunakan Ctrl/Cmd+C atau Salin.';var output=document.getElementById(statusId==='naming-copy-status'?'naming-output':'task-naming-output-first');if(output){var range=document.createRange();range.selectNodeContents(output);var selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);}return false;});}
+function namingCopy(){var g=GENERATOR,result=namingUpdate();if(!result?.valid)return;var t=SOP.data.templates.find(function(t){return t.id===g.templateId;});return sopApi('POST','/api/sop/render',{templateRef:t.ref,values:g.values,title:g.title}).then(function(r){if(r.template.ref!==t.ref||!r.valid){SOP.data.templates=SOP.data.templates.filter(function(t){return t.id!==r.template.id;}).concat([r.template]);namingPanel();return toast(r.errors.join(' · '),'bad');}return namingClipboard(r.name,'naming-copy-status');}).catch(function(){});}
+function namingReadSop(){var t=SOP.data.templates.find(function(t){return t.id===GENERATOR.templateId;});namingClose();sopOpen(t.documentId);}
+function namingSavePreset(update){var g=GENERATOR,t=SOP.data.templates.find(function(t){return t.id===g.templateId;}),old=g.presetId&&SOP.data.personal.presets.find(function(p){return p.id===g.presetId;});openModal(update?'Perbarui preset':'Simpan preset','<form id="naming-save-preset" onsubmit="event.preventDefault();namingPresetConfirm('+jsq(update&&old?old.id:'')+')">'+sopField('Nama preset',sopInput('label',old?.label||t.name,'text','required maxlength="80"'))+'<label class="sop-check"><input type="checkbox" name="isDefault"'+(old?.isDefault?' checked':'')+'> Jadikan default</label><p class="hint">Tanggal, nama project, varian, dan nomor revisi sekali pakai tidak disimpan.</p></form>','<button class="btn primary" form="naming-save-preset" type="submit">Simpan preset</button>');}
+function namingPresetConfirm(id){var g=GENERATOR,fd=new FormData(document.getElementById('naming-save-preset'));sopApi('PUT','/api/sop/presets/'+(id||uid('preset')),{templateId:g.templateId,label:fd.get('label'),values:g.values,isDefault:fd.has('isDefault')}).then(function(p){SOP.data.personal=p;g.presetId=p.presets.find(function(p){return p.label===fd.get('label')&&p.templateId===g.templateId;})?.id||'';closeModal();namingPanel();toast('Preset disimpan.');}).catch(function(){});}
+function namingManagePresets(){openModal('Preset pribadi','<div>'+SOP.data.personal.presets.map(function(p){return '<article class="sop-version"><b>'+esc(p.unavailable?'Akses tidak tersedia':p.label)+'</b>'+(p.unavailable?'':sopBtn('Buka','closeModal();openNaming(null,'+jsq(p.id)+')')+sopBtn('Duplikat','namingDuplicatePreset('+jsq(p.id)+')')+sopBtn('Ganti nama / default','namingEditPreset('+jsq(p.id)+')'))+sopBtn('Hapus','namingDeletePreset('+jsq(p.id)+')')+'</article>';}).join('')+'</div>');}
+function namingDuplicatePreset(id){var p=SOP.data.personal.presets.find(function(p){return p.id===id;});sopApi('PUT','/api/sop/presets/'+uid('preset'),{...p,label:p.label+' salinan',isDefault:false}).then(function(p){SOP.data.personal=p;namingManagePresets();}).catch(function(){});}
+function namingEditPreset(id){var p=SOP.data.personal.presets.find(function(p){return p.id===id;});closeModal();openNaming(null,id).then(function(){namingSavePreset(true);});}
+function namingDeletePreset(id){confirmModal('Hapus preset?','Shortcut yang memakai preset ini juga akan dilepas. Preset lain tetap tersedia.',function(){return sopApi('DELETE','/api/sop/presets/'+id+'?removeShortcuts=1').then(function(p){SOP.data.personal=p;namingManagePresets();if(S.screen==='home')renderScreen(false);});});}
+function namingTaskLoad(id){if(task(id)&&!taskFeatureVisible(task(id),"fileNaming"))return;var key=sopKey(),state=FILE_TASKS[id];if(state?.loading)return;state=FILE_TASKS[id]={...state,key:key,loading:true,error:''};apiFetch('GET','/api/tasks/'+encodeURIComponent(id)+'/naming').then(function(data){if(state.key!==sopKey()||FILE_TASKS[id]!==state)return;state.data=data;var currentTask=task(id);state.taskSignature=currentTask?JSON.stringify([currentTask.title,currentTask.brief,currentTask.description,currentTask.team,currentTask.meta?.clientId]):'';if(!state.rows||!state.dirty)state.rows=(data.rows.length?data.rows:data.recommendations).map(function(r){return {...FileNaming.clone(r),id:r.id||uid('name'),frozen:!!r.finalName};});}).catch(function(e){state.error=e.message;}).finally(function(){state.loading=false;if(S.drawerTask===id&&S.drawerTab==='files')renderDrawer();});}
+function namingTaskHtml(tk){if(!API.on||tk._draft||!taskFeatureVisible(tk,'fileNaming'))return '';var s=FILE_TASKS[tk.id];if(!s||s.key!==sopKey()){setTimeout(function(){namingTaskLoad(tk.id);},0);return '<section class="av-sec task-naming"><h3>File Naming</h3><p class="hint">Memuat kategori SOP…</p></section>';}if(!s.data)return '<section class="av-sec task-naming"><h3>File Naming</h3><p class="hint">'+esc(s.error||'Memuat…')+'</p>'+(s.error?sopBtn('Coba lagi','namingTaskLoad('+jsq(tk.id)+')'):'')+'</section>';var localSignature=JSON.stringify([tk.title,tk.brief,tk.description,tk.team,tk.meta?.clientId]);if(s.taskSignature!==localSignature&&!s.loading)setTimeout(function(){namingTaskLoad(tk.id);},0);var rows=s.rows||[],results=rows.map(function(r){return namingTaskResult(s,r);}),valid=results.length&&results.every(function(r){return r.valid;})&&new Set(results.map(function(r){return r.name;})).size===results.length,first=results[0],stale=s.data.savedSignature&&s.data.savedSignature!==s.data.signature;
+  return '<section class="av-sec task-naming" data-task="'+attr(tk.id)+'"><div class="av-head"><h3>File Naming</h3><span class="cnt">'+rows.length+'</span><span class="spacer"></span>'+namingTaskQuickHtml(s,tk.id)+sopBtn(s.expanded?'Lipat':'Perluas','namingTaskToggle('+jsq(tk.id)+')')+'</div>'+(!s.expanded?first&&first.name?'<div class="task-naming-compact"><div><output id="task-naming-output-first">'+esc(first.name)+'</output><p class="hint">'+esc(rows[0].frozen?'Nama tersimpan':rows[0].reason||'Pilihan lokal')+'</p></div><button class="btn xs"'+(!first.valid?' disabled':'')+' onclick="namingTaskCopy('+jsq(tk.id)+',0)">Copy</button></div>'+(rows.length>1?sopBtn('Lihat semua ('+rows.length+')','namingTaskToggle('+jsq(tk.id)+')')+'<button class="btn xs"'+(!valid?' disabled':'')+' onclick="namingTaskCopy('+jsq(tk.id)+')">Copy all</button>':''):sopBtn('Pilih kategori','namingTaskToggle('+jsq(tk.id)+')'):'<div class="task-naming-rows">'+rows.map(function(r,i){return namingTaskRowHtml(s,r,i,results);}).join('')+'</div><div class="task-naming-footer">'+sopBtn('Add naming','namingTaskAdd('+jsq(tk.id)+')')+'<span class="spacer"></span><button class="btn xs"'+(!valid?' disabled':'')+' onclick="namingTaskCopy('+jsq(tk.id)+')">Copy all</button>'+(s.data.canEdit?'<button class="btn xs primary"'+(!rows.length||results.some(function(r){return !r.valid&&!r.unavailable;})||new Set(results.filter(function(r){return r.valid;}).map(function(r){return r.name;})).size!==results.filter(function(r){return r.valid;}).length?' disabled':'')+' onclick="namingTaskSave('+jsq(tk.id)+')">Save to task</button>':'')+'</div>')+(stale?sopBtn('Tinjau saran baru','namingTaskSuggestions('+jsq(tk.id)+')'):'')+(s.data.canEdit&&SOP.data?.clients.length?sopField('Klien task',sopSelect('task-naming-client',s.data.clientId,[['','Tanpa klien']].concat(SOP.data.clients.map(function(c){return [c.id,c.name];})),'onchange="namingTaskClient('+jsq(tk.id)+',this.value)"')):'')+'<p id="task-naming-copy-status" class="hint" role="status" aria-live="polite"></p></section>';
+}
+function namingTaskResult(s,r){if(r.unavailable)return {valid:false,name:'Akses template tidak tersedia',unavailable:true,errors:['Akses tidak tersedia']};if(r.frozen&&r.finalName)return {valid:true,name:r.finalName,errors:[]};var t=s.data.templates.find(function(t){return t.ref===r.templateRef;});return FileNaming.render(t,r.values||{},{title:s.data.title,timeZone:t?.timeZone,lists:s.data.lists});}
+function namingTaskRowHtml(s,r,i,results){
+  var t=s.data.templates.find(function(t){return t.ref===r.templateRef;}),result=results[i],duplicate=result.valid&&results.filter(function(x){return x.name===result.name;}).length>1,id=S.drawerTask;
+  if(r.unavailable)return '<article class="task-naming-row"><p class="hint">Akses template tidak tersedia.</p></article>';
+  var choices=s.data.templates.filter(function(t,j,a){return a.findIndex(function(x){return x.id===t.id;})===j;});if(t&&!choices.some(function(x){return x.ref===t.ref;}))choices.push(t);
+  var sizeField=t?.fields.find(function(f){return f.type==='dimensions';}),sizeValue=sizeField?namingFieldValue(t,sizeField,r.values||{},{title:s.data.title}):'',sizes=(sizeField?FileNaming.dimensionOptions(t,sizeField,r.values||{},{lists:s.data.lists}):[]).map(function(o){return [o.code,o.label];});if(sizeValue&&!sizes.some(function(o){return o[0]===sizeValue;}))sizes.push([sizeValue,'Dari brief: '+sizeValue]);
+  var quick=namingTaskQuick(s),saved=!!t&&quick&&quick.templateId===t.id&&JSON.stringify(quick.values)===JSON.stringify(FileNaming.persistentValues(t,r.values||{}));
+  return '<article class="task-naming-row"><div class="task-naming-picks">'+sopField('Search','<div class="task-naming-search">'+(I.search||'<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>')+'<input type="search" aria-label="Cari kategori naming '+(i+1)+'" placeholder="Cari kategori..." oninput="namingFilterSelect(this)"></div>')+sopField('Category',namingCategorySelect('category-'+r.id,r.templateRef,choices,true,'aria-label="Kategori naming '+(i+1)+'" onchange="namingTaskCategory('+jsq(id)+','+i+',this.value)"'))+sopField('Size',sizeField?sopSelect('size-'+r.id,sizeValue,[['','Pilih ukuran']].concat(sizes),'aria-label="Ukuran naming '+(i+1)+'" onchange="namingTaskValue('+jsq(id)+','+i+','+jsq(sizeField.id)+',this.value)"'):'<select disabled aria-label="Ukuran naming '+(i+1)+'"><option>Pilih kategori</option></select>')+'</div><div class="task-naming-copyline"><output>'+esc(result.name||'Pilih kategori untuk membuat nama file')+'</output><button class="btn xs"'+(!result.valid||duplicate?' disabled':'')+' onclick="namingTaskCopy('+jsq(id)+','+i+')">Copy</button></div><div class="task-naming-row-meta"><details class="task-naming-details"><summary>Detail nama</summary><div class="sop-form">'+(t?t.fields.filter(function(f){return f.type!=='dimensions';}).map(function(f){return namingFieldHtml(t,f,r.values||{},{title:s.data.title,lists:s.data.lists},'namingTaskValue('+jsq(id)+','+i+','+jsq(f.id)+',this.value)');}).join(''):'<p class="hint">Pilih kategori terlebih dahulu.</p>')+'</div></details><span class="task-naming-state">'+esc(r.frozen?'Tersimpan':'Draf')+'</span><div class="task-naming-row-tools">'+namingTaskIcon(saved?'Template cepat tersimpan':'Simpan template cepat','namingTaskSaveQuick('+jsq(id)+','+i+')',I.star,!t,saved)+namingTaskIcon('Duplikat naming '+(i+1),'namingTaskDuplicate('+jsq(id)+','+i+')',I.copy)+namingTaskIcon('Hapus naming '+(i+1),'namingTaskRemove('+jsq(id)+','+i+')',I.trash)+'</div></div>'+(result.errors?.length?'<p class="sop-error">'+esc(result.errors.join(' \u00b7 '))+'</p>':'')+(duplicate?'<p class="sop-error">Nama sama. Tambahkan pembeda pada Detail nama.</p>':'')+'</article>';
+}
+function namingTaskIcon(label,action,icon,disabled,active){return '<button type="button" class="iconbtn flat xs'+(active?' naming-quick-saved':'')+'" title="'+attr(label)+'" aria-label="'+attr(label)+'"'+(disabled?' disabled':'')+' onclick="'+action+'">'+icon+'</button>';}
+function namingTaskQuick(s){var p=SOP.data?.personal.presets.find(function(p){return p.id==='task-quick'&&!p.unavailable;});return p&&s.data.templates.some(function(t){return t.id===p.templateId;})?p:null;}
+function namingTaskQuickHtml(s,id){var p=namingTaskQuick(s);return p?'<button type="button" class="btn xs task-naming-quick" title="Tambahkan naming dari template cepat saya" onclick="namingTaskUseQuick('+jsq(id)+')">'+I.star+'<span>'+esc(p.label)+'</span></button>':'';}
+function namingTaskSaveQuick(id,i){var s=FILE_TASKS[id],r=s.rows[i],t=s.data.templates.find(function(t){return t.ref===r.templateRef;});if(!t)return;return sopApi('PUT','/api/sop/presets/task-quick',{templateId:t.id,label:t.name,values:r.values||{},isDefault:false}).then(function(p){SOP.data.personal=p;renderDrawer();toast('Template cepat pribadi disimpan.');}).catch(function(){});}
+function namingTaskUseQuick(id){var s=FILE_TASKS[id],p=namingTaskQuick(s);if(!p)return;var t=s.data.templates.find(function(t){return t.id===p.templateId;});var row={id:uid('name'),templateRef:t.ref,values:FileNaming.clone(p.values),source:'manual'};var empty=s.rows.findIndex(function(r){return !r.templateRef;});if(empty>=0)s.rows[empty]=row;else s.rows.push(row);s.dirty=true;s.expanded=true;renderDrawer();}
+
+function namingTaskToggle(id){var s=FILE_TASKS[id];s.expanded=!s.expanded;if(s.expanded&&!s.rows.length)s.rows.push({id:uid('name'),templateRef:'',values:{},source:'manual'});renderDrawer();if(s.expanded)setTimeout(function(){document.querySelector('.task-naming-picks select')?.focus();},0);}
+function namingTaskAdd(id){FILE_TASKS[id].dirty=true;FILE_TASKS[id].rows.push({id:uid('name'),templateRef:'',values:{},source:'manual'});FILE_TASKS[id].expanded=true;renderDrawer();}
+function namingTaskCategory(id,i,ref){var s=FILE_TASKS[id],r=s.rows[i],t=s.data.templates.find(function(t){return t.ref===ref;}),old=s.data.templates.find(function(t){return t.ref===r.templateRef;}),oldSize=old?.fields.find(function(f){return f.type==='dimensions';}),size=oldSize?r.values[oldSize.id]||oldSize.default||'':'',field=t?.fields.find(function(f){return f.type==='dimensions';});s.dirty=true;r.templateRef=ref;r.values={};if(field)r.values[field.id]=field.default||'';r.frozen=false;r.source='manual';delete r.finalName;renderDrawer();}
+function namingTaskValue(id,i,field,value){var s=FILE_TASKS[id],r=s.rows[i],old=s.data.templates.find(function(t){return t.ref===r.templateRef;}),latest=old&&s.data.templates.find(function(t){return t.id===old.id;});s.dirty=true;if(latest)r.templateRef=latest.ref;r.values={...r.values,[field]:value};r.frozen=false;r.source='manual';delete r.finalName;renderDrawer();}
+function namingTaskDuplicate(id,i){var s=FILE_TASKS[id],r=FileNaming.clone(s.rows[i]);s.dirty=true;r.id=uid('name');r.frozen=false;delete r.finalName;s.rows.splice(i+1,0,r);renderDrawer();}
+function namingTaskRemove(id,i){FILE_TASKS[id].dirty=true;FILE_TASKS[id].rows.splice(i,1);renderDrawer();}
+function namingTaskCopy(id,index){var s=FILE_TASKS[id],rows=index==null?s.rows:[s.rows[index]],results=rows.map(function(r){return namingTaskResult(s,r);});if(results.some(function(r){return !r.valid;})||new Set(results.map(function(r){return r.name;})).size!==results.length)return;return apiFetch('GET','/api/tasks/'+id+'/naming').then(function(current){return Promise.all(rows.map(function(r){if(r.frozen){var row=current.rows.find(function(x){return x.id===r.id&&!x.unavailable;});if(!row)throw Error('Akses nama tersimpan berubah. Muat ulang.');return row.finalName;}return sopApi('POST','/api/sop/render',{templateRef:r.templateRef,values:r.values,title:s.data.title}).then(function(out){if(!out.valid)throw Error(out.errors.join(' · '));return out.name;});}));}).then(function(names){if(new Set(names).size!==names.length)throw Error('Nama file harus unik.');return namingClipboard(names.join('\n'),'task-naming-copy-status');}).catch(function(e){toast(e.message,'bad');});}
+function namingTaskClient(id,clientId){var tk=task(id);if(!tk||!canI.editTask(tk))return;editTaskWith(tk,function(t){t.meta=t.meta||{};t.meta.clientId=clientId;}).then(function(ok){if(ok!==false){delete FILE_TASKS[id];renderDrawer();}});}
+function namingTaskSave(id){var s=FILE_TASKS[id];sopApi('PUT','/api/tasks/'+id+'/naming',{revision:s.data.revision,rows:s.rows}).then(function(data){s.dirty=false;s.data=data;s.rows=data.rows.map(function(r){return {...r,frozen:!!r.finalName};});renderDrawer();toast('Nama final disimpan ke task.');}).catch(function(){});}
+function namingTaskSuggestions(id){var s=FILE_TASKS[id];apiFetch('GET','/api/tasks/'+id+'/naming').then(function(data){s.data=data;openModal('Tinjau saran baru','<p class="hint">Pilihan manual dan nama tersimpan dipertahankan sampai Anda memilih penggantinya.</p>'+data.recommendations.map(function(r,i){var t=data.templates.find(function(t){return t.ref===r.templateRef;});return '<article class="sop-version"><b>'+esc(t?.name||'Pilih kategori')+'</b><p>'+esc(r.reason)+'</p>'+sopSelect('replace-'+i,'',[['','Tambahkan sebagai nama baru']].concat(s.rows.filter(function(r){return !r.unavailable;}).map(function(row,j){return [row.id,'Ganti nama '+(j+1)];})))+sopBtn('Terapkan saran','namingTaskUseSuggestion('+jsq(id)+','+i+')')+'</article>';}).join(''));});}
+function namingTaskUseSuggestion(id,i){var s=FILE_TASKS[id],r=FileNaming.clone(s.data.recommendations[i]),replace=document.querySelector('[name=replace-'+i+']').value;r.id=replace||uid('name');r.frozen=false;var j=s.rows.findIndex(function(x){return x.id===replace;});if(j>=0)s.rows[j]=r;else s.rows.push(r);s.dirty=true;s.expanded=true;closeModal();renderDrawer();}
+(function(){var baseOpenTask=openTask;openTask=function(id){var r=baseOpenTask.apply(this,arguments);if(API.on&&id&&task(id)&&!task(id)._draft)setTimeout(function(){namingTaskLoad(id);},0);return r;};setInterval(function(){if(GENERATOR&&GENERATOR.manualDate===null&&document.getElementById('naming-output'))namingUpdate();},30000);document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.getElementById('naming-tool')&&!document.querySelector('#modalWrap.open'))namingClose();});})();
+function namingCategorySelect(name,value,templates,byRef,extra){var groups={};templates.forEach(function(t){var group=t.group||'Template team';(groups[group]||(groups[group]=[])).push(t);});return '<select name="'+attr(name)+'" '+(extra||'')+'><option value="">Pilih kategori</option>'+Object.keys(groups).map(function(group){return '<optgroup label="'+attr(group)+'">'+groups[group].map(function(t){var id=byRef?t.ref:t.id,search=[t.name,t.group,t.rules?.platform,...(t.aliases||[])].join(' ').toLowerCase();return '<option value="'+attr(id)+'" data-search="'+attr(search)+'"'+(id===value?' selected':'')+'>'+esc(namingTemplateLabel(t))+'</option>';}).join('')+'</optgroup>';}).join('')+'</select>';}
+function namingFilterOptions(select,query){if(!select)return;var q=query.toLowerCase();for(var option of select.options)option.hidden=!!option.value&&!(option.dataset.search||option.textContent.toLowerCase()).includes(q);for(var group of select.querySelectorAll('optgroup'))group.hidden=Array.from(group.children).every(function(o){return o.hidden;});}
+function namingFilterSelect(input){namingFilterOptions(input.closest('.task-naming-picks')?.querySelector('[name^=category-]')||input.parentElement.querySelector('select'),input.value);}
+
+;/* src/home-shortcuts.js */
+
+var SHORTCUT_EDIT=null;
+var SHORTCUT_LABELS={home:'Home',tasks:'My Tasks',calendar:'Kalender',projects:'Projects',teams:'Teams',knowledge:'Knowledge',sop:'SOP',naming:'File Naming',aihub:'AI Hub',aigallery:'AI Gallery',assets:'Assets',analytics:'Analytics',inventory:'Inventaris',borrowing:'Peminjaman',messages:'Messages'};
+function shortcutIcon(s){if(s.image)return '<img src="'+attr(s.image)+'" alt="">';return I[s.icon]||'<span>'+esc(s.icon||'↗')+'</span>';}
+function homeShortcutsHtml(){sopReset();if(!API.on)return '';var rows=(SOP.data?.personal.shortcuts||[]).slice().sort(function(a,b){return a.position-b.position;});var actions=sopBtn('+ Tambah','shortcutForm()')+(rows.length?sopBtn('Atur','shortcutManage()'):'');var body='<div class="home-shortcuts-body"><div class="home-shortcut-grid">'+rows.map(function(s){return '<button type="button" class="home-shortcut" aria-label="'+attr(s.unavailable?'Akses tidak tersedia':s.label)+'" onclick="shortcutOpen('+jsq(s.id)+')"><span class="home-shortcut-icon" style="background:'+(s.unavailable?'var(--color-surface-sunken)':attr(s.color))+';color:'+(s.unavailable?'var(--color-text-tertiary)':inkFor(s.color))+'">'+(s.unavailable?I.lock:shortcutIcon(s))+'</span><span>'+esc(s.unavailable?'Akses tidak tersedia':s.label)+'</span></button>';}).join('')+'</div>'+(!rows.length?'<p class="hint">Simpan fitur, SOP, atau preset yang sering dipakai di sini. '+(SOP.data?sopBtn('Gunakan susunan awal','shortcutDefaults()'):'Memuat shortcut…')+'</p>':'')+'</div>';return panel('Shortcut saya',null,body,null,actions,I.star,'home-shortcuts');}
+function shortcutTargets(){if(!SOP.data)return [];return SOP.data.features.map(function(id){return {key:'feature:'+id,type:'feature',id:id,label:SHORTCUT_LABELS[id]||id};}).concat(SOP.data.documents.filter(function(r){return !r.archived&&r.publishedRevisionId;}).map(function(r){return {key:'sop:'+r.id,type:'sop',id:r.id,label:'SOP · '+r.title};}),SOP.data.templates.map(function(t){return {key:'template:'+t.id,type:'template',id:t.id,label:'Generator · '+t.name+' · '+sopTeam(t.teamId)};}),SOP.data.personal.presets.filter(function(p){return !p.unavailable;}).map(function(p){return {key:'preset:'+p.id,type:'preset',id:p.id,label:'Preset · '+p.label};}));}
+function shortcutForm(id,type,targetId,label){sopReset();if(!SOP.data)return sopLoad(true).then(function(){if(SOP.data)shortcutForm(id,type,targetId,label);else toast(SOP.error||'SOP belum tersedia.','bad');});var old=id&&SOP.data.personal.shortcuts.find(function(s){return s.id===id;});SHORTCUT_EDIT={id:id||uid('shortcut'),image:old?.image||'',target:old&&!old.unavailable?old.targetType+':'+old.targetId:type?type+':'+targetId:'',label:old&&!old.unavailable?old.label:label||'',color:old?.color||'#eaf0ff',icon:old?.icon||'knowledge'};openModal('Shortcut Home','<form id="shortcut-form" class="sop-form" onsubmit="event.preventDefault();shortcutSave()">'+sopField('Cari tujuan','<input type="search" aria-label="Cari tujuan shortcut" placeholder="Fitur, SOP, atau preset…" oninput="shortcutTargetFilter(this.value)">')+sopField('Tujuan',sopSelect('target',SHORTCUT_EDIT.target,[['','Pilih tujuan']].concat(shortcutTargets().map(function(t){return [t.key,t.label];})),'required onchange="shortcutTargetChanged(this.value)"'))+sopField('Label',sopInput('label',SHORTCUT_EDIT.label,'text','required maxlength="40" oninput="shortcutPreview()"'))+sopField('Ikon atau emoji',sopInput('icon',SHORTCUT_EDIT.icon,'text','list="shortcut-icons" oninput="shortcutPreview()"')+'<datalist id="shortcut-icons">'+['tasks','calendar','knowledge','assets','team','sparkle','gallery','folder','check','star'].map(function(k){return '<option value="'+k+'">'+k+'</option>';}).join('')+'</datalist>')+sopField('Warna latar',sopInput('color',SHORTCUT_EDIT.color,'color','oninput="shortcutPreview()"'))+sopField('Ikon PNG / WebP pribadi (maksimal 100 KB)','<input type="file" accept="image/png,image/webp" onchange="shortcutImage(this)">')+'<div class="shortcut-preview sop-wide" id="shortcut-preview"></div><p class="hint sop-wide">Susunan disimpan per akun dan workspace, lalu tersinkron di perangkat lain. Melepas shortcut tidak menghapus preset.</p></form>','<button class="btn" onclick="closeModal()">Batal</button><button class="btn primary" form="shortcut-form" type="submit">Simpan shortcut</button>');shortcutPreview();}
+function shortcutTargetFilter(q){for(const o of document.querySelector('#shortcut-form [name=target]').options)o.hidden=!o.textContent.toLowerCase().includes(q.toLowerCase());}
+function shortcutTargetChanged(key){var t=shortcutTargets().find(function(t){return t.key===key;}),el=document.querySelector('#shortcut-form [name=label]');if(!el.value&&t)el.value=t.label.replace(/^(SOP|Generator|Preset) · /,'');shortcutPreview();}
+function shortcutImage(input){var f=input.files[0];if(!f)return;var ext=['image/png','image/webp'];if(!ext.includes(f.type)||f.size>100000){input.value='';return toast('Gunakan PNG/WebP maksimal 100 KB.','bad');}var reader=new FileReader();reader.onload=function(){SHORTCUT_EDIT.image=reader.result;shortcutPreview();};reader.readAsDataURL(f);}
+function shortcutPreview(){var form=document.getElementById('shortcut-form');if(!form)return;var f=new FormData(form),s={icon:f.get('icon'),image:SHORTCUT_EDIT.image,color:f.get('color'),label:f.get('label')||'Shortcut'};document.getElementById('shortcut-preview').innerHTML=['light','dark'].map(function(theme){return '<div class="shortcut-preview-'+theme+'"><small>'+theme+'</small><span class="home-shortcut-icon" style="background:'+attr(s.color)+';color:'+inkFor(s.color)+'">'+shortcutIcon(s)+'</span><b>'+esc(s.label)+'</b></div>';}).join('');}
+function shortcutSave(){var f=new FormData(document.getElementById('shortcut-form')),target=shortcutTargets().find(function(t){return t.key===f.get('target');});if(!target)return toast('Pilih tujuan yang tersedia.','bad');return sopApi('PUT','/api/sop/shortcuts/'+SHORTCUT_EDIT.id,{targetType:target.type,targetId:target.id,label:f.get('label'),icon:f.get('icon'),image:SHORTCUT_EDIT.image,color:f.get('color')}).then(function(p){SOP.data.personal=p;closeModal();if(S.screen==='home')renderScreen(false);toast('Shortcut Home disimpan.');}).catch(function(){});}
+function shortcutOpen(id){return sopApi('GET','/api/sop/personal').then(function(p){SOP.data.personal=p;var s=p.shortcuts.find(function(s){return s.id===id;});if(!s||s.unavailable){if(S.screen==='home')renderScreen(false);return toast('Akses tidak tersedia.','bad');}if(s.targetType==='feature'){if(s.targetId==='naming')return openNaming();go(s.targetId);}else if(s.targetType==='sop')sopOpen(s.targetId);else if(s.targetType==='template')openNaming(s.targetId);else if(s.targetType==='preset')openNaming(null,s.targetId);}).catch(function(){});}
+function shortcutManage(){openModal('Atur Shortcut saya','<div>'+SOP.data.personal.shortcuts.slice().sort(function(a,b){return a.position-b.position;}).map(function(s,i){return '<article class="sop-version"><b>'+esc(s.unavailable?'Akses tidak tersedia':s.label)+'</b>'+sopBtn('Edit','shortcutForm('+jsq(s.id)+')')+sopBtn('←','shortcutMove('+jsq(s.id)+',-1)')+sopBtn('→','shortcutMove('+jsq(s.id)+',1)')+sopBtn('Lepas','shortcutRemove('+jsq(s.id)+')')+'</article>';}).join('')+'</div>');}
+function shortcutMove(id,dir){var rows=SOP.data.personal.shortcuts.slice().sort(function(a,b){return a.position-b.position;}),i=rows.findIndex(function(s){return s.id===id;}),j=i+dir;if(j<0||j>=rows.length)return;rows.splice(j,0,rows.splice(i,1)[0]);sopApi('POST','/api/sop/personal/action',{action:'reorderShortcuts',ids:rows.map(function(s){return s.id;})}).then(function(p){SOP.data.personal=p;shortcutManage();if(S.screen==='home')renderScreen(false);}).catch(function(){});}
+function shortcutRemove(id){sopApi('DELETE','/api/sop/shortcuts/'+id).then(function(p){SOP.data.personal=p;shortcutManage();if(S.screen==='home')renderScreen(false);}).catch(function(){});}
+function shortcutDefaults(){var targets=shortcutTargets(),names=['Instagram Feed','Instagram Story'],choices=names.map(function(name){return targets.find(function(t){return t.type==='template'&&SOP.data.templates.find(function(x){return x.id===t.id&&x.name===name;});});}).filter(Boolean);var sop=targets.find(function(t){return t.type==='sop';});if(sop)choices.push(sop);choices.push(...['tasks','aihub','calendar'].map(function(id){return targets.find(function(t){return t.type==='feature'&&t.id===id;});}).filter(Boolean));choices.reduce(function(p,t){return p.then(function(){return sopApi('PUT','/api/sop/shortcuts/'+uid('shortcut'),{targetType:t.type,targetId:t.id,label:t.label.replace(/^Generator · |^SOP · /g,''),icon:t.id==='calendar'?'calendar':t.id==='tasks'?'tasks':t.id==='aihub'?'sparkle':'knowledge',color:'#eaf0ff'});});},Promise.resolve()).then(function(){return sopLoad(true);}).then(function(){renderScreen(false);}).catch(function(){});}
+(function(){
+  var baseBootstrap=loadBootstrap;loadBootstrap=function(){var result=baseBootstrap.apply(this,arguments);sopReset();sopLoad(true).then(function(){if(S.screen==='home'&&!document.querySelector('#modalWrap.open'))renderScreen(false);var id=new URL(location.href).searchParams.get('sop');if(id&&!SOP.doc)sopOpen(id);});return result;};
+  var baseMenu=userMenuHtml;userMenuHtml=function(){return baseMenu.apply(this,arguments).replace('data-tour="nav-knowledge"','data-tour="nav-knowledge"').replace('<button data-tour="nav-knowledge"','<button onclick="closePops();go(\'sop\')">'+I.knowledge+'SOP</button><button onclick="closePops();openNaming()">'+I.folder+'File Naming</button><button onclick="closePops();shortcutForm(null,\'feature\',S.screen,SHORTCUT_LABELS[S.screen])">'+I.plus+'Tambah Shortcut Home</button><button data-tour="nav-knowledge"');};
+  var baseNav=renderNav;renderNav=function(){var r=baseNav.apply(this,arguments),sheet=document.getElementById('sheet');if(sheet&&API.on)sheet.insertAdjacentHTML('beforeend','<button onclick="toggleSheet(false);go(\'sop\')">'+I.knowledge+'<span>SOP</span></button><button onclick="toggleSheet(false);openNaming()">'+I.folder+'<span>File Naming</span></button>');return r;};
+  var baseSearch=renderSearch;renderSearch=function(){var r=baseSearch.apply(this,arguments),query=S.search,key=sopKey();if(API.on&&query)apiFetch('GET','/api/sop/search?q='+encodeURIComponent(query)).then(function(rows){if(S.search!==query||sopKey()!==key)return;document.getElementById('sop-search-results')?.remove();if(rows.length){var div=document.createElement('section');div.id='sop-search-results';div.className='panel';div.innerHTML='<div class="panel-head"><h3>SOP</h3></div>'+rows.map(function(row){return '<button class="sop-search-row" onclick="sopOpen('+jsq(row.id)+')"><b>'+esc(row.title)+'</b><small>SOP · '+esc(sopTeam(row.teamId))+'</small></button>';}).join('');document.getElementById('content').append(div);}}).catch(function(){});return r;};
+  setInterval(function(){if(API.on&&!document.hidden&&!SOP.editor&&!document.querySelector('#modalWrap.open')&&['home','sop'].includes(S.screen))sopLoad();},30000);
+})();
+
+;/* src/task-features.js */
+
+function taskFeatureVisible(t,key){
+  if(!API.on)return true;
+  var teams=teamsOf(ME);
+  var led=TEAMS.filter(function(t){return t.lead===ME;}).map(function(t){return t.id;});
+  return TaskFeatures.allowed(WS.taskFeatures,key,{id:ME,role:role(),teams:teams,ledTeams:led},t);
+}
+function setTaskFeatures(){
+  var cfg=TaskFeatures.normalize(WS.taskFeatures);
+  return '<div class="panel"><div class="panel-head"><h2>Task features</h2></div><div class="panel-body pad"><p class="muted">Tentukan siapa yang melihat fitur tambahan pada task. Admin selalu memiliki akses. Pilihan di bawah menambah akses; izin melihat dan mengedit task tetap berlaku.</p><form id="task-feature-settings" onsubmit="event.preventDefault();saveTaskFeatures()">'+taskLayoutSettings(cfg.layout)+TaskFeatures.keys.map(function(key){var v=cfg[key];return '<section style="padding:16px 0;border-bottom:1px solid var(--color-border)" class="task-feature-access"><h3>'+({assetCount:'Jumlah asset',fileNaming:'File Naming'})[key]+'</h3><p class="hint">'+(key==='assetCount'?'Jumlah, label Auto, dan distribusi asset ditampilkan untuk penerima akses.':'Panel penamaan file ditampilkan pada Assets & versions untuk penerima akses.')+'</p>'+[['everyone','Semua pengguna yang bisa melihat task'],['involved','Assignee dan reviewer task'],['taskTeam','Anggota dan lead tim pemilik task']].map(function(row){return '<label style="display:flex;gap:10px;align-items:center;margin:10px 0"><input style="width:16px;min-width:16px;flex:0 0 16px;padding:0;accent-color:var(--color-primary)" type="checkbox" name="'+key+'-'+row[0]+'"'+(v[row[0]]?' checked':'')+'>'+row[1]+'</label>';}).join('')+'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">'+taskFeatureChoices(key,'roles','Role tambahan',ROLES.map(function(r){return [r.id,r.name];}),v.roles)+taskFeatureChoices(key,'teams','Tim tambahan',TEAMS.map(function(t){return [t.id,t.name];}),v.teams)+taskFeatureChoices(key,'people','Orang tambahan',Object.keys(PEOPLE).filter(function(id){return PEOPLE[id].active!==false;}).map(function(id){return [id,PEOPLE[id].name];}),v.people)+'</div></section>';}).join('')+'<p class="hint">Pilihan disimpan untuk seluruh workspace dan tersinkron ke pengguna lain. Pengaturan ini tidak mengubah perhitungan otomatis maupun approval final asset.</p><button class="btn primary" type="submit">Simpan pengaturan</button></form></div></div>';
+}
+function taskFeatureChoices(key,type,label,rows,selected){return '<label class="field" style="display:flex;flex-direction:column;gap:8px;min-width:0"><span>'+label+'</span><span style="display:flex;flex-direction:column;gap:8px;max-height:190px;overflow:auto;padding:10px;border:1px solid var(--color-border);border-radius:12px">'+rows.map(function(r){return '<span style="display:flex;gap:8px;align-items:center"><input style="width:16px;min-width:16px;flex:0 0 16px;padding:0;accent-color:var(--color-primary)" type="checkbox" name="'+key+'-'+type+'" value="'+attr(r[0])+'"'+(selected.includes(r[0])?' checked':'')+'>'+esc(r[1])+'</span>';}).join('')+(rows.length?'':'<span class="hint">Belum ada pilihan</span>')+'</span></label>';}
+function saveTaskFeatures(){
+  var f=document.getElementById('task-feature-settings'),cfg={layout:Array.from(f.querySelectorAll('[data-task-section]')).map(function(el){return el.dataset.taskSection;})};TaskFeatures.keys.forEach(function(key){var v=cfg[key]={};['everyone','involved','taskTeam'].forEach(function(k){v[k]=f.elements[key+'-'+k].checked;});['roles','teams','people'].forEach(function(k){v[k]=Array.from(f.querySelectorAll('input[name="'+key+'-'+k+'"]:checked')).map(function(el){return el.value;});});});
+  var button=f.querySelector('[type=submit]');button.disabled=true;
+  apiFetch('PUT','/api/workspace/task-features',cfg).then(function(data){WS.taskFeatures=data;if(typeof FILE_TASKS!=='undefined')FILE_TASKS={};return reloadAll();}).then(function(){toast('Pengaturan fitur task tersimpan.');}).catch(function(e){toast(e.message,'bad');}).finally(function(){button.disabled=false;});
+}
+function taskAssetLayout(sections){return TaskFeatures.normalize(WS.taskFeatures).layout.map(function(k){return sections[k]||'';}).join('');}
+function taskSectionName(k){return {versions:'Versions',fileNaming:'File Naming',finalFiles:'Final files',assetCount:'Assets produced',commentFiles:'Files from comments'}[k];}
+function taskLayoutSettings(layout){return '<section class="task-layout-settings"><h3>Layout Assets & versions</h3><p class="hint">Atur urutan bagian dari atas ke bawah. Gunakan tombol panah atau seret baris. Bagian yang aksesnya dibatasi otomatis disembunyikan.</p><div id="task-layout-order">'+layout.map(function(k,i){return '<div class="task-layout-item" data-task-section="'+k+'" draggable="true" ondragstart="event.dataTransfer.setData(\'text/plain\',this.dataset.taskSection)" ondragover="event.preventDefault()" ondrop="taskLayoutDrop(event,this)"><span class="task-layout-grip" aria-hidden="true">'+I.drag+'</span><span class="task-layout-position">'+(i+1)+'</span><b>'+taskSectionName(k)+'</b><span class="spacer"></span><button class="btn xs ghost" type="button" aria-label="Naikkan '+taskSectionName(k)+'" onclick="taskLayoutMove(this,-1)">'+I.chevu+'</button><button class="btn xs ghost" type="button" aria-label="Turunkan '+taskSectionName(k)+'" onclick="taskLayoutMove(this,1)">'+I.chevd+'</button></div>';}).join('')+'</div><button class="btn xs ghost" type="button" onclick="taskLayoutReset()">Kembalikan urutan default</button></section>';}
+function taskLayoutRenumber(){document.querySelectorAll('#task-layout-order .task-layout-position').forEach(function(el,i){el.textContent=i+1;});}
+function taskLayoutMove(button,direction){var row=button.closest('[data-task-section]'),other=direction<0?row.previousElementSibling:row.nextElementSibling;if(!other)return;if(direction<0)other.before(row);else other.after(row);taskLayoutRenumber();button.focus();}
+function taskLayoutDrop(event,target){event.preventDefault();var key=event.dataTransfer.getData('text/plain'),row=Array.from(document.querySelectorAll('[data-task-section]')).find(function(el){return el.dataset.taskSection===key;});if(row&&row!==target){var after=event.clientY>target.getBoundingClientRect().top+target.offsetHeight/2;if(after)target.after(row);else target.before(row);taskLayoutRenumber();}}
+function taskLayoutReset(){var root=document.getElementById('task-layout-order');TaskFeatures.sections.forEach(function(k){var el=root.querySelector('[data-task-section="'+k+'"]');if(el)root.append(el);});taskLayoutRenumber();}
+function taskFeaturesSync(before,after){var a=TaskFeatures.normalize(before),b=TaskFeatures.normalize(after);if(TaskFeatures.keys.every(function(k){return JSON.stringify(a[k])===JSON.stringify(b[k]);}))return;var owner=ME,workspace=WS.id;Promise.resolve().then(function(){TASKS=TASKS.map(function(t){var access={assetCount:taskFeatureVisible(t,'assetCount'),fileNaming:taskFeatureVisible(t,'fileNaming')};if(!access.fileNaming&&typeof FILE_TASKS!=='undefined')delete FILE_TASKS[t.id];return TaskFeatures.redact(t,access);});requestRefresh({bg:true});if(S.drawerTask)renderDrawer();return apiFetch('GET','/api/bootstrap');}).then(function(d){if(ME!==owner||WS.id!==workspace)return;TASKS=d.tasks.map(hTask);requestRefresh({bg:true});if(S.drawerTask)renderDrawer();}).catch(function(){});}
 
 ;/* src/boot.js */
 
