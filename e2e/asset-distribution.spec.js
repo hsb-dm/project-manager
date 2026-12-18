@@ -20,7 +20,7 @@ test('auto total stays with the team, individual inputs remain, partial distribu
   await expect(panel).toContainText('Belum dibagikan (team) 7');expect(await page.evaluate(id=>assetCount(task(id)),data.id)).toBe(10);
   const credit=await page.evaluate(d=>({person:personAssetCredit(d.me,[task(d.id)]).count,team:leadTeamCredit(d.me,[task(d.id)]).count,unassigned:taskAssetCredit(task(d.id)).unassigned}),data);
   expect(credit).toEqual({person:3,team:10,unassigned:7});
-  await panel.getByRole('combobox',{name:'Tambahkan penerima asset'}).selectOption(data.recipient,{force:true});await expect(panel.locator('input.count-input')).toHaveCount(3);
+  await panel.getByRole('button',{name:'Tambahkan penerima asset'}).click();await page.locator('#entityPicker .ep-row[data-k="'+data.recipient+'"]').click();await expect(panel.locator('input.count-input')).toHaveCount(3);
   await panel.getByRole('button',{name:'Rekomendasi distribusi',exact:true}).click();await expect(page.locator('#modal')).toContainText('Saran belum disimpan');
   expect(await page.evaluate(id=>AssetDistribution.state(task(id)).unassigned,data.id)).toBe(7);
   await page.locator('#modal').getByRole('button',{name:'Terapkan distribusi',exact:true}).click();await expect(panel).toContainText('Belum dibagikan (team) 0');

@@ -1,0 +1,22 @@
+.task-naming-ai{color:var(--color-primary);flex:none;width:28px;height:28px}
+.task-naming-ai svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.7}
+.task-naming-ai .spinner{width:14px;height:14px}
+.naming-ai-assumptions{padding:12px 14px;border:1px solid var(--color-border);background:var(--color-surface-sunken);border-radius:12px;font-size:12px;margin:12px 0}
+.naming-ai-assumptions ul{margin:8px 0 0;padding-left:18px}
+.naming-ai-proposal{padding:14px 0;border-top:1px solid var(--color-border)}
+.naming-ai-choice{display:flex;align-items:center;gap:8px;font-size:12px;margin-bottom:8px;flex-wrap:wrap}
+.naming-ai-choice input{width:16px;height:16px;accent-color:var(--color-primary);flex:none}
+.naming-ai-proposal output{display:block;font-family:var(--font-mono);font-size:11px;overflow-wrap:anywhere;padding:10px 12px;border-radius:10px;background:var(--color-primary-soft);line-height:1.7}
+.naming-ai-proposal select{width:100%;max-width:100%;padding:8px 10px;border:1px solid var(--color-border);border-radius:10px;background:var(--color-surface);color:var(--color-text-primary);font-size:12px}
+.av-distribution .av-distribution-add{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.av-distribution-add>span{font-size:11px;font-weight:600;color:var(--color-text-secondary)}
+.av-distribution-picker{border-radius:var(--pill);gap:6px;min-height:32px;padding:6px 10px;font-size:11px}
+.av-distribution-picker svg{width:13px;height:13px}
+.av-final-files>.av-tools{display:none!important}
+.av-final-files>.av-head .m-attach{display:inline-flex!important}
+.av-final-files .av-final-acts{display:flex;align-items:center}
+.av-final-acts .fa-line{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap}
+.av-final-acts .iconbtn{width:28px;height:28px;border-radius:8px;flex:none}
+.av-final-acts .iconbtn svg{width:15px;height:15px;fill:currentColor;stroke:none}
+.av-final-acts .av-state{font-size:10px}
+@media(max-width:640px){.task-naming .task-naming-quick{max-width:95px}#drawer .task-naming>.av-head{gap:6px}.av-final-files .file{row-gap:8px}.av-final-files .av-final-acts{min-width:0}.av-final-acts .fa-line{justify-content:flex-start}}

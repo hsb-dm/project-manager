@@ -1,0 +1,23 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os'),{spawn}=require('node:child_process');
+test('real naming AI endpoint uses the configured Intelligence provider and leaves task naming and approval unchanged',async t=>{
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'zencrevia-naming-ai-'));
+  const child=spawn(process.execPath,['--no-warnings','-r',path.resolve('tests/fake-chat-provider.js'),'server/server.js'],{cwd:path.resolve('.'),env:{...process.env,NODE_ENV:'production',PORT:'0',COS_DATA_DIR:dir,COS_SEED_DEMO:'0',COS_ADMIN_EMAIL:'admin@naming.test',COS_ADMIN_PASSWORD:'Naming!Pass2345',COS_SECRET_KEY:'naming-secret-key-longer-than-32!!',COS_BACKUP_KEY:'naming-backup-key-longer-than-32!!',COS_BACKUP_INTERVAL_HOURS:'0'}});
+  let output='';child.stdout.on('data',d=>output+=d);child.stderr.on('data',d=>output+=d);
+  t.after(async()=>{if(child.exitCode===null){child.kill();await new Promise(r=>child.once('exit',r));}fs.rmSync(dir,{recursive:true,force:true,maxRetries:5,retryDelay:100});});
+  const port=await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error(output)),12000);child.stdout.on('data',()=>{const m=output.match(/localhost:(\d+)/);if(m){clearTimeout(timer);resolve(m[1]);}});}),base='http://127.0.0.1:'+port;
+  let cookie;const req=(method,url,body)=>fetch(base+url,{method,headers:{'content-type':'application/json',origin:base,...(cookie?{cookie}:{})},body:body===undefined?undefined:JSON.stringify(body)});
+  cookie=(await req('POST','/api/auth/login',{email:'admin@naming.test',password:'Naming!Pass2345'})).headers.get('set-cookie').split(';')[0];
+  const boot=await(await req('GET','/api/bootstrap')).json(),me=boot.me.id,ws=boot.ws;
+  await req('POST','/api/teams',{id:'creative',name:'Creative',color:'blue',lead:me});
+  const template=require('../shared/creative-naming').templates().find(t=>t.name==='Instagram Story');
+  const created=await req('POST','/api/sop/documents',{teamId:'creative',data:{title:'Naming SOP',blocks:[{id:'story',type:'naming',template}]}});
+  assert.equal(created.status,200,await created.clone().text());const doc=await created.json();
+  assert.equal((await req('POST','/api/sop/documents/'+doc.id+'/publish',{version:doc.draftVersion,summary:'Initial Creative naming'})).status,200);
+  ws.ai.chat={provider:'openai',endpoint:'https://api.openai.com/v1/chat/completions',model:'gpt-4o-mini',key:'sk-dummy-naming'};assert.equal((await req('PUT','/api/workspace',ws)).status,200);
+  const r=await req('POST','/api/tasks',{title:'IG Story campaign',team:'creative',status:ws.workflow[1].id,assignee:me,reviewer:me,assetCount:7,brief:{deliverables:'IG Story'},versions:[{n:1,state:'pending',driveUrl:'https://example.com/final',color:'#123456'}]});assert.equal(r.status,200,await r.clone().text());const task=await r.json();
+  const before=await(await req('GET','/api/tasks/'+task.id)).json(),beforeNames=await(await req('GET','/api/tasks/'+task.id+'/naming')).json();
+  const suggested=await req('POST','/api/tasks/'+task.id+'/naming/suggest',{});assert.equal(suggested.status,200,await suggested.clone().text());const proposal=await suggested.json();
+  assert.equal(proposal.basis,'ai');assert.equal(proposal.recommendations.length,1);assert.match(proposal.recommendations[0].preview,/_SM_IG_1080x1920px_IG Story campaign$/);
+  const after=await(await req('GET','/api/tasks/'+task.id)).json(),afterNames=await(await req('GET','/api/tasks/'+task.id+'/naming')).json();assert.deepEqual(afterNames.rows,beforeNames.rows);assert.equal(afterNames.revision,beforeNames.revision);assert.deepEqual(after.versions,before.versions);assert.equal(after.assetCount,before.assetCount);assert.equal(after.updatedAt,before.updatedAt);
+  ws.ai.processing={externalEnabled:true,workspaceContextEnabled:false};assert.equal((await req('PUT','/api/workspace',ws)).status,200);assert.equal((await req('POST','/api/tasks/'+task.id+'/naming/suggest',{})).status,403);
+});

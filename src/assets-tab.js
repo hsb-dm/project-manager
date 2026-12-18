@@ -535,13 +535,13 @@ function avFinalFiles(tk,ed){
   var drive=typeof driveIcon==="function"?driveIcon():I.cloud;
   var rows=[]; (tk.files||[]).forEach(function(f,i){ if(!fileFromComment(tk,f)) rows.push([f,i]); });
   var promoted=commentFileIds(tk);
-  var h='<section class="av-sec"><div class="av-head"><h3>'+tr("Final files")+'</h3><span class="cnt">'+rows.length+'</span>'+(ed?'<span class="spacer"></span><button type="button" class="btn xs m-attach" data-menu="" aria-label="'+attr(tr("Add a final file"))+'" onclick="mAttachMenu(this,\'.av-tools\')">'+I.plus+tr("Add")+'</button>':'')+'</div>';
+  var h='<section class="av-sec av-final-files"><div class="av-head"><h3>'+tr("Final files")+'</h3><span class="cnt">'+rows.length+'</span>'+(ed?'<span class="spacer"></span><button type="button" class="btn xs m-attach" data-menu="" aria-label="'+attr(tr("Add a final file"))+'" onclick="mAttachMenu(this,\'.av-tools\')">'+I.plus+tr("Add")+'</button>':'')+'</div>';
   if(ed) h+='<div class="av-tools"><button class="btn xs" onclick="attachLocal(true)">'+I.up+tr("Upload images")+'</button><button class="btn xs" onclick="attachLocal()">'+I.up+tr("Upload file")+'</button><button class="btn xs" onclick="linkCloudModal(\'task\')">'+drive+tr("Link Google Drive")+'</button><button class="btn xs" onclick="attachTaskLinkModal()">'+I.link+tr("Attach link")+'</button><button class="btn xs" onclick="attachAssetModal()">'+I.assets.replace('class="i"','')+tr("Attach from library")+'</button></div>';
   h+=taskUploadPendingHtml(tk);
   if(!rows.length) return h+'<p class="av-empty">'+tr("No final files yet. Upload the delivered file, link it from Google Drive, or attach any HTTPS link.")+'</p></section>';
   return h+rows.map(function(r){
     var f=r[0], wasComment=promoted.indexOf(f.id)>=0;
-    return fileRowHtml(tk,f,r[1],ed,wasComment?{tag:' <span class="badge">'+tr("from a comment")+'</span>',btns:useAsFinalHtml(tk,f)+avEditLinkBtn(tk,f,ed)+(ed?'<button class="btn xs ghost" onclick="markFileFinal('+jsq(f.id)+',false)">'+tr("Not final")+'</button>':'')}:{btns:useAsFinalHtml(tk,f)+avEditLinkBtn(tk,f,ed)})+avFigmaTip(f);
+    return avCompactFinalFile(tk,f,r[1],ed,wasComment?{tag:' <span class="badge">'+tr("from a comment")+'</span>',btns:useAsFinalHtml(tk,f)+avEditLinkBtn(tk,f,ed)+(ed?'<button class="btn xs ghost" onclick="markFileFinal('+jsq(f.id)+',false)">'+tr("Not final")+'</button>':'')}:{btns:useAsFinalHtml(tk,f)+avEditLinkBtn(tk,f,ed)})+avFigmaTip(f);
   }).join("")+'</section>';
 }
 
@@ -870,6 +870,9 @@ Object.assign(UI_ID,{
   "Write what changed — then send it back with Request revision":"Tulis apa yang berubah — lalu kirim lewat Minta revisi",
   "The version and its notes will be removed too.":"Versi dan catatannya juga akan dihapus."
 });
+function avCompactFinalFile(tk,f,i,ed,options){var template=document.createElement('template');template.innerHTML=fileRowHtml(tk,f,i,ed,options);var row=template.content.firstElementChild,acts=row.querySelector('.file-acts'),taskActs=acts.querySelector('.fa-task');if(taskActs){taskActs.querySelectorAll('.av-edit-link,[onclick^="markFileFinal"]').forEach(function(el){el.remove();});}var primary=taskActs?taskActs.innerHTML:'',preview=acts.querySelector('[onclick^="previewFile"]'),open=acts.querySelector('[onclick^="openExternal"]');acts.className='file-acts av-final-acts';acts.innerHTML='<div class="fa-line">'+primary+(preview?preview.outerHTML:open?open.outerHTML:'')+'<button type="button" class="iconbtn flat sm" data-menu aria-label="Aksi file '+attr(f.name)+'" title="'+attr(tr('More'))+'" onclick="avFinalFileMenu(this,'+jsq(f.id)+')"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg></button></div>';return row.outerHTML;}
+function avFinalFileMenu(anchor,fid){var tk=task(S.drawerTask),f=tk&&byId(tk.files||[],fid);if(!f)return;var ed=canI.editTask(tk),preview=!!(f.preview||f.driveId||(f.url&&typeof embedFor==='function'&&embedFor(f.url))),h='<div class="mh">'+esc(f.name)+'</div>';if(f.url&&preview)h+='<button onclick="closePops();openExternal('+jsq(f.url)+')">'+I.ext+tr(f.driveId?'Open in Drive':'Open')+'</button>';if(f.preview||f.driveId||f.url)h+='<button onclick="closePops();saveFile('+attr(JSON.stringify({name:f.name,img:f.preview||'',url:f.url||'',driveId:f.driveId||null}))+')">'+I.download+tr('Save to device')+'</button>';if(ed&&avIsLink(f))h+='<button onclick="closePops();avEditLinkModal('+jsq(fid)+')">'+I.edit+tr('Edit link')+'</button>';if(ed&&commentFileIds(tk).includes(fid))h+='<button onclick="closePops();markFileFinal('+jsq(fid)+',false)">'+I.x+tr('Not final')+'</button>';if(ed)h+='<button class="danger" onclick="closePops();avRemoveFinalFile('+jsq(fid)+')">'+I.trash+tr('Remove file')+'</button>';ctxMenu(anchor,h,'anchor');}
+function avRemoveFinalFile(fid){var tk=task(S.drawerTask);if(!tk||!canI.editTask(tk))return;var i=tk.files.findIndex(function(f){return f.id===fid;});if(i>=0)removeFile(i);}
 </script>
 
 <script>
